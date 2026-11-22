@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Creatives FULL House · Marcas que venden solas</title>
-<meta name="description" content="Identidad, sitio, carta digital, reservas, QR de mesa, WhatsApp y Google para restaurantes, cafés y hoteles. Te mostramos tu demo gratis en 48 horas.">
+<title>Creatives FULL House · Ponemos la IA a trabajar para tu negocio</title>
+<meta name="description" content="Casa creativa de automatización, tecnología y desarrollo. Convertimos tu restaurante en un ecosistema digital: sitio, carta, reservas, QR de mesa, WhatsApp y Google.">
 <meta name="theme-color" content="#0a0a0b">
-<meta property="og:title" content="Creatives FULL House · Marcas que venden solas">
-<meta property="og:description" content="Tu restaurante con sitio, carta, reservas y QR de mesa con tu propia estética. Demo gratis en 48 horas.">
+<meta property="og:title" content="Creatives FULL House · Ecosistemas digitales para restaurantes">
+<meta property="og:description" content="Sitio, carta, reservas, QR de mesa, WhatsApp y Google con tu propia estética. Tu demo en 24 horas.">
 <meta property="og:image" content="img/c-kizuna-2.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0b;--s1:#131315;--s2:#1b1b1e;--line:rgba(255,255,255,.12);--tx:#f6f3ee;--mu:#d2ccc4;--or:#ff6100;--or2:#ff8a3d;--wa:#25d366;--r:22px;--pad:22px}
+:root{--bg:#0a0a0b;--s1:#121214;--s2:#19191c;--line:rgba(255,255,255,.12);--tx:#f6f3ee;--mu:#d6d0c8;--or:#ff6100;--or2:#ff8a3d;--wa:#25d366;--r:22px;--pad:22px;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -21,82 +22,103 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-em.s{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--or2)}
-.eyebrow:before{content:"";width:18px;height:2px;background:var(--or);border-radius:2px}
+em.s{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--or2)}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--or2)}
 h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.05}
 h2{font-size:clamp(32px,7.6vw,56px);margin-top:12px}
-.lead{color:var(--mu);font-size:17px;margin-top:14px;max-width:560px}
-
-/* botones */
+.lead{color:var(--mu);font-size:17px;margin-top:14px;max-width:580px}
+.glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
-.b-or{background:var(--or);color:#fff;box-shadow:0 10px 30px -10px rgba(255,97,0,.7)}
+.b-or{background:var(--or);color:#fff;box-shadow:0 12px 34px -10px rgba(255,97,0,.75)}
 .b-or:hover{background:#ff7420}
-.b-ln{border:1.5px solid rgba(255,255,255,.28);color:var(--tx)}
+.b-ln{border:1.5px solid rgba(255,255,255,.3);color:var(--tx)}
 .b-ln:hover{border-color:#fff}
 .b-wa{background:var(--wa);color:#06290f}
+.btn .arr{display:grid;place-items:center;width:34px;height:34px;margin-right:-14px;border-radius:50%;background:#fff;color:var(--or)}
 .ico{width:20px;height:20px;flex:none}
-
-/* nav */
 nav.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.top.solid{background:rgba(10,10,11,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+nav.top.solid{background:rgba(10,10,11,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
 nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo img{height:36px;width:auto}
+.logo img{height:34px;width:auto}
 .nav-links{display:none;gap:28px;font-size:15px;color:var(--mu)}
 .nav-links a:hover{color:#fff}
 .nav-cta{min-height:42px;padding:0 18px;font-size:14px}
-
-/* hero */
-.hero{position:relative;padding:92px 0 30px;overflow:hidden}
-.hero .wrap{display:grid;gap:34px;align-items:center}
-.hero h1{font-size:clamp(44px,12.5vw,86px);margin-top:16px}
-.hero h1 em.s{color:var(--or2)}
-.hero .lead{font-size:17px}
-.ctas{display:flex;flex-direction:column;gap:12px;margin-top:28px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:var(--tx);background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:7px 13px}
-.chip i{width:7px;height:7px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 3px rgba(37,211,102,.2)}
-
-/* telefono */
+#intro{position:relative;height:165vh}
+#intro .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.orb{position:absolute;width:min(130vw,820px);aspect-ratio:1;border-radius:50%;left:50%;top:58%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,#ffb27a 0%,#ff7a1a 28%,#ff6100 45%,#7a2400 68%,rgba(10,10,11,0) 72%);filter:blur(6px);opacity:.9}
+.orb:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--grain);mix-blend-mode:overlay;opacity:.9}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(10,10,11,0) 0 9px,rgba(10,10,11,.35) 9px 11px);mask-image:radial-gradient(circle at 50% 58%,#000 30%,transparent 62%);-webkit-mask-image:radial-gradient(circle at 50% 58%,#000 30%,transparent 62%)}
+.intro-in{position:relative;z-index:2;width:100%}
+.intro-card{max-width:760px;margin:0 auto;border-radius:30px;padding:30px 24px 26px}
+.intro-card .who{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.intro-card h1{font-size:clamp(42px,11.5vw,88px);margin-top:16px;color:#fff}
+.intro-card h1 em.s{color:#fff}
+.intro-card p{color:#f3e9e1;font-size:17px;margin-top:16px;max-width:560px}
+.intro-card .cue{display:flex;align-items:center;gap:10px;margin-top:24px;font-size:14px;font-weight:500;color:#fff}
+.cue .m{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.7);border-radius:12px;position:relative}
+.cue .m:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:wh 1.6s infinite}
+@keyframes wh{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+#eco{position:relative;margin-top:-45vh;padding:40px 0 70px;z-index:3}
+#eco .wrap{display:grid;gap:34px;align-items:center}
+.ctas{display:flex;flex-direction:column;gap:12px;margin-top:26px}
 .stage{position:relative;display:flex;flex-direction:column;align-items:center}
-.glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a3d,#ff6100 45%,rgba(255,97,0,0) 70%);filter:blur(30px);opacity:.55;top:40px;left:50%;transform:translateX(-50%);pointer-events:none}
-.iphone{position:relative;width:292px;height:600px;border-radius:54px;padding:10px;background:linear-gradient(150deg,#7c7a77 0%,#3b3a39 18%,#1e1e1f 50%,#3a3938 82%,#8a8884 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 0 0 3px #0d0d0e,0 60px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.6);transform-style:preserve-3d;will-change:transform}
+.glow{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#ff7a1a,rgba(255,97,0,0) 68%);filter:blur(28px);opacity:.45;top:90px;left:50%;transform:translateX(-50%);pointer-events:none}
+.iphone{position:relative;width:282px;height:580px;border-radius:52px;padding:10px;background:linear-gradient(150deg,#7c7a77 0%,#3b3a39 18%,#1e1e1f 50%,#3a3938 82%,#8a8884 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 0 0 3px #0d0d0e,0 60px 90px -40px rgba(0,0,0,.95)}
 .iphone:before,.iphone:after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#2a2928,#77756f);left:-3px}
-.iphone:before{top:118px;height:30px;box-shadow:0 50px 0 0 #4b4a47,0 0 0 0 transparent}
-.iphone:after{top:205px;height:56px}
-.btn-side{position:absolute;right:-3px;top:170px;width:3px;height:84px;border-radius:2px;background:linear-gradient(270deg,#2a2928,#77756f)}
-.screen{position:relative;height:100%;border-radius:44px;overflow:hidden;background:#000;isolation:isolate}
-.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:27px;border-radius:20px;background:#000;z-index:5}
-.island:after{content:"";position:absolute;right:10px;top:9px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3b5a,#0a0f1a 70%)}
-.sbar{position:absolute;inset:0 0 auto 0;height:46px;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:4px 26px 0 30px;font-size:14px;font-weight:600;letter-spacing:-.01em;transition:color .3s,background .3s}
+.iphone:before{top:116px;height:30px}
+.iphone:after{top:200px;height:56px}
+.btn-side{position:absolute;right:-3px;top:166px;width:3px;height:82px;border-radius:2px;background:linear-gradient(270deg,#2a2928,#77756f)}
+.screen{position:relative;height:100%;border-radius:42px;overflow:hidden;clip-path:inset(0 round 42px);-webkit-clip-path:inset(0 round 42px);background:#000;transform:translateZ(0)}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:26px;border-radius:20px;background:#000;z-index:5}
+.island:after{content:"";position:absolute;right:10px;top:8.5px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3b5a,#0a0f1a 70%)}
+.sbar{position:absolute;inset:0 0 auto 0;height:44px;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:4px 24px 0 30px;font-size:14px;font-weight:600;transition:color .3s}
 .sbar svg{height:11px;fill:currentColor}
 .sbar .r{display:flex;gap:5px;align-items:center}
-.feed{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.feed{position:absolute;inset:0;padding-top:44px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transition:background .3s}
 .feed::-webkit-scrollbar{display:none}
 .feed img{width:100%;height:auto;opacity:0;transition:opacity .45s}
 .feed img.on{opacity:1}
-.home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:104px;height:4px;border-radius:3px;background:rgba(255,255,255,.85);z-index:5;mix-blend-mode:difference}
-.glare{position:absolute;inset:0;border-radius:44px;background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 32%);pointer-events:none;z-index:6}
-.hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:7;font-size:12px;font-weight:600;background:rgba(10,10,11,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+.home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:100px;height:4px;border-radius:3px;background:rgba(255,255,255,.9);z-index:5;mix-blend-mode:difference}
+.hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:7;font-size:12px;font-weight:600;background:rgba(10,10,11,.78);color:#fff;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+.note{position:absolute;z-index:8;border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:12.5px;line-height:1.3;width:210px;box-shadow:0 20px 40px -18px rgba(0,0,0,.8);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .6s,transform .6s}
+.note.in{opacity:1;transform:none}
+.note b{display:block;font-size:13px;font-weight:600;color:#fff}
+.note span{color:#e8e2da}
+.note .dot{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--or)}
+.note .dot svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.n1{top:70px;left:calc(50% - 270px)}
+.n2{top:250px;left:calc(50% + 80px)}
+.n3{top:440px;left:calc(50% - 260px)}
 .tabs{position:relative;display:flex;gap:4px;margin-top:26px;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:4px}
 .tabs button{padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mu);transition:background .25s,color .25s}
 .tabs button[aria-selected=true]{background:var(--tx);color:#0a0a0b}
-.cap{margin-top:14px;text-align:center;color:var(--mu);font-size:15px;min-height:48px;max-width:320px}
+.cap{margin-top:14px;text-align:center;color:var(--mu);font-size:15px;min-height:48px;max-width:330px}
 .cap b{color:var(--tx);font-weight:600}
-
-/* secciones */
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.parts span{font-size:13.5px;font-weight:500;padding:8px 13px;border-radius:12px;background:var(--s2);border:1px solid var(--line)}
 section.band{padding:84px 0;position:relative}
 .alt{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-
-/* kit */
-.kit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
-.k{background:var(--s2);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px}
-.k svg{width:28px;height:28px;stroke:var(--or2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.k h3{font-size:16.5px;margin-top:12px;letter-spacing:-.01em;line-height:1.2}
-.k p{font-size:14px;color:var(--mu);margin-top:6px;line-height:1.45}
-
-/* trabajos */
+.vs{margin-top:30px;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.vs .row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.vs .row:first-child{border-top:0}
+.vs .row div{padding:14px;font-size:14.5px;line-height:1.4}
+.vs .row div:first-child{color:var(--mu);background:var(--s1)}
+.vs .row div:last-child{background:linear-gradient(90deg,rgba(255,97,0,.14),rgba(255,97,0,.05));color:#fff;font-weight:500}
+.vs .head div{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.vs .head div:first-child{color:#c4bdb4}
+.vs .head div:last-child{color:var(--or2)}
+.calc{margin-top:30px;display:grid;gap:14px}
+.field{background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;font-weight:500}
+.field output{font-size:20px;font-weight:700;color:#fff}
+.field input[type=range]{width:100%;margin-top:12px;accent-color:var(--or);height:28px}
+.result{border-radius:24px;padding:22px 20px;background:radial-gradient(120% 140% at 0% 0%,rgba(255,97,0,.35),rgba(255,97,0,.06) 60%),var(--s2);border:1px solid rgba(255,138,61,.45)}
+.result .k{font-size:14px;color:#f1e7de}
+.result .big{font-size:clamp(40px,11vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+.result .sm{font-size:15px;color:#f1e7de;margin-top:10px}
+.result .sm b{color:#fff}
+.fine{font-size:13px;color:#c4bdb4;margin-top:12px}
 .cases{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:34px calc(var(--pad)*-1) 0;padding:0 var(--pad) 8px;scrollbar-width:none}
 .cases::-webkit-scrollbar{display:none}
 .case{flex:0 0 86%;max-width:420px;scroll-snap-align:center;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--s2);display:flex;flex-direction:column}
@@ -104,93 +126,101 @@ section.band{padding:84px 0;position:relative}
 .case .shots img{width:46%;border-radius:20px;box-shadow:0 24px 40px -18px rgba(0,0,0,.9);border:4px solid #1a1a1a}
 .case .shots img:nth-child(2){margin-top:40px}
 .case .info{padding:20px 20px 22px}
-.case .tag{font-size:13px;font-weight:600;color:var(--or2);letter-spacing:.04em}
+.case .t{font-size:13px;font-weight:600;color:var(--or2);letter-spacing:.04em}
 .case h3{font-size:24px;margin-top:4px}
 .case p{color:var(--mu);font-size:15px;margin-top:8px}
 .case ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-top:14px}
-.case li{font-size:12.5px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--tx)}
+.case li{font-size:12.5px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
 .dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.25);transition:width .3s,background .3s}
 .dots i.on{width:22px;background:var(--or)}
-
-/* pasos */
 .steps{margin-top:34px;display:grid;gap:12px;counter-reset:s}
 .step{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:var(--s2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--or);color:#fff;font-weight:700;font-size:20px}
 .step h3{font-size:18px;line-height:1.25}
 .step p{color:var(--mu);font-size:15px;margin-top:4px}
-
-/* planes */
-.seg{display:flex;gap:6px;overflow-x:auto;margin-top:26px;scrollbar-width:none}
-.seg::-webkit-scrollbar{display:none}
-.seg button{flex:none;padding:10px 15px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--mu)}
-.seg button[aria-pressed=true]{background:var(--tx);color:#0a0a0b;border-color:var(--tx)}
-.plans{display:grid;gap:22px;margin-top:22px}
-@media (max-width:899px){.plan.hot{order:-1}}
-.plan{position:relative;background:var(--s2);border:1px solid var(--line);border-radius:26px;padding:24px 22px;display:flex;flex-direction:column}
-.plan.hot{border:2px solid var(--or);background:linear-gradient(180deg,#24150c,var(--s2) 55%)}
+.plans{display:grid;gap:26px;margin-top:34px}
+.plan{position:relative;border-radius:28px;padding:28px 22px 24px;display:flex;flex-direction:column;background:var(--s2);border:1px solid var(--line);transition:border-color .7s,box-shadow .7s,background .7s}
+.plan.lit{border-color:rgba(255,138,61,.75);box-shadow:0 0 0 1px rgba(255,138,61,.35),0 30px 80px -30px rgba(255,97,0,.6),inset 0 1px 0 rgba(255,255,255,.12);background:radial-gradient(130% 80% at 50% -10%,rgba(255,97,0,.28),rgba(255,97,0,0) 60%),var(--s2)}
+.plan.pro.lit{background:radial-gradient(130% 80% at 50% -10%,rgba(255,97,0,.42),rgba(255,97,0,0) 62%),var(--s2)}
 .plan .badge{position:absolute;top:-12px;left:22px;background:var(--or);color:#fff;font-size:12px;font-weight:700;letter-spacing:.05em;padding:5px 11px;border-radius:999px}
-.plan h3{font-size:21px}
+.plan h3{font-size:23px}
 .plan .d{color:var(--mu);font-size:15px;margin-top:4px}
-.plan .price{font-size:40px;font-weight:700;letter-spacing:-.03em;margin-top:14px}
-.plan .price small{font-size:15px;font-weight:500;color:var(--mu);letter-spacing:0;margin-left:4px}
-.plan ul{list-style:none;margin:16px 0 22px;display:grid;gap:9px}
+.plan .price{font-size:46px;font-weight:700;letter-spacing:-.03em;margin-top:14px;line-height:1}
+.plan .price small{font-size:15px;font-weight:500;color:var(--mu);letter-spacing:0;margin-left:6px}
+.plan .dep{font-size:14px;color:#f1e7de;margin-top:8px}
+.plan .dep b{color:#fff}
+.plan ul{list-style:none;margin:18px 0 22px;display:grid;gap:9px}
 .plan li{display:flex;gap:10px;font-size:15px;line-height:1.4}
-.plan li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:rgba(255,97,0,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23ff8a3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.plan li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:rgba(255,97,0,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23ff8a3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.plan li.plus{font-weight:600;color:#fff}
 .plan .btn{margin-top:auto;width:100%}
-.note{color:var(--mu);font-size:14px;margin-top:16px}
-
-/* faq */
+.keep{margin-top:22px;border-radius:24px;padding:20px;display:grid;gap:10px;background:var(--s2);border:1px solid var(--line);transition:border-color .7s,box-shadow .7s}
+.keep.lit{border-color:rgba(255,138,61,.6);box-shadow:0 20px 60px -30px rgba(255,97,0,.55)}
+.keep h3{font-size:19px}
+.keep .p{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.keep .p small{font-size:14px;font-weight:500;color:var(--mu);margin-left:4px}
+.keep p{color:var(--mu);font-size:15px}
+.trust{display:grid;gap:10px;margin-top:18px}
+.trust div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--mu)}
+.trust svg{flex:none;width:20px;height:20px;stroke:var(--or2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 .faq{margin-top:28px;display:grid;gap:10px}
 details{background:var(--s2);border:1px solid var(--line);border-radius:18px}
 summary{list-style:none;cursor:pointer;padding:18px 52px 18px 18px;font-weight:600;font-size:16px;position:relative;line-height:1.35}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:2px solid var(--or2);border-bottom:2px solid var(--or2);transform:rotate(45deg);transition:transform .25s}
+summary:after{content:"";position:absolute;right:20px;top:50%;width:11px;height:11px;margin-top:-8px;border-right:2px solid var(--or2);border-bottom:2px solid var(--or2);transform:rotate(45deg);transition:transform .25s}
 details[open] summary:after{transform:rotate(225deg);margin-top:-2px}
 details p{padding:0 18px 18px;color:var(--mu);font-size:15px}
-
-/* cierre */
-.close{text-align:left}
-.form{margin-top:28px;display:grid;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:26px;padding:20px}
+.form{margin-top:28px;display:grid;gap:12px;background:var(--s2);border:1px solid var(--line);border-radius:26px;padding:20px}
 .form label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.form input,.form textarea{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 14px;outline:none;transition:border-color .2s}
-.form input:focus,.form textarea:focus{border-color:var(--or)}
-.form input::placeholder,.form textarea::placeholder{color:#9d978f}
+.form input[type=text],.form input:not([type]),.form input[inputmode]{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px;outline:none;transition:border-color .2s}
+.form input:focus{border-color:var(--or)}
+.form input::placeholder{color:#a39d95}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick label{display:block;cursor:pointer;position:relative}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:block;text-align:center;padding:13px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.22);font-weight:600;font-size:14.5px;transition:all .2s}
+.pick span small{display:block;font-weight:500;color:var(--mu);font-size:13px}
+.pick input:checked+span{border-color:var(--or);background:rgba(255,97,0,.16)}
 .form .btn{width:100%;margin-top:4px}
 .err{display:none;color:#ffb38a;font-size:14px}
 .direct{display:flex;flex-direction:column;gap:10px;margin-top:18px}
 .direct a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--s2);border:1px solid var(--line);font-weight:500}
 .direct a span{color:var(--mu);font-size:14px;font-weight:400;display:block}
 footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--mu);font-size:14px}
-
-
-/* barra fija movil */
 .dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:10px;padding:8px;border-radius:999px;background:rgba(19,19,21,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 20px 40px -12px rgba(0,0,0,.8);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .dock.on{transform:none}
 .dock .btn{flex:1;min-height:50px}
 .dock .wa{flex:0 0 50px;width:50px;min-height:50px;padding:0;border-radius:50%}
-
-/* animaciones */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-@media (min-width:560px){.ctas{flex-direction:row}.kit{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.rv,.note{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.cue .m:after{animation:none}}
+@media (max-width:899px){
+ .notes{display:grid;gap:8px;width:100%;justify-items:center;margin-top:18px}
+ .note{position:relative;left:auto;top:auto;width:100%;max-width:320px}
+ .plan.pro{order:-1}
+}
+@media (min-width:560px){.ctas{flex-direction:row}.calc{grid-template-columns:1fr 1fr}.calc .result{grid-column:1/-1}}
 @media (min-width:900px){
  :root{--pad:40px}
  .nav-links{display:flex}
- .hero{padding:130px 0 80px;min-height:100vh;display:flex;align-items:center}
- .hero .wrap{grid-template-columns:1.1fr .9fr;gap:60px}
- .iphone{width:320px;height:658px;border-radius:58px}
- .screen,.glare{border-radius:48px}
+ .intro-card{padding:46px 44px 40px}
+ #eco{margin-top:-40vh;padding:60px 0 110px}
+ #eco .wrap{grid-template-columns:1fr 1fr;gap:60px}
+ .iphone{width:310px;height:636px;border-radius:56px}
+ .screen{border-radius:46px;clip-path:inset(0 round 46px);-webkit-clip-path:inset(0 round 46px)}
+ .notes{position:absolute;inset:0;pointer-events:none}
  section.band{padding:120px 0}
+ .vs .row div{padding:18px 22px;font-size:16px}
  .cases{margin:44px 0 0;padding:0;overflow:visible;display:grid;grid-template-columns:repeat(3,1fr)}
  .case{max-width:none}
  .dots{display:none}
  .steps{grid-template-columns:repeat(3,1fr)}
  .step{grid-template-columns:1fr;padding:24px}
- .plans{grid-template-columns:repeat(3,1fr);align-items:stretch}
+ .plans{grid-template-columns:1fr 1fr;align-items:stretch}
+ .keep{grid-template-columns:1fr auto auto;align-items:center;padding:24px 28px;gap:28px}
+ .trust{grid-template-columns:repeat(3,1fr)}
  .close .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
  .dock{display:none}
  footer{padding-bottom:40px}
@@ -201,31 +231,41 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--mu);fon
 
 <nav class="top" id="nav">
  <div class="wrap">
-  <a class="logo" href="#inicio" aria-label="Creatives FULL House"><img src="img/logo.png" alt="Creatives FULL House" width="115" height="36"></a>
-  <div class="nav-links"><a href="#trabajos">Trabajos</a><a href="#como">Cómo funciona</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></div>
-  <a class="btn b-or nav-cta" href="#contacto">Demo gratis</a>
+  <a class="logo" href="#intro" aria-label="Creatives FULL House"><img src="img/logo.png" alt="Creatives FULL House" width="108" height="34"></a>
+  <div class="nav-links"><a href="#eco">Ecosistema</a><a href="#trabajos">Trabajos</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></div>
+  <a class="btn b-or nav-cta" href="#apartar">Aparta tu demo</a>
  </div>
 </nav>
 
-<header class="hero" id="inicio">
+<section id="intro" aria-label="Creatives FULL House">
+ <div class="pin">
+  <div class="orb" id="orb"></div><div class="scan" id="scan"></div>
+  <div class="intro-in wrap" id="introIn">
+   <div class="intro-card glass">
+    <div class="who">Somos Creatives FULL House</div>
+    <h1>Ponemos la IA a trabajar para <em class="s">tu negocio.</em></h1>
+    <p>Somos una casa creativa de automatización, tecnología y desarrollo. Diseñamos sistemas que atienden, reservan y venden por ti, para negocios en cualquier parte del mundo.</p>
+    <div class="cue"><span class="m"></span>Desliza y mira cómo funciona</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="eco">
  <div class="wrap">
   <div>
-   <span class="eyebrow rv">Restaurantes, cafés y hoteles</span>
-   <h1 class="rv d1">Marcas que venden <em class="s">solas.</em></h1>
-   <p class="lead rv d2">Creamos tu identidad y la convertimos en un sistema que atiende, reserva y vende por ti: sitio, carta digital, QR de mesa, WhatsApp y Google, todo con tu propia estética.</p>
+   <span class="tag rv">Ecosistema digital</span>
+   <h2 class="rv d1">Tu restaurante, convertido en un <em class="s">ecosistema digital.</em></h2>
+   <p class="lead rv d2">Sitio, carta, reservas, QR de mesa, WhatsApp y Google conectados entre sí y con tu propia estética. Tu cliente encuentra, elige, reserva y vuelve. Tú solo atiendes.</p>
+   <div class="parts rv d2"><span>Sitio web</span><span>Carta digital</span><span>Reservas</span><span>QR de mesa</span><span>WhatsApp automático</span><span>Google y reseñas</span></div>
    <div class="ctas rv d3">
-    <a class="btn b-or" href="#contacto">Quiero mi demo gratis</a>
-    <a class="btn b-ln" href="#trabajos">Ver trabajos reales</a>
-   </div>
-   <div class="chips rv d3">
-    <span class="chip"><i></i>Demo lista en 48 horas</span>
-    <span class="chip">Pagas solo si te gusta</span>
-    <span class="chip">Español e inglés</span>
+    <a class="btn b-or" href="#apartar">Aparta tu demo en 24 h <span class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12L12 4M6 4h6v6"/></svg></span></a>
+    <a class="btn b-ln" href="#planes">Ver planes</a>
    </div>
   </div>
 
   <div class="stage rv d2" id="demo">
-   <div class="glow" id="glow"></div>
+   <div class="glow"></div>
    <div class="iphone" id="phone">
     <span class="btn-side"></span>
     <div class="screen">
@@ -238,8 +278,12 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--mu);fon
      <div class="feed" id="feed"><img id="shot" alt="" src="img/p-kizuna.webp" class="on"></div>
      <div class="hint" id="hint">Desliza dentro del teléfono</div>
      <div class="home"></div>
-     <div class="glare"></div>
     </div>
+   </div>
+   <div class="notes">
+    <div class="note glass n1"><span class="dot"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><b>Reserva confirmada</b><span>Mesa para 4 · hoy 8:00 pm</span></div></div>
+    <div class="note glass n2"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg></span><div><b>Nueva reseña en Google</b><span>★★★★★ "Volvemos seguro"</span></div></div>
+    <div class="note glass n3"><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.3z"/></svg></span><div><b>WhatsApp respondió solo</b><span>Horario, carta y ubicación enviados</span></div></div>
    </div>
    <div class="tabs" role="tablist" id="tabs">
     <button role="tab" aria-selected="true" data-i="0">Kizuna</button>
@@ -249,135 +293,205 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--mu);fon
    <p class="cap" id="cap"></p>
   </div>
  </div>
-</header>
+</section>
 
-<section class="band alt" id="kit">
+<section class="band alt" id="ya-tengo">
  <div class="wrap">
-  <span class="eyebrow rv">Lo que recibes</span>
-  <h2 class="rv d1">Todo tu negocio en el celular de tu cliente.</h2>
-  <p class="lead rv d2">Un solo sistema, con tu marca en cada pantalla. Tu equipo deja de contestar lo mismo y tú vendes más mesas.</p>
-  <div class="kit">
-   <div class="k rv"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M14 4v20M4 14h20"/></svg><h3>Identidad de marca</h3><p>Logo, colores y tono que nadie más tiene.</p></div>
-   <div class="k rv d1"><svg viewBox="0 0 28 28"><rect x="5" y="3" width="18" height="22" rx="3"/><path d="M9 9h10M9 13h10M9 17h6"/></svg><h3>Sitio y carta digital</h3><p>Rápida, con fotos y fácil de actualizar.</p></div>
-   <div class="k rv d2"><svg viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="18" rx="3"/><path d="M4 11h20M9 3v6M19 3v6M10 16l3 3 5-5"/></svg><h3>Reservas en 3 toques</h3><p>Personas, día y hora. Te llegan ordenadas.</p></div>
-   <div class="k rv"><svg viewBox="0 0 28 28"><rect x="4" y="4" width="8" height="8" rx="1.5"/><rect x="16" y="4" width="8" height="8" rx="1.5"/><rect x="4" y="16" width="8" height="8" rx="1.5"/><path d="M16 16h3v3h-3zM21 21h3v3h-3zM21 16h3M16 21v3"/></svg><h3>QR de mesa</h3><p>Abre tus links: carta, reserva y reseña.</p></div>
-   <div class="k rv d1"><svg viewBox="0 0 28 28"><path d="M5 23l1.6-4.6A9.5 9.5 0 1 1 10 21.6L5 23z"/><path d="M11 11.5c.5 2.5 2.5 4.6 5 5.2l1.4-1.4 2.2 1-.4 1.8c-4.5.6-9.6-4.5-9-9l1.8-.4 1 2.2-1.4 1.4"/></svg><h3>WhatsApp automático</h3><p>Responde horarios, carta y reservas por ti.</p></div>
-   <div class="k rv d2"><svg viewBox="0 0 28 28"><path d="M14 3l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L14 19.5 7.5 23l1.3-7.2L3.5 10.6l7.3-1z"/></svg><h3>Google y reseñas</h3><p>Ficha optimizada y más reseñas de 5 estrellas.</p></div>
+  <span class="tag rv">¿Ya tienes web o carta QR?</span>
+  <h2 class="rv d1">Tenerla no es lo mismo que <em class="s">vender con ella.</em></h2>
+  <p class="lead rv d2">La mayoría de restaurantes tiene una web que nadie visita y una carta en PDF que se ve mal en el celular. Así se compara lo que tienes con un ecosistema.</p>
+  <div class="vs rv d2">
+   <div class="row head"><div>Lo que tienen casi todos</div><div>Ecosistema FULL House</div></div>
+   <div class="row"><div>Carta en PDF que hay que ampliar con los dedos</div><div>Carta que se lee en un toque, con fotos y especiales del día</div></div>
+   <div class="row"><div>Reservas por mensajes que alguien contesta tarde</div><div>Reservas en 3 toques, confirmadas por WhatsApp</div></div>
+   <div class="row"><div>Domicilios solo por apps que se quedan con su comisión</div><div>Pedido directo por WhatsApp, sin comisión</div></div>
+   <div class="row"><div>Clientes felices que nunca dejan reseña</div><div>Cada mesa termina en una reseña de Google</div></div>
+   <div class="row"><div>Una web genérica igual a la de todos</div><div>Tu identidad en cada pantalla, imposible de confundir</div></div>
+   <div class="row"><div>No sabes quién vino ni cómo volver a llamarlo</div><div>Tu propia base de clientes para invitarlos de nuevo</div></div>
   </div>
  </div>
 </section>
 
-<section class="band" id="trabajos">
+<section class="band" id="calculadora">
  <div class="wrap">
-  <span class="eyebrow rv">Trabajos reales</span>
+  <span class="tag rv">Haz la cuenta</span>
+  <h2 class="rv d1">Lo que hoy le pagas <em class="s">a las apps.</em></h2>
+  <p class="lead rv d2">Mueve los valores con los números de tu negocio.</p>
+  <div class="calc">
+   <div class="field rv"><label for="q">Pedidos por apps al mes <output id="qo">300</output></label><input id="q" type="range" min="50" max="2000" step="10" value="300"></div>
+   <div class="field rv d1"><label for="t">Ticket promedio en dólares <output id="to">$25</output></label><input id="t" type="range" min="5" max="120" step="1" value="25"></div>
+   <div class="field rv"><label for="c">Comisión de la app <output id="co">25%</output></label><input id="c" type="range" min="10" max="35" step="1" value="25"></div>
+   <div class="field rv d1"><label for="d">Pedidos que pasarían a directo <output id="do">20%</output></label><input id="d" type="range" min="5" max="60" step="5" value="20"></div>
+   <div class="result rv d2">
+    <div class="k">Pagas en comisiones cada mes</div>
+    <div class="big" id="lost">$1,875</div>
+    <p class="sm" id="save"></p>
+   </div>
+  </div>
+  <p class="fine">Cálculo de referencia con los valores que elijas. Cada negocio es distinto.</p>
+ </div>
+</section>
+
+<section class="band alt" id="trabajos">
+ <div class="wrap">
+  <span class="tag rv">Trabajos reales</span>
   <h2 class="rv d1">Marcas que ya construimos.</h2>
   <p class="lead rv d2">Cada una con su propia estética. Ninguna se parece a la otra, y la tuya tampoco se va a parecer.</p>
   <div class="cases" id="cases">
    <article class="case rv">
     <div class="shots" style="background:radial-gradient(120% 90% at 50% 0%,#5c1410,#17110f 70%)"><img src="img/c-kizuna-1.webp" alt="Kizuna, inicio del sitio" loading="lazy"><img src="img/c-kizuna-3.webp" alt="Kizuna, carta y coctelería" loading="lazy"></div>
-    <div class="info"><span class="tag">ASIAN FUSION · BARRANQUILLA</span><h3>Kizuna</h3><p>Sitio, carta digital con coctelería ilustrada, reservas y links por QR para cada mesa.</p><ul><li>Carta digital</li><li>Coctelería de autor</li><li>Reservas</li><li>QR de mesa</li><li>Panel de host</li></ul></div>
+    <div class="info"><span class="t">ASIAN FUSION · BARRANQUILLA</span><h3>Kizuna</h3><p>Sitio, carta digital con coctelería ilustrada, reservas y links por QR para cada mesa.</p><ul><li>Carta digital</li><li>Coctelería de autor</li><li>Reservas</li><li>QR de mesa</li><li>Panel de host</li></ul></div>
    </article>
    <article class="case rv d1">
     <div class="shots" style="background:radial-gradient(120% 90% at 50% 0%,#1f5a3a,#0e2418 70%)"><img src="img/c-amalin-0.webp" alt="Amalín, bienvenida personalizada" loading="lazy"><img src="img/c-amalin-1.webp" alt="Amalín, carta por categorías" loading="lazy"></div>
-    <div class="info"><span class="tag">COFFEE BOUTIQUE · BARRANQUILLA</span><h3>Amalín Coffee</h3><p>Carta que saluda al cliente por su nombre, con café de especialidad, brunch y botón para llamar al mesero.</p><ul><li>Carta personalizada</li><li>Llamar al mesero</li><li>Reseñas</li><li>Tienda</li></ul></div>
+    <div class="info"><span class="t">COFFEE BOUTIQUE · BARRANQUILLA</span><h3>Amalín Coffee</h3><p>Carta que saluda al cliente por su nombre, con café de especialidad, brunch y botón para llamar al mesero.</p><ul><li>Carta personalizada</li><li>Llamar al mesero</li><li>Reseñas</li><li>Tienda</li></ul></div>
    </article>
    <article class="case rv d2">
     <div class="shots" style="background:radial-gradient(120% 90% at 50% 0%,#5a3420,#140e0b 70%)"><img src="img/c-marfil-2.webp" alt="Marfil, links del QR" loading="lazy"><img src="img/c-marfil-3.webp" alt="Marfil, sitio" loading="lazy"></div>
-    <div class="info"><span class="tag">STEAK HOUSE · BARRANQUILLA</span><h3>Marfil</h3><p>De cero a marca: nombre, identidad, sitio, carta, reservas y experiencia de mesa.</p><ul><li>Rebranding</li><li>Identidad</li><li>Sitio y carta</li><li>Reservas</li><li>QR de mesa</li></ul></div>
+    <div class="info"><span class="t">STEAK HOUSE · BARRANQUILLA</span><h3>Marfil</h3><p>De cero a marca: nombre, identidad, sitio, carta, reservas y experiencia de mesa.</p><ul><li>Rebranding</li><li>Identidad</li><li>Sitio y carta</li><li>Reservas</li><li>QR de mesa</li></ul></div>
    </article>
   </div>
   <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
  </div>
 </section>
 
-<section class="band alt" id="como">
+<section class="band" id="como">
  <div class="wrap">
-  <span class="eyebrow rv">Cómo funciona</span>
-  <h2 class="rv d1">Primero lo ves. Después decides.</h2>
+  <span class="tag rv">Cómo funciona</span>
+  <h2 class="rv d1">En 24 horas lo tienes <em class="s">en tu mano.</em></h2>
   <div class="steps">
-   <div class="step rv"><div><h3>Te armamos tu demo gratis</h3><p>Con tu nombre, tu carta y tu estilo. Lista en 48 horas, sin pagar nada.</p></div></div>
-   <div class="step rv d1"><div><h3>Si te gusta, la ajustamos contigo</h3><p>Pagas el 50% para arrancar y afinamos cada detalle por WhatsApp.</p></div></div>
-   <div class="step rv d2"><div><h3>La publicamos y empiezas a vender</h3><p>Con tu dominio, tus QR listos para imprimir y tu ficha de Google al día.</p></div></div>
+   <div class="step rv"><div><h3>Apartas tu plan con el 50%</h3><p>Ese pago reserva tu cupo de producción y se descuenta del total.</p></div></div>
+   <div class="step rv d1"><div><h3>Recibes tu demo en 24 horas</h3><p>Tu marca, tu carta y tus fotos funcionando en tu celular. Nada genérico.</p></div></div>
+   <div class="step rv d2"><div><h3>Ajustamos, publicamos y vendes</h3><p>Afinamos cada detalle por WhatsApp, pagas el resto y sale al aire con tu dominio y tus QR.</p></div></div>
   </div>
  </div>
 </section>
 
-<section class="band" id="planes">
+<section class="band alt" id="planes">
  <div class="wrap">
-  <span class="eyebrow rv">Planes</span>
-  <h2 class="rv d1">Precio claro, sin sorpresas.</h2>
-  <div class="seg rv d2" id="seg" role="group" aria-label="Región"></div>
-  <div class="plans" id="plans"></div>
-  <p class="note">Pago único por la puesta en marcha. El mantenimiento mensual es opcional.</p>
+  <span class="tag rv">Planes</span>
+  <h2 class="rv d1">Un precio. <em class="s">Cualquier país.</em></h2>
+  <p class="lead rv d2">Pago único por la puesta en marcha, en dólares. Apartas con el 50% y en 24 horas ves tu demo.</p>
+  <div class="plans">
+   <div class="plan" data-lit>
+    <span class="badge">PARA EMPEZAR A VENDER</span>
+    <h3>Plan FULL House</h3>
+    <p class="d">Tu restaurante completo en digital, listo para vender.</p>
+    <p class="price">$479<small>USD · pago único</small></p>
+    <p class="dep">Apartas con <b>$239.50</b> y recibes tu demo en 24 horas.</p>
+    <ul>
+     <li>Sitio web con tu marca, en español e inglés</li>
+     <li>Carta digital con fotos, categorías y especiales</li>
+     <li>Reservas en línea confirmadas por WhatsApp</li>
+     <li>Links de marca y QR de mesa listos para imprimir</li>
+     <li>WhatsApp con respuestas automáticas</li>
+     <li>Pedido directo por WhatsApp, sin comisión</li>
+     <li>Ficha de Google optimizada y sistema de reseñas</li>
+     <li>Publicación con tu dominio</li>
+    </ul>
+    <a class="btn b-ln" href="#apartar" data-plan="FULL House">Apartar FULL House</a>
+   </div>
+   <div class="plan pro" data-lit>
+    <span class="badge">EXPERIENCIA COMPLETA</span>
+    <h3>Plan Premium</h3>
+    <p class="d">Marca, tecnología y servicio en mesa a otro nivel.</p>
+    <p class="price">$989<small>USD · pago único</small></p>
+    <p class="dep">Apartas con <b>$494.50</b> y recibes tu demo en 24 horas.</p>
+    <ul>
+     <li class="plus">Todo lo del Plan FULL House</li>
+     <li>Identidad visual completa: logo, colores, tipografía y manual</li>
+     <li>Carta que saluda a cada cliente por su nombre</li>
+     <li>Botón para llamar al mesero desde la mesa</li>
+     <li>Panel para tu host con reservas y mesas</li>
+     <li>Tienda en línea con pagos</li>
+     <li>Página de eventos con cotizador</li>
+     <li>Base de datos de clientes para invitarlos de nuevo</li>
+    </ul>
+    <a class="btn b-or" href="#apartar" data-plan="Premium">Apartar Premium</a>
+   </div>
+  </div>
+  <div class="keep" data-lit>
+   <div><h3>Sostenimiento mensual</h3><p>Carta y precios al día, especiales y eventos del mes, publicaciones en Google, hosting y soporte por WhatsApp.</p></div>
+   <p class="p">$79.99<small>/ mes</small></p>
+   <p style="color:#f1e7de;font-size:14px">Menos de $2.70 al día. Opcional.</p>
+  </div>
+  <div class="trust">
+   <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Tu sitio, tu dominio y tus datos son tuyos siempre.</div>
+   <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Demo lista en 24 horas desde que apartas.</div>
+   <div><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>El 50% de apartado se descuenta del total.</div>
+  </div>
  </div>
 </section>
 
-<section class="band alt" id="preguntas">
+<section class="band" id="preguntas">
  <div class="wrap">
-  <span class="eyebrow rv">Preguntas</span>
+  <span class="tag rv">Preguntas</span>
   <h2 class="rv d1">Lo que nos preguntan siempre.</h2>
   <div class="faq">
-   <details class="rv"><summary>¿Tengo que pagar para ver mi demo?</summary><p>No. La preparamos antes de hablar de dinero. Si te gusta, pagas el 50% para publicarla.</p></details>
-   <details class="rv"><summary>¿Qué se automatiza exactamente?</summary><p>Reservas que llegan confirmadas por WhatsApp, respuestas a preguntas frecuentes, el paso de la mesa a la reseña en Google y tu carta actualizada en todos tus canales.</p></details>
+   <details class="rv"><summary>¿Por qué tengo que apartar para ver la demo?</summary><p>Porque tu demo no es una plantilla: la construimos con tu marca, tu carta y tus fotos en 24 horas. El apartado reserva ese tiempo de producción y se descuenta del total.</p></details>
+   <details class="rv"><summary>Ya tengo web. ¿Para qué necesito esto?</summary><p>Una web sola no reserva, no responde WhatsApp ni pide reseñas. El ecosistema conecta todo para que cada visita termine en una mesa, un pedido o una reseña.</p></details>
+   <details class="rv"><summary>¿Qué se automatiza exactamente?</summary><p>Reservas confirmadas por WhatsApp, respuestas a preguntas frecuentes, pedidos directos, el paso de la mesa a la reseña en Google y tu carta actualizada en todos tus canales.</p></details>
+   <details class="rv"><summary>¿El precio es igual en todos los países?</summary><p>Sí. Un solo precio en dólares para cualquier país. Atendemos en español e inglés.</p></details>
    <details class="rv"><summary>¿Necesito dominio y hosting?</summary><p>No. Si no tienes dominio lo registramos a tu nombre. El sitio siempre es tuyo.</p></details>
-   <details class="rv"><summary>¿Funciona con Uber Eats, DoorDash o Rappi?</summary><p>Sí. Integramos tus apps y además el pedido directo por WhatsApp, sin comisión.</p></details>
-   <details class="rv"><summary>¿Trabajan fuera de Colombia?</summary><p>Sí. Atendemos restaurantes, cafés y hoteles en Estados Unidos, México, Centroamérica y toda Latinoamérica, en español e inglés.</p></details>
+   <details class="rv"><summary>¿Tengo que pagar el sostenimiento?</summary><p>Es opcional. Si prefieres hacer los cambios tú, te entregamos todo listo para que lo manejes.</p></details>
   </div>
  </div>
 </section>
 
-<section class="band close" id="contacto">
+<section class="band alt close" id="apartar">
  <div class="wrap grid">
   <div>
-   <span class="eyebrow rv">Demo gratis</span>
-   <h2 class="rv d1">Mira tu negocio funcionando en 48 horas.</h2>
-   <p class="lead rv d2">Déjanos el nombre de tu negocio y tu Instagram o web. Te mandamos tu demo por WhatsApp.</p>
+   <span class="tag rv">Aparta tu demo</span>
+   <h2 class="rv d1">En 24 horas ves tu restaurante <em class="s">funcionando.</em></h2>
+   <p class="lead rv d2">Elige tu plan y déjanos tus datos. Te escribimos por WhatsApp con el link para apartar y arrancamos tu demo.</p>
    <div class="direct rv d3">
-    <a href="https://wa.me/573019388158?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20mi%20negocio"><svg class="ico" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg><div>+57 301 938 8158<span>Escríbenos por WhatsApp</span></div></a>
+    <a href="https://wa.me/573019388158?text=Hola%2C%20quiero%20apartar%20mi%20demo"><svg class="ico" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg><div>+57 301 938 8158<span>Escríbenos por WhatsApp</span></div></a>
     <a href="mailto:info@creativesfullhouse.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ff8a3d" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><div>info@creativesfullhouse.com<span>Respondemos el mismo día</span></div></a>
    </div>
   </div>
   <form class="form rv d2" id="f" novalidate>
-   <label>Nombre del negocio<input name="n" autocomplete="organization" placeholder="Ej. Casa Simera"></label>
-   <label>Instagram o sitio web<input name="w" placeholder="@tunegocio"></label>
-   <label>Tu WhatsApp o correo<input name="c" inputmode="email" placeholder="+1 305 000 0000"></label>
-   <label>Algo que debamos saber (opcional)<textarea name="m" rows="2" placeholder="Ej. Queremos reservas para eventos"></textarea></label>
-   <p class="err" id="err">Completa los tres primeros campos.</p>
-   <button class="btn b-wa" type="submit"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar y recibir mi demo</button>
+   <div class="pick" role="radiogroup" aria-label="Plan">
+    <label><input type="radio" name="p" value="FULL House" checked><span>FULL House<small>$479</small></span></label>
+    <label><input type="radio" name="p" value="Premium"><span>Premium<small>$989</small></span></label>
+   </div>
+   <label>Nombre del restaurante<input name="n" autocomplete="organization" placeholder="Ej. Casa Simera"></label>
+   <label>Instagram o sitio web<input name="w" placeholder="@turestaurante"></label>
+   <label>Tu WhatsApp<input name="c" inputmode="tel" placeholder="+1 305 000 0000"></label>
+   <p class="err" id="err">Completa los tres campos.</p>
+   <button class="btn b-or" type="submit">Apartar mi demo</button>
   </form>
  </div>
 </section>
 
 <footer>
- <div class="wrap"><img src="img/logo.png" alt="Creatives FULL House" width="165" height="52" style="margin-bottom:14px">Creatives FULL House · Branding y automatización para gastronomía y hospitalidad<br>Bogotá · Miami</div>
+ <div class="wrap"><img src="img/logo.png" alt="Creatives FULL House" width="150" height="47" style="margin-bottom:14px">Casa creativa de automatización, tecnología y desarrollo.<br>Bogotá · Miami · Para todo el mundo</div>
 </footer>
 
 <div class="dock" id="dock">
- <a class="btn b-or" href="#contacto">Quiero mi demo gratis</a>
- <a class="btn b-wa wa" aria-label="WhatsApp" href="https://wa.me/573019388158?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20mi%20negocio"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg></a>
+ <a class="btn b-or" href="#apartar">Aparta tu demo en 24 h</a>
+ <a class="btn b-wa wa" aria-label="WhatsApp" href="https://wa.me/573019388158?text=Hola%2C%20quiero%20apartar%20mi%20demo"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg></a>
 </div>
 
 <script>
 (()=>{
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
-
-/* aparicion */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv,.note').forEach(el=>io.observe(el));
+const lio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});
+document.querySelectorAll('[data-lit]').forEach(el=>lio.observe(el));
 
-/* telefono */
 const D=[
- {src:'img/p-kizuna.webp',sb:'#fff',bg:'#3a0e0b',cap:'<b>Kizuna.</b> El QR de la mesa abre esto: reserva, carta y cócteles en un toque.'},
- {src:'img/p-amalin.webp',sb:'#163d27',bg:'#f6f1e8',cap:'<b>Amalín.</b> La carta saluda por el nombre y el cliente llama al mesero desde el celular.'},
- {src:'img/p-marfil.webp',sb:'#fff',bg:'#2a1a12',cap:'<b>Marfil.</b> Carta, reservas y reseña con la misma elegancia del salón.'}
+ {src:'img/p-kizuna.webp',sb:'#fff',bg:'#17110f',cap:'<b>Kizuna.</b> El QR de la mesa abre esto: reserva, carta y cócteles en un toque.'},
+ {src:'img/p-amalin.webp',sb:'#163d27',bg:'#f4efe6',cap:'<b>Amalín.</b> La carta saluda por el nombre y el cliente llama al mesero desde el celular.'},
+ {src:'img/p-marfil.webp',sb:'#fff',bg:'#1a1410',cap:'<b>Marfil.</b> Carta, reservas y reseña con la misma elegancia del salón.'}
 ];
 const feed=$('feed'),shot=$('shot'),sbar=$('sbar'),cap=$('cap'),hint=$('hint'),tabs=$('tabs');
 D.forEach(d=>{const i=new Image();i.src=d.src});
 let cur=0,dir=1,paused=0,last=0,touched=false,cycle=null;
 function show(i){cur=i;const d=D[i];shot.classList.remove('on');
  setTimeout(()=>{shot.src=d.src;feed.scrollTop=0;dir=1;shot.onload=()=>shot.classList.add('on');if(shot.complete)shot.classList.add('on')},220);
- sbar.style.color=d.sb;sbar.style.background=d.bg;cap.innerHTML=d.cap;
+ sbar.style.color=d.sb;feed.style.background=d.bg;cap.innerHTML=d.cap;
  [...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));}
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);paused=performance.now()+2500;restartCycle()});
 function step(t){
@@ -393,34 +507,32 @@ const stop=()=>{paused=performance.now()+5000;if(!touched){touched=true;hint.sty
 function restartCycle(){clearInterval(cycle);if(!R)cycle=setInterval(()=>{if(performance.now()>paused)show((cur+1)%D.length)},11000)}
 show(0);restartCycle();
 setTimeout(()=>{if(!touched)hint.style.opacity=0},6000);
-const clk=()=>{const d=new Date();$('clock').textContent=d.getHours()%12||12;$('clock').textContent+=':'+String(d.getMinutes()).padStart(2,'0')};clk();setInterval(clk,30000);
+const clk=()=>{const d=new Date();$('clock').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0')};clk();setInterval(clk,30000);
 
-/* scroll: nav, dock, inclinacion del telefono */
-const nav=$('nav'),dock=$('dock'),phone=$('phone'),glow=$('glow'),contact=$('contacto');
+const nav=$('nav'),dock=$('dock'),introIn=$('introIn'),orb=$('orb'),contact=$('apartar');
 let tk=false;
-function frame(){tk=false;const y=scrollY;nav.classList.toggle('solid',y>10);
- const cr=contact.getBoundingClientRect();dock.classList.toggle('on',y>innerHeight*.9&&cr.top>innerHeight*.6);
- if(!R){const p=Math.min(1,y/700);phone.style.transform=`perspective(1200px) rotateX(${p*10}deg) rotateY(${-6+p*6}deg) translateY(${p*-20}px)`;glow.style.transform=`translateX(-50%) scale(${1+p*.3})`;glow.style.opacity=.55-p*.25}}
+function frame(){tk=false;const y=scrollY,h=innerHeight;nav.classList.toggle('solid',y>h*.5);
+ const p=Math.min(1,Math.max(0,y/(h*.55)));
+ introIn.style.opacity=1-p;
+ if(!R){introIn.style.transform=`translateY(${-p*60}px) scale(${1-p*.06})`;introIn.style.filter=`blur(${p*8}px)`;orb.style.transform=`translate(-50%,-50%) scale(${1+p*.35})`;orb.style.opacity=.9-p*.9;$("scan").style.opacity=1-p}
+ const cr=contact.getBoundingClientRect();dock.classList.toggle('on',y>h*.9&&cr.top>h*.6);}
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});frame();
 
-/* carrusel de trabajos */
 const cases=$('cases'),dots=[...$('dots').children];
 cases.addEventListener('scroll',()=>{const w=cases.firstElementChild.offsetWidth+14;const i=Math.round(cases.scrollLeft/w);dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
 
-/* planes */
-const regions=[{id:'us',label:'Estados Unidos',p:[497,797,97]},{id:'pa',label:'Panamá y Costa Rica',p:[397,597,77]},{id:'mx',label:'México y Centroamérica',p:[297,497,57]}];
-const P=[{n:'Arranque',d:'Para salir al aire con tu marca.',i:['Landing con tu identidad','Carta digital por categorías','Links de marca para el QR','Reservas por WhatsApp']},{n:'Completo',d:'El sistema entero, automatizado.',hot:1,i:['Todo lo de Arranque','Sitio con especiales, eventos y reseñas','QR de mesa listos para imprimir','Ficha de Google optimizada','Respuestas automáticas por WhatsApp']},{n:'Mantenimiento',d:'Lo mantenemos vivo cada mes.',m:1,i:['Cambios de carta y precios','Especiales y eventos del mes','Publicaciones en Google','Soporte por WhatsApp']}];
-let reg='us';const seg=$('seg'),plans=$('plans');
-function render(){const r=regions.find(x=>x.id===reg);
- seg.innerHTML=regions.map(x=>`<button type="button" data-r="${x.id}" aria-pressed="${x.id===reg}">${x.label}</button>`).join('');
- plans.innerHTML=P.map((x,k)=>`<div class="plan${x.hot?' hot':''}">${x.hot?'<span class="badge">EL MÁS ELEGIDO</span>':''}<h3>${x.n}</h3><p class="d">${x.d}</p><p class="price">USD ${r.p[k]}<small>${x.m?'/ mes':'pago único'}</small></p><ul>${x.i.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn ${x.hot?'b-or':'b-ln'}" href="#contacto">Empezar con mi demo gratis</a></div>`).join('')}
-seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){reg=b.dataset.r;render()}});render();
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function calc(){const q=+$('q').value,t=+$('t').value,c=+$('c').value,d=+$('d').value;
+ $('qo').textContent=q;$('to').textContent='$'+t;$('co').textContent=c+'%';$('do').textContent=d+'%';
+ const lost=q*t*c/100,rec=lost*d/100;$('lost').textContent=fmt(lost);
+ $('save').innerHTML=`Si solo el ${d}% de esos pedidos pasa a tu WhatsApp, recuperas <b>${fmt(rec)} al mes</b>. Eso es <b>${(rec/79.99).toFixed(1)} veces</b> lo que cuesta el sostenimiento.`;}
+['q','t','c','d'].forEach(id=>$(id).addEventListener('input',calc));calc();
 
-/* formulario a WhatsApp */
 const f=$('f'),err=$('err');
-f.addEventListener('submit',e=>{e.preventDefault();const n=f.n.value.trim(),w=f.w.value.trim(),c=f.c.value.trim();
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const r=f.querySelector(`input[value="${a.dataset.plan}"]`);if(r)r.checked=true}));
+f.addEventListener('submit',e=>{e.preventDefault();const n=f.n.value.trim(),w=f.w.value.trim(),c=f.c.value.trim(),p=f.p.value;
  if(!n||!w||!c){err.style.display='block';return}err.style.display='none';
- const m=`Hola, quiero ver la demo de ${n} (${w}). Mi contacto: ${c}.${f.m.value.trim()?' '+f.m.value.trim():''}`;
+ const m=`Hola, quiero apartar el plan ${p} para ${n} (${w}). Mi WhatsApp: ${c}.`;
  location.href='https://wa.me/573019388158?text='+encodeURIComponent(m)});
 f.addEventListener('input',()=>{err.style.display='none'});
 })();
