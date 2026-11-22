@@ -615,7 +615,7 @@ const Q=[
 ];
 let qi=0,ans=[];const quiz=$('quiz');
 function qrender(){$('qtext').textContent=Q[qi].q;$('qstep').textContent=`Pregunta ${qi+1} de ${Q.length}`;$('qbar').style.width=(qi/Q.length*100)+'%'}
-function qend(){const s=ans.filter(Boolean).length;quiz.classList.add('done');
+function qend(){const s=ans.filter(Boolean).length;quiz.classList.add('done');try{history.pushState(null,'','/diagnostico/resultado')}catch(e){}
  $('score').innerHTML=`${s}<small>/${Q.length}</small>`;
  $('qtitle').textContent=s<=2?'Tu restaurante está dejando pasar casi todo.':s<=4?'Vas bien, pero hay ventas que se te escapan.':'Estás adelante, pero aún falta.';
  $('qmsg').textContent=s===Q.length?'Te mostramos cómo llevarlo al siguiente nivel con tu propia marca.':`Tienes ${Q.length-s} ${Q.length-s===1?'oportunidad':'oportunidades'} sin activar. En tu demo te mostramos cómo se ve tu restaurante con ${Q.length-s===1?'ella':'ellas'} funcionando.`;
@@ -671,10 +671,11 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  err.style.display='none';sendb.disabled=true;sendb.textContent='Enviando...';
  const diag=ans.length===Q.length?`${ans.filter(Boolean).length}/${Q.length}`:'no lo hizo';
  try{const r=await fetch('https://formsubmit.co/ajax/agency@creativesfullhouse.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...v,diagnostico:diag,_subject:`Nueva demo ${v.plan}: ${v.restaurante}`,_template:'table',_captcha:'false'})});
-  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw 0;f.classList.add('sent')}
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw 0;f.classList.add('sent');try{history.pushState(null,'','/gracias')}catch(e){}}
  catch(x){sendb.disabled=false;sendb.textContent='Quiero mi demo';err.textContent='No pudimos enviar. Inténtalo de nuevo o escríbenos al correo de abajo.';err.style.display='block'}});
 f.addEventListener('input',()=>{err.style.display='none'});
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0be9f18d5e8146b8a40051007617d5a2", "spa": true}'></script>
 </body>
 </html>
