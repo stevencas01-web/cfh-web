@@ -205,7 +205,7 @@ section.band{padding:84px 0;position:relative}
 .sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .35s}
 .sheet .panel{position:relative;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;background:var(--s1);border:1px solid var(--line);padding:12px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.sheet.on{pointer-events:auto}
+.sheet{visibility:hidden;transition:visibility 0s .45s}.sheet.on{pointer-events:auto;visibility:visible;transition:none}
 .sheet.on .bg{opacity:1}
 .sheet.on .panel{transform:none}
 .grab{width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.25);margin:0 auto 16px}
@@ -283,7 +283,7 @@ footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mu);fon
  .deck{margin:36px 0 0;padding:20px calc(50% - 180px) 30px}
  .pc{flex-basis:360px}
  .sheet{align-items:center}
- .sheet .panel{border-radius:28px;padding:26px 30px 30px}
+ .sheet .panel{border-radius:28px;padding:26px 30px 30px}.sheet .panel{opacity:0;transform:translateY(30px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}.sheet.on .panel{opacity:1;transform:none}
  .grab{display:none}
  .close .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
  .dock{display:none}
