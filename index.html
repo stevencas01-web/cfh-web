@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Creatives FULL House · Ponemos la IA a trabajar para tu negocio</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="/favicon.ico?v=2">
 <meta name="description" content="Casa creativa de automatización, tecnología y desarrollo. Convertimos tu restaurante en un ecosistema digital: página web, menú, reservas, QR con linktree, WhatsApp y Google.">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:title" content="Creatives FULL House · Ecosistemas digitales para restaurantes">
@@ -290,6 +291,34 @@ footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mu);fon
  footer{padding-bottom:40px}
 }
 .pres{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:34px}.pmap{max-width:640px}.plist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;margin:0}.plist li{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;background:var(--s2)}.plist li.wide{grid-column:span 2}.plist li b{font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px}.plist li b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(255,97,0,.22)}.plist li span{font-size:13px;color:var(--mu);padding-left:19px}@media(max-width:860px){.pres{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* fx layer */
+.fx-bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ff6100,#ffb38a);z-index:9999;pointer-events:none}
+.fx-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,122,26,.20),transparent 45%);z-index:1;mix-blend-mode:screen}
+.fx-host:hover>.fx-spot{opacity:1}
+.fx-host{transition:box-shadow .35s,border-color .35s}
+.fx-host:hover{box-shadow:0 0 0 1px rgba(255,122,26,.45),0 18px 50px -18px rgba(255,97,0,.55)}
+.fx-tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.btn{transition:translate .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .3s}
+.btn:hover{filter:brightness(1.08);box-shadow:0 10px 30px -8px rgba(255,97,0,.7)}
+.fx-cur,.fx-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9998;border-radius:50%;translate:-50% -50%}
+.fx-cur{width:8px;height:8px;background:#ff6100}
+.fx-ring{width:36px;height:36px;border:1.5px solid rgba(255,138,61,.7);transition:width .25s,height .25s,background .25s,border-color .25s}
+.fx-ring.big{width:64px;height:64px;background:rgba(255,97,0,.12);border-color:rgba(255,138,61,.9)}
+.fx-lit{box-shadow:0 0 0 1px rgba(255,122,26,.5),0 0 40px -10px rgba(255,97,0,.6)!important}
+#presencia .pmap circle{transition:opacity .6s,r .3s}
+#presencia:not(.fx-on) .pmap circle{opacity:0}
+#presencia .pmap circle[fill="#5a2a10"]{transform-box:fill-box;transform-origin:center;animation:fxpulse 2.4s ease-out infinite}
+#presencia .pmap text{transition:opacity .6s .9s,fill .3s}
+#presencia:not(.fx-on) .pmap text{opacity:0}
+#presencia .pmap .hi{fill:#ffb38a}
+@keyframes fxpulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.plist li{transition:transform .3s,border-color .3s,background .3s;cursor:default}
+.plist li:hover,.plist li.hi{transform:translateX(6px);border-color:rgba(255,122,26,.6);background:#201a16}
+.shots img,.case img{transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.case:hover img{scale:1.04}
+@media (hover:none),(prefers-reduced-motion:reduce){.fx-cur,.fx-ring{display:none}}
+@media (prefers-reduced-motion:reduce){.fx-bar{display:none}#presencia .pmap circle,#presencia .pmap text{opacity:1!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -690,5 +719,32 @@ f.addEventListener('input',()=>{err.style.display='none'});
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0be9f18d5e8146b8a40051007617d5a2", "spa": true}'></script>
+<script>
+(()=>{const R=matchMedia('(prefers-reduced-motion:reduce)').matches,H=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const bar=document.createElement('div');bar.className='fx-bar';document.body.appendChild(bar);
+let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-innerHeight||1))+')';const o=document.getElementById('orb');if(o&&!R)o.style.translate='0 '+Math.min(h.scrollTop*.25,300)+'px'})},{passive:true});
+const hosts=document.querySelectorAll('.pc,.case,.step,.plist li,.intro-card,.quiz,.field');
+hosts.forEach(el=>{if(getComputedStyle(el).position==='static')el.style.position='relative';el.classList.add('fx-host');const sp=document.createElement('span');sp.className='fx-spot';el.appendChild(sp);
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')})});
+if(H&&!R){
+ document.querySelectorAll('.case,.step,.intro-card').forEach(el=>{el.classList.add('fx-tilt');
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateY(-4px)`});
+  el.addEventListener('pointerleave',()=>{el.style.transform=''})});
+ document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left)/r.width-.5)*10}px ${((e.clientY-r.top)/r.height-.5)*8}px`});b.addEventListener('pointerleave',()=>{b.style.translate=''})});
+ const c=document.createElement('div'),g=document.createElement('div');c.className='fx-cur';g.className='fx-ring';document.body.append(c,g);
+ let mx=-99,my=-99,gx=-99,gy=-99;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px';g.classList.toggle('big',!!e.target.closest('a,button,.pc,.case,.plist li,input,select,textarea'))},{passive:true});
+ (function loop(){gx+=(mx-gx)*.18;gy+=(my-gy)*.18;g.style.left=gx+'px';g.style.top=gy+'px';requestAnimationFrame(loop)})();
+ const orb=document.getElementById('orb');if(orb)addEventListener('pointermove',e=>{orb.style.rotate=((e.clientX/innerWidth-.5)*6)+'deg'},{passive:true});
+}
+const pres=document.getElementById('presencia');
+if(pres){const svg=pres.querySelector('svg');const cs=[...svg.querySelectorAll('circle')];const W=svg.viewBox.baseVal.width||682;
+ cs.forEach(ci=>{const x=+ci.getAttribute('cx');ci.style.transitionDelay=(R?0:(x/W*0.9+Math.random()*.15)).toFixed(2)+'s'});
+ new IntersectionObserver((en,ob)=>{en.forEach(e=>{if(e.isIntersecting){pres.classList.add('fx-on');ob.disconnect()}})},{threshold:.25}).observe(pres);
+ const texts=[...svg.querySelectorAll('text')];
+ pres.querySelectorAll('.plist li').forEach(li=>{const n=li.querySelector('b').textContent.trim().toUpperCase();const t=texts.find(t=>t.textContent===n);if(!t)return;
+  li.addEventListener('pointerenter',()=>t.classList.add('hi'));li.addEventListener('pointerleave',()=>t.classList.remove('hi'))});}
+if(!H){const io=new IntersectionObserver(en=>en.forEach(e=>e.target.classList.toggle('fx-lit',e.isIntersecting)),{rootMargin:'-40% 0px -40% 0px'});document.querySelectorAll('.pc,.case,.step').forEach(el=>io.observe(el))}
+})();
+</script>
 </body>
 </html>
