@@ -201,7 +201,7 @@ section.band{padding:84px 0;position:relative}
 .pc .more{margin-top:auto;align-self:center;display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;color:#fff;position:relative;z-index:2}
 .pc.p4{background:radial-gradient(120% 70% at 20% 0%,#2a2a30,#121215 70%)}
 .cur{display:flex;gap:4px;width:max-content;margin:26px auto 0;padding:4px;border-radius:99px;border:1px solid var(--line);background:var(--s1)}.cur button{border:0;background:none;color:var(--mu);font:600 13px Poppins,sans-serif;letter-spacing:.06em;padding:8px 16px;border-radius:99px;cursor:pointer}.cur button.on{background:var(--or);color:#fff}
-.curnote{text-align:center;font-size:12.5px;color:var(--mu);opacity:.75;margin:0 var(--pad) 14px}
+.conv{text-align:center;margin:0 var(--pad) 16px;font-size:12.5px;color:var(--mu)}.conv label{display:inline-flex;align-items:center;gap:8px;opacity:.85}.conv select{font:500 12.5px Poppins,sans-serif;color:var(--tx);background:var(--s1);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer}.conv p{margin-top:8px;opacity:.75;max-width:640px;margin-left:auto;margin-right:auto}
 .pnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
 .pnav button{padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--mu);border:1px solid var(--line);transition:all .25s}
 .pnav button.on{background:var(--tx);color:#0a0a0b;border-color:var(--tx)}
@@ -625,8 +625,7 @@ setTimeout(finish,2100);
   <h2 class="rv d1">Elige cómo quieres <em class="s">empezar a vender más.</em></h2>
   <p class="lead rv d2">Tres opciones, eliges una. Arrancas con el 60% y el resto lo pagas a la entrega.</p>
  </div>
- <div class="cur" id="cur" role="group" aria-label="Moneda"><button type="button" data-c="COP">COP</button><button type="button" data-c="USD">USD</button></div>
- <div class="deck" id="deck">
+  <div class="deck" id="deck">
   <article class="pc p1" data-p="0">
    <span class="k">Opción 01 · Full House</span>
    <h3>Marca, espacio y canal digital</h3>
@@ -660,7 +659,7 @@ setTimeout(finish,2100);
    <button class="more glass" type="button">Ver detalles</button>
   </article>
  </div>
- <p class="curnote" id="curnote"></p>
+ <div class="conv" id="conv"><label>Ver en tu moneda <select id="convsel" aria-label="Moneda"><option value="">Elegir</option><option value="COP">Peso colombiano</option><option value="MXN">Peso mexicano</option><option value="ARS">Peso argentino</option><option value="CRC">Colón costarricense</option><option value="PEN">Sol peruano</option><option value="CLP">Peso chileno</option><option value="EUR">Euro</option></select></label><p id="convout">Valores en dólares estadounidenses. En Panamá y Ecuador se paga en dólares.</p></div>
  <div class="pnav" id="pnav"><button type="button">Full House</button><button class="on" type="button">Integral</button><button type="button">Esencial</button><button type="button">Suscripción</button></div>
 </section>
 
@@ -820,7 +819,7 @@ cases.addEventListener('scroll',()=>{const w=cases.firstElementChild.offsetWidth
 /* planes */
 const CUR={USD:{f:n=>'US$'+n.toLocaleString('de-DE'),pr:[2950,1690,890,149],ad:[1770,1014,534],cf:290,rx:120,note:'Valores en dólares estadounidenses. No incluyen impuestos locales ni comisiones de transferencia internacional.'},
  COP:{f:n=>'$'+n.toLocaleString('de-DE'),pr:[6890000,3890000,2200000,269000],ad:[4134000,2334000,1320000],cf:790000,rx:250000,note:'Valores en pesos colombianos, antes de IVA.'}};
-let money=(()=>{try{const v=localStorage.getItem('cfhCur');if(v)return v}catch(e){}const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');return tz==='America/Bogota'||/-CO$/i.test(navigator.language||'')?'COP':'USD'})();
+let money='USD';
 const P=[
  {k:'Opción 01 · Full House',h:'Marca, espacio y canal digital',t:'20 a 30 días hábiles · 3 rondas de cambios en identidad y web',v:'Full House',l:['Diagnóstico del negocio, competencia y cliente','Estrategia digital, arquetipo, personalidad y tono de marca','2 propuestas de logo y desarrollo de la elegida','Manual de marca completo: versiones, paleta, tipografías y patrones','Hasta 10 aplicaciones con mockups: uniformes, empaques, papelería, señalética y redes','3 renders del local: fachada, interior y un punto clave','Página web en español e inglés, publicada en tu dominio','Menú digital con QR y menú físico','Reservas con confirmación por WhatsApp','Respuestas automáticas de WhatsApp','Linktree con QR para mesas y redes','Perfil de Google y estrategia de reseñas','Tarjeta de fidelización en Apple Wallet y Google Wallet, con sellos o puntos','Pedidos en la mesa, para recoger y a domicilio, con pago en línea','Llamar al mesero desde la mesa','Reservas por zonas con anticipo en línea','Varios menús (día, noche, bebidas), menú del día programado y cupones','Menú en las pantallas del local y en varios idiomas','Medición con Meta Pixel y Google Analytics','Capacitación para actualizar menú y precios']},
  {k:'Opción 02 · Integral',h:'La base que más rápido se paga',t:'10 a 15 días hábiles · 3 rondas de cambios en identidad y web',v:'Integral',l:['2 propuestas de logo y desarrollo de la elegida','Versiones, paleta, tipografías y guía de marca','Página web de hasta 6 secciones: inicio, concepto, carta, galería, ubicación y contacto','Botón directo a WhatsApp','Publicación en tu dominio','Menú digital con fotos y precios, con QR para mesas','Menú físico con la nueva marca, listo para imprimir']},
@@ -833,8 +832,14 @@ function detail(i){const c=CUR[money];return i<3?`Anticipo de ${c.f(c.ad[i])} pa
 function setCur(v){money=v;try{localStorage.setItem('cfhCur',v)}catch(e){}
  document.querySelectorAll('[data-pr]').forEach(e=>e.innerHTML=price(+e.dataset.pr));document.querySelectorAll('[data-dp]').forEach(e=>e.textContent=dep(+e.dataset.dp));
  document.querySelectorAll('[data-fp]').forEach(e=>e.textContent=CUR[money].f(CUR[money].pr[+e.dataset.fp]));
- $('curnote').textContent=CUR[money].note;$('deck').classList.toggle('cop',money==='COP');[...$('cur').children].forEach(b=>b.classList.toggle('on',b.dataset.c===money))}
-$('cur').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCur(b.dataset.c)});setCur(money);
+ }
+setCur('USD');
+const FX={COP:3900,MXN:18.5,ARS:1450,CRC:505,PEN:3.6,CLP:930,EUR:.92};let fxLive=false;
+fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{if(j&&j.rates){Object.keys(FX).forEach(k=>{if(j.rates[k])FX[k]=j.rates[k]});fxLive=true;conv()}}).catch(()=>{});
+function conv(){const c=$('convsel').value,o=$('convout');if(!c){o.textContent='Valores en dólares estadounidenses. En Panamá y Ecuador se paga en dólares.';return}
+ const r=FX[c],f=n=>Math.round(n*r).toLocaleString('es-CO')+' '+c,p=CUR.USD.pr;
+ o.textContent=`Aproximado: Full House ${f(p[0])} · Integral ${f(p[1])} · Esencial ${f(p[2])} · Suscripción ${f(p[3])} al mes. Se cobra en dólares${fxLive?' al cambio del día':''}.`}
+$('convsel').addEventListener('change',conv);
 const deck=$('deck'),cards=[...deck.children],pnav=[...$('pnav').children],sheet=$('sheet');
 let ptk=false;
 function deckFx(){ptk=false;const r=deck.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;
