@@ -192,13 +192,17 @@ section.band{padding:84px 0;position:relative}
 .pc h3{font-size:30px;margin-top:10px;color:#fff}
 .pc .pitch{font-size:15px;color:rgba(255,255,255,.9);margin-top:8px;line-height:1.45}
 .pc .price{font-size:54px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:22px;color:#fff}
-.pc .price small{font-size:15px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.85);margin-left:6px}
+.pc .price small{display:block;font-size:14px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.85);margin:8px 0 0}
+.deck.cop .pc .price{font-size:40px}
 .pc .dep{font-size:14px;color:rgba(255,255,255,.9);margin-top:8px}
 .pc ul{list-style:none;margin-top:18px;display:grid;gap:8px}
 .pc li{display:flex;gap:9px;font-size:14.5px;color:#fff;line-height:1.35}
 .pc li:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fff;margin-top:7px;opacity:.85}
 .pc .more{margin-top:auto;align-self:center;display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;color:#fff;position:relative;z-index:2}
-.pnav{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.pc.p4{background:radial-gradient(120% 70% at 20% 0%,#2a2a30,#121215 70%)}
+.cur{display:flex;gap:4px;width:max-content;margin:26px auto 0;padding:4px;border-radius:99px;border:1px solid var(--line);background:var(--s1)}.cur button{border:0;background:none;color:var(--mu);font:600 13px Poppins,sans-serif;letter-spacing:.06em;padding:8px 16px;border-radius:99px;cursor:pointer}.cur button.on{background:var(--or);color:#fff}
+.curnote{text-align:center;font-size:12.5px;color:var(--mu);opacity:.75;margin:0 var(--pad) 14px}
+.pnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
 .pnav button{padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--mu);border:1px solid var(--line);transition:all .25s}
 .pnav button.on{background:var(--tx);color:#0a0a0b;border-color:var(--tx)}
 
@@ -541,7 +545,7 @@ setTimeout(finish,2100);
   <span class="tag rv">Cómo funciona</span>
   <h2 class="rv d1">En 24 horas lo tienes <em class="s">en tu mano.</em></h2>
   <div class="steps">
-   <div class="step rv"><div><h3>Apartas tu plan con el 50%</h3><p>Ese pago reserva tu cupo de producción y se descuenta del total.</p></div></div>
+   <div class="step rv"><div><h3>Apartas tu plan con el 60%</h3><p>Ese pago reserva tu cupo de producción y se descuenta del total.</p></div></div>
    <div class="step rv d1"><div><h3>Recibes tu demo en 24 horas</h3><p>Tu marca, tu menú y tus fotos funcionando en tu celular. Nada genérico.</p></div></div>
    <div class="step rv d2"><div><h3>Ajustamos, publicamos y vendes</h3><p>Afinamos cada detalle contigo, pagas el resto y sale al aire con tu dominio y tus QR.</p></div></div>
   </div>
@@ -552,35 +556,45 @@ setTimeout(finish,2100);
  <div class="wrap">
   <span class="tag rv">Planes</span>
   <h2 class="rv d1">Elige cómo quieres <em class="s">empezar a vender más.</em></h2>
-  <p class="lead rv d2">Apartas con el 50% y en 24 horas ves tu restaurante funcionando.</p>
+  <p class="lead rv d2">Tres opciones, eliges una. Arrancas con el 60% y el resto lo pagas a la entrega.</p>
  </div>
+ <div class="cur" id="cur" role="group" aria-label="Moneda"><button type="button" data-c="COP">COP</button><button type="button" data-c="USD">USD</button></div>
  <div class="deck" id="deck">
   <article class="pc p1" data-p="0">
-   <span class="k">Plan FULL House</span>
-   <h3>Todo para vender todos los días</h3>
-   <p class="price">$479<small>pago único</small></p>
-   <p class="dep">Apartas con $239.50</p>
-   <ul><li>Página web y menú con tu marca</li><li>Reservas y domicilios automáticos</li><li>QR con linktree y reseñas</li></ul>
+   <span class="k">Opción 01 · Full House</span>
+   <h3>Marca, espacio y canal digital</h3>
+   <p class="price" data-pr="0"></p>
+   <p class="dep" data-dp="0"></p>
+   <ul><li>Estrategia y manual de marca completo</li><li>10 aplicaciones y 3 renders del local</li><li>Ecosistema digital completo</li></ul>
    <button class="more glass" type="button">Ver detalles</button>
   </article>
   <article class="pc p2" data-p="1">
-   <span class="k">Plan Premium · El más completo</span>
-   <h3>Para el restaurante que quieren recordar</h3>
-   <p class="price">$989<small>pago único</small></p>
-   <p class="dep">Apartas con $494.50</p>
-   <ul><li>Identidad visual completa</li><li>Base de clientes con recordatorios</li><li>Mesero a un toque desde la mesa</li></ul>
+   <span class="k">Opción 02 · Recomendada</span>
+   <h3>Integral: la base que más rápido se paga</h3>
+   <p class="price" data-pr="1"></p>
+   <p class="dep" data-dp="1"></p>
+   <ul><li>Identidad visual y guía de marca</li><li>Página web y menú digital con QR</li><li>Menú físico con la nueva marca</li></ul>
    <button class="more glass" type="button">Ver detalles</button>
   </article>
   <article class="pc p3" data-p="2">
+   <span class="k">Opción 03 · Esencial</span>
+   <h3>Para empezar con pie firme</h3>
+   <p class="price" data-pr="2"></p>
+   <p class="dep" data-dp="2"></p>
+   <ul><li>Identidad visual completa</li><li>Guía de marca con usos correctos</li><li>Menú físico listo para imprimir</li></ul>
+   <button class="more glass" type="button">Ver detalles</button>
+  </article>
+  <article class="pc p4" data-p="3">
    <span class="k">Suscripción mensual</span>
    <h3>Tu ecosistema digital, siempre al día</h3>
-   <p class="price">$79.99<small>al mes</small></p>
-   <p class="dep">Sin pago inicial si tomas un plan</p>
-   <ul><li>Web, menú QR y reservas funcionando</li><li>Cambios de menú y precios cuando pidas</li><li>Soporte por WhatsApp y reporte mensual</li></ul>
+   <p class="price" data-pr="3"></p>
+   <p class="dep" data-dp="3"></p>
+   <ul><li>Menú, precios y especiales al día</li><li>Reservas y WhatsApp funcionando</li><li>Soporte y reporte mensual</li></ul>
    <button class="more glass" type="button">Ver detalles</button>
   </article>
  </div>
- <div class="pnav" id="pnav"><button class="on" type="button">FULL House</button><button type="button">Premium</button><button type="button">Suscripción</button></div>
+ <p class="curnote" id="curnote"></p>
+ <div class="pnav" id="pnav"><button type="button">Full House</button><button class="on" type="button">Integral</button><button type="button">Esencial</button><button type="button">Suscripción</button></div>
 </section>
 
 <div class="sheet" id="sheet" aria-hidden="true">
@@ -621,8 +635,9 @@ setTimeout(finish,2100);
   <div>
    <form class="form rv d2" id="f" novalidate>
     <div class="pick" role="radiogroup" aria-label="Plan">
-     <label><input type="radio" name="p" value="FULL House" checked><span>FULL House<small>$479</small></span></label>
-     <label><input type="radio" name="p" value="Premium"><span>Premium<small>$989</small></span></label>
+     <label><input type="radio" name="p" value="Full House"><span>Full House<small data-fp="0"></small></span></label>
+     <label><input type="radio" name="p" value="Integral" checked><span>Integral<small data-fp="1"></small></span></label>
+     <label><input type="radio" name="p" value="Esencial"><span>Esencial<small data-fp="2"></small></span></label>
     </div>
     <label>Nombre del restaurante<input class="in" name="n" autocomplete="organization" placeholder="Ej. Casa Simera"></label>
     <label>Instagram o página web<input class="in" name="w" placeholder="@turestaurante"></label>
@@ -722,7 +737,7 @@ const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 function calc(){const q=+$('q').value,t=+$('t').value,c=+$('c').value,d=+$('d').value;
  $('qo').textContent=q;$('to').textContent='$'+t;$('co').textContent=c+'%';$('do').textContent=d+'%';
  const lost=q*t*c/100,rec=lost*d/100;$('lost').textContent=fmt(lost);
- $('save').innerHTML=`Si solo el ${d}% de esos pedidos pasa a tus domicilios propios, recuperas <b>${fmt(rec)} al mes</b>. Eso es <b>${(rec/79.99).toFixed(1)} veces</b> lo que cuesta el sostenimiento.`;}
+ $('save').innerHTML=`Si solo el ${d}% de esos pedidos pasa a tus domicilios propios, recuperas <b>${fmt(rec)} al mes</b>. Eso es <b>${(rec/149).toFixed(1)} veces</b> lo que cuesta el sostenimiento.`;}
 ['q','t','c','d'].forEach(id=>$(id).addEventListener('input',calc));calc();
 
 /* trabajos */
@@ -730,11 +745,23 @@ const cases=$('cases'),dots=[...$('dots').children];
 cases.addEventListener('scroll',()=>{const w=cases.firstElementChild.offsetWidth+14;const i=Math.round(cases.scrollLeft/w);dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
 
 /* planes */
+const CUR={USD:{f:n=>'US$'+n.toLocaleString('de-DE'),pr:[2950,1690,890,149],ad:[1770,1014,534],cf:290,rx:120,note:'Valores en dólares estadounidenses. No incluyen impuestos locales ni comisiones de transferencia internacional.'},
+ COP:{f:n=>'$'+n.toLocaleString('de-DE'),pr:[6890000,3890000,2200000,269000],ad:[4134000,2334000,1320000],cf:790000,rx:250000,note:'Valores en pesos colombianos, antes de IVA.'}};
+let money=(()=>{try{const v=localStorage.getItem('cfhCur');if(v)return v}catch(e){}const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');return tz==='America/Bogota'||/-CO$/i.test(navigator.language||'')?'COP':'USD'})();
 const P=[
- {k:'Plan FULL House',h:'Todo para vender todos los días',p:'$479<small>pago único</small>',d:'Apartas con $239.50 y en 24 horas ves tu demo.',v:'FULL House',l:['Página web con tu marca, en español e inglés','Menú digital con fotos, categorías y especiales','Reservas en línea con confirmación por WhatsApp','QR con linktree para tus mesas, Instagram y Google','WhatsApp que responde solo horarios, menú y ubicación','Domicilios por WhatsApp automáticos: pedido, pago y orden a cocina, sin comisión','Perfil de Google optimizado y sistema de reseñas','Publicación con tu dominio']},
- {k:'Plan Premium',h:'Para el restaurante que quieren recordar',p:'$989<small>pago único</small>',d:'Apartas con $494.50 y en 24 horas ves tu demo.',v:'Premium',l:['+Todo lo del Plan FULL House','Identidad visual completa: logo, colores, tipografía y manual','Menú con bienvenida personalizada para cada cliente','Mesero a un toque desde la mesa','Panel de reservas y mesas para tu host','Tienda en línea con pagos','Página de eventos con cotizador','Base de clientes propia con recordatorios automáticos a quien no ha vuelto']},
- {k:'Suscripción mensual',h:'Tu ecosistema digital, siempre al día',p:'$79.99<small>al mes</small>',d:'Sin pago inicial si tomas FULL House o Premium. Si ya tienes marca, configuración única de $149. Permanencia mínima de 6 meses.',v:'FULL House',l:['Menú y precios siempre al día','Especiales y eventos del mes','Publicaciones en tu perfil de Google','Reporte mensual de visitas y reservas','Soporte prioritario']}
+ {k:'Opción 01 · Full House',h:'Marca, espacio y canal digital',t:'20 a 30 días hábiles · 3 rondas de cambios en identidad y web',v:'Full House',l:['Diagnóstico del negocio, competencia y cliente','Estrategia digital, arquetipo, personalidad y tono de marca','2 propuestas de logo y desarrollo de la elegida','Manual de marca completo: versiones, paleta, tipografías y patrones','Hasta 10 aplicaciones con mockups: uniformes, empaques, papelería, señalética y redes','3 renders del local: fachada, interior y un punto clave','Página web en español e inglés, publicada en tu dominio','Menú digital con QR y menú físico','Reservas con confirmación por WhatsApp','Respuestas automáticas de WhatsApp','Linktree con QR para mesas y redes','Perfil de Google y estrategia de reseñas','Capacitación para actualizar menú y precios']},
+ {k:'Opción 02 · Integral',h:'La base que más rápido se paga',t:'10 a 15 días hábiles · 3 rondas de cambios en identidad y web',v:'Integral',l:['2 propuestas de logo y desarrollo de la elegida','Versiones, paleta, tipografías y guía de marca','Página web de hasta 6 secciones: inicio, concepto, carta, galería, ubicación y contacto','Botón directo a WhatsApp','Publicación en tu dominio','Menú digital con fotos y precios, con QR para mesas','Menú físico con la nueva marca, listo para imprimir']},
+ {k:'Opción 03 · Esencial',h:'Para empezar con pie firme',t:'10 a 15 días hábiles · 3 rondas de cambios en identidad',v:'Esencial',l:['2 propuestas de logo y desarrollo de la elegida','Versiones horizontal, vertical e ícono','Paleta de color y tipografías','Guía de marca con usos correctos','Diseño del menú físico y su diagramación','Archivo final listo para imprimir','+Si luego pasas a Integral o Full House, se suma sin rehacer nada']},
+ {k:'Suscripción mensual',h:'Tu ecosistema digital, siempre al día',t:'Permanencia mínima de 6 meses',v:'Integral',l:['Menú y precios actualizados cuando lo pidas','Especiales, temporadas y fechas clave','Reservas y respuestas de WhatsApp al día','Ajustes de textos y fotos en la web','Soporte por WhatsApp en horario hábil','Reporte mensual de visitas y reservas']}
 ];
+function price(i){const c=CUR[money];return i<3?c.f(c.pr[i])+'<small>pago único</small>':c.f(c.pr[3])+'<small>al mes</small>'}
+function dep(i){const c=CUR[money];return i<3?'Anticipo del 60%: '+c.f(c.ad[i]):'Sin costo de configuración con Full House o Integral'}
+function detail(i){const c=CUR[money];return i<3?`Anticipo de ${c.f(c.ad[i])} para iniciar y ${c.f(c.pr[i]-c.ad[i])} a la entrega. ${P[i].t}.`:`Si ya tienes marca, configuración única de ${c.f(c.cf)}. Sin costo si tomas Full House o Integral. ${P[i].t}.`}
+function setCur(v){money=v;try{localStorage.setItem('cfhCur',v)}catch(e){}
+ document.querySelectorAll('[data-pr]').forEach(e=>e.innerHTML=price(+e.dataset.pr));document.querySelectorAll('[data-dp]').forEach(e=>e.textContent=dep(+e.dataset.dp));
+ document.querySelectorAll('[data-fp]').forEach(e=>e.textContent=CUR[money].f(CUR[money].pr[+e.dataset.fp]));
+ $('curnote').textContent=CUR[money].note;$('deck').classList.toggle('cop',money==='COP');[...$('cur').children].forEach(b=>b.classList.toggle('on',b.dataset.c===money))}
+$('cur').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCur(b.dataset.c)});setCur(money);
 const deck=$('deck'),cards=[...deck.children],pnav=[...$('pnav').children],sheet=$('sheet');
 let ptk=false;
 function deckFx(){ptk=false;const r=deck.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;
@@ -748,7 +775,7 @@ deck.addEventListener('scroll',()=>{if(!ptk){ptk=true;requestAnimationFrame(deck
 function goCard(i){const c=cards[i];deck.scrollTo({left:c.offsetLeft-(deck.clientWidth-c.offsetWidth)/2,behavior:R?'auto':'smooth'})}
 pnav.forEach((b,i)=>b.addEventListener('click',()=>goCard(i)));
 requestAnimationFrame(()=>{goCard(1);setTimeout(deckFx,60)});
-function openSheet(i){const x=P[i];$('sk').textContent=x.k;$('sh').textContent=x.h;$('sp').innerHTML=x.p;$('sd').textContent=x.d;
+function openSheet(i){const x=P[i];$('sk').textContent=x.k;$('sh').textContent=x.h;$('sp').innerHTML=price(i);$('sd').textContent=detail(i);
  $('sl').innerHTML=x.l.map(t=>t[0]==='+'?`<li class="plus">${t.slice(1)}</li>`:`<li>${t}</li>`).join('');
  $('sb').dataset.plan=x.v;sheet.classList.add('on');sheet.setAttribute('aria-hidden','false');document.body.classList.add('lock')}
 function closeSheet(){sheet.classList.remove('on');sheet.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
