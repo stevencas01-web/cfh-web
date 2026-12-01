@@ -319,6 +319,13 @@ footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mu);fon
 .case:hover img{scale:1.04}
 @media (hover:none),(prefers-reduced-motion:reduce){.fx-cur,.fx-ring{display:none}}
 @media (prefers-reduced-motion:reduce){.fx-bar{display:none}#presencia .pmap circle,#presencia .pmap text{opacity:1!important;animation:none!important}}
+#video{position:relative;z-index:3;padding:40px 0 70px}#video .vh{text-align:center;max-width:760px;margin:0 auto 34px}#video h2{font-size:clamp(30px,4.4vw,52px);line-height:1.08;margin:10px 0 0;font-weight:700;letter-spacing:-.02em}
+.vbox{position:relative;max-width:1060px;margin:0 auto;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 40px 90px -40px rgba(255,97,0,.45);aspect-ratio:16/9}
+.vbox video{display:block;width:100%;height:100%;object-fit:cover}
+.vbox .vp{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:clamp(14px,3vw,28px);background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55));border:0;cursor:pointer;color:#fff;font:600 15px Poppins,sans-serif}
+.vbox .vp span{display:flex;align-items:center;gap:12px;padding:14px 24px 14px 16px;border-radius:99px;background:var(--or);box-shadow:0 14px 40px -10px rgba(255,97,0,.8)}
+.vbox .vp i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--or);font-style:normal;font-size:13px;padding-left:2px}
+.vbox.on .vp{display:none}
 </style>
 </head>
 <body>
@@ -344,6 +351,7 @@ footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mu);fon
   </div>
  </div>
 </section>
+
 
 <section id="eco">
  <div class="wrap">
@@ -405,6 +413,17 @@ footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mu);fon
   </div>
  </div>
 </section>
+
+<section id="video" aria-label="Video: cómo te ayudamos">
+ <div class="wrap">
+  <div class="vh"><span class="tag rv">En un minuto</span><h2 class="rv d1">Así le <em class="s">cambiamos el día</em> a tu restaurante.</h2></div>
+  <div class="vbox rv d2" id="vbox">
+   <video id="cfhv" src="img/cfh-video.mp4" poster="img/cfh-video-poster.jpg" preload="none" playsinline></video>
+   <button class="vp" id="vplay" aria-label="Ver video"><span><i>▶</i>Ver el video · 57 s</span></button>
+  </div>
+ </div>
+</section>
+<script>(function(){var b=document.getElementById('vplay'),v=document.getElementById('cfhv'),x=document.getElementById('vbox');b.addEventListener('click',function(){x.classList.add('on');v.controls=true;v.play()});v.addEventListener('ended',function(){var d=document.getElementById('diagnostico');if(d)d.scrollIntoView({behavior:'smooth'})})})();</script>
 
 <section class="band alt" id="diagnostico">
  <div class="wrap">
