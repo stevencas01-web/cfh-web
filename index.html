@@ -330,6 +330,44 @@ footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mu);fon
 .vbox .vp span{display:flex;align-items:center;gap:12px;padding:14px 24px 14px 16px;border-radius:99px;background:var(--or);box-shadow:0 14px 40px -10px rgba(255,97,0,.8)}
 .vbox .vp i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--or);font-style:normal;font-size:13px;padding-left:2px}
 .vbox.on .vp{display:none}
+
+#fideliza .wrap{display:grid;gap:48px;align-items:center}
+@media(min-width:900px){#fideliza .wrap{grid-template-columns:1.05fr .95fr;gap:70px}}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.fchips span{font-size:13.5px;font-weight:500;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--tx)}
+.fchips span b{color:var(--or2);font-weight:600}
+.wstage{position:relative;max-width:360px;margin:0 auto;width:100%}
+.wpass{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1f1f24,#0f0f12);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px rgba(255,97,0,.45),0 0 0 1px rgba(0,0,0,.4)}
+.wpass .wt{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 10px}
+.wpass .wl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.wpass .wl i{width:30px;height:30px;border-radius:9px;background:var(--or);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+.wpass .wp{text-align:right;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}.wpass .wp b{display:block;font-size:20px;letter-spacing:0;color:#fff;text-transform:none}
+.wpass .wh{margin:6px 20px 0;padding:18px;border-radius:16px;background:radial-gradient(120% 90% at 20% 0%,#ff9a4d,#ff6100 45%,#9a3200)}
+.wpass .wh small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.wstamps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:12px}
+.wstamps i{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.55);display:grid;place-items:center;font-style:normal;font-size:14px;color:transparent;transition:background .4s,border-color .4s,transform .4s,color .4s}
+.wstamps i.on{background:#fff;border:1.5px solid #fff;color:var(--or);transform:scale(1.04)}
+.wpass .wf{display:flex;justify-content:space-between;padding:14px 20px 6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}.wpass .wf b{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#fff;margin-top:3px}
+.wpass .wq{margin:12px auto 18px;width:92px;height:92px;border-radius:12px;background:#fff;padding:8px}
+.wpass .wq svg{width:100%;height:100%}
+.wnote{position:absolute;left:-14px;right:-14px;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:rgba(28,28,32,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);font-size:13px;line-height:1.35;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .5s,transform .5s}
+.wnote.on{opacity:1;transform:none}
+.wnote i{flex:none;width:30px;height:30px;border-radius:8px;background:var(--or);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#fff}
+.wnote b{display:block;font-size:12px;color:var(--mu);font-weight:500;margin-bottom:2px}
+.wstage{padding-top:64px}.wn1{top:0}.wn2{bottom:40px}
+.wbadges{display:flex;gap:10px;justify-content:center;margin-top:56px}
+.wbadges span{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.18)}
+#propio .cmp{margin-top:34px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+#propio .row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+#propio .row:first-child{border-top:0}
+#propio .row>div{padding:16px 18px;font-size:15px}
+#propio .row>div+div{background:rgba(255,97,0,.07);border-left:1px solid var(--line)}
+#propio .hd>div{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+#propio .hd>div+div{color:var(--or2)}
+#propio .row small{display:block;font-size:12px;color:var(--mu);margin-bottom:4px;letter-spacing:.04em}
+#propio .row>div:first-child{grid-column:1/-1;padding:12px 18px 0;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--or2)}
+#propio .hd{display:none}
+@media(min-width:900px){#propio .hd{display:grid}#propio .row{grid-template-columns:.8fr 1fr 1fr}#propio .row>div:first-child{grid-column:auto;padding:16px 18px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--mu);font-size:14px}#propio .row small{display:none}}
 </style>
 </head>
 <body>
@@ -404,7 +442,7 @@ setTimeout(finish,2100);
     <li><button><span class="n">02</span>Reservan sin escribirte<span class="pl"></span></button><div class="body"><div><p>Eligen fecha, hora y número de comensales. Su reserva queda confirmada al instante.</p></div></div></li>
     <li><button><span class="n">03</span>Viven tu marca en la mesa<span class="pl"></span></button><div class="body"><div><p>Un QR los lleva a una experiencia con tu identidad, no a una foto del menú.</p></div></div></li>
     <li><button><span class="n">04</span>Piden a domicilio sin plataformas<span class="pl"></span></button><div class="body"><div><p>Pedido, pago y orden a cocina pasan solos, sin que nadie del equipo intervenga y sin comisiones.</p></div></div></li>
-    <li><button><span class="n">05</span>Vuelven<span class="pl"></span></button><div class="body"><div><p>Dejan su reseña y quedan en tu base de clientes para que los invites de nuevo.</p></div></div></li>
+    <li><button><span class="n">05</span>Vuelven<span class="pl"></span></button><div class="body"><div><p>Guardan tu tarjeta en su Wallet, suman sellos en cada visita y reciben tu menú del día.</p></div></div></li>
    </ol>
    <ol class="flow" id="flowT" hidden>
     <li class="open"><button><span class="n">01</span>Reservas en orden, sin contestar mensajes<span class="pl"></span></button><div class="body"><div><p>Cada reserva llega confirmada y organizada. Tu equipo solo recibe a la gente.</p></div></div></li>
@@ -461,6 +499,27 @@ setTimeout(finish,2100);
 </section>
 <script>(function(){var b=document.getElementById('vplay'),v=document.getElementById('cfhv'),x=document.getElementById('vbox');b.addEventListener('click',function(){x.classList.add('on');v.controls=true;v.play()});v.addEventListener('ended',function(){var d=document.getElementById('diagnostico');if(d)d.scrollIntoView({behavior:'smooth'})})})();</script>
 
+<section class="band" id="fideliza">
+ <div class="wrap">
+  <div>
+   <span class="tag rv">Fidelización</span>
+   <h2 class="rv d1">Tu restaurante, guardado en <em class="s">el celular de tus clientes.</em></h2>
+   <p class="lead rv d2">Cada cliente lleva tu tarjeta en Apple Wallet o Google Wallet, sin descargar nada. Suma sellos o puntos en cada visita, recibe tu menú del día y vuelve cuando lo invitas.</p>
+   <div class="fchips rv d3"><span><b>Apple</b> y Google Wallet</span><span>Sellos o puntos por visita</span><span>Menú del día cada mañana</span><span>Regalo de cumpleaños</span><span>Aviso a quien no ha vuelto</span><span>Aviso al pasar cerca del local</span><span>Promociones a toda tu base</span><span>Cupones y premios</span></div>
+  </div>
+  <div class="wstage rv d2" id="wstage" aria-hidden="true">
+   <div class="wnote wn1"><i>CF</i><div><b>Tu restaurante · ahora</b>Hoy en el menú del día: posta cartagenera. Muestra tu tarjeta y suma sello.</div></div>
+   <div class="wpass">
+    <div class="wt"><div class="wl"><i>TR</i>Tu Restaurante</div><div class="wp">Sellos<b id="wcount">0 / 10</b></div></div>
+    <div class="wh"><small>Club de la casa</small><div class="wstamps" id="wstamps"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div></div>
+    <div class="wf"><div>Cliente<b>Andrea M.</b></div><div style="text-align:right">Premio<b>Almuerzo gratis</b></div></div>
+    <div class="wq"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="0" y="14" width="1" height="1"/><rect x="0" y="15" width="1" height="1"/><rect x="0" y="16" width="1" height="1"/><rect x="0" y="17" width="1" height="1"/><rect x="0" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="1" y="20" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="2" y="17" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="5" y="20" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="6" y="17" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="15" y="18" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="17" y="2" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="19" y="1" width="1" height="1"/><rect x="19" y="5" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="20" y="1" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="20" y="5" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/></svg></div>
+   </div>
+   <div class="wnote wn2"><i>CF</i><div><b>Tu restaurante · hace 21 días</b>Te extrañamos. Esta semana tu postre va por la casa.</div></div>
+   <div class="wbadges"><span> Apple Wallet</span><span>Google Wallet</span></div>
+  </div>
+ </div>
+</section>
 <section class="band alt" id="diagnostico">
  <div class="wrap">
   <span class="tag rv">Diagnóstico de 30 segundos</span>
@@ -552,6 +611,14 @@ setTimeout(finish,2100);
  </div>
 </section>
 
+<section class="band" id="propio">
+ <div class="wrap">
+  <span class="tag rv">Por qué con nosotros</span>
+  <h2 class="rv d1">No rentes un software. <em class="s">Ten tu propio sistema.</em></h2>
+  <p class="lead rv d2">Las plataformas para restaurantes cobran cada mes por una plantilla y por cada función extra. Nosotros construimos tu marca y tu ecosistema completo, y lo operamos contigo.</p>
+  <div class="cmp"><div class="row hd"><div class="hx" style="padding:0"></div><div>Plataforma que se renta</div><div>Creatives FULL House</div></div><div class="row rv"><div>Tu marca</div><div><small>Plataforma que se renta</small>Una plantilla igual para todos los negocios</div><div><small>Creatives FULL House</small>Una identidad propia, pensada para tu restaurante</div></div><div class="row rv"><div>Tus clientes</div><div><small>Plataforma que se renta</small>Quedan dentro de la plataforma</div><div><small>Creatives FULL House</small>Tu propia base de clientes, con nombre y contacto</div></div><div class="row rv"><div>Si dejas de pagar</div><div><small>Plataforma que se renta</small>Pierdes el menú, las reservas y la tarjeta</div><div><small>Creatives FULL House</small>Tu marca, tu página y tus archivos siguen siendo tuyos</div></div><div class="row rv"><div>Fidelización en Wallet</div><div><small>Plataforma que se renta</small>Un complemento que se paga aparte</div><div><small>Creatives FULL House</small>Parte de tu ecosistema, con tu diseño</div></div><div class="row rv"><div>Estrategia</div><div><small>Plataforma que se renta</small>Te entregan la herramienta y tú ves qué hacer</div><div><small>Creatives FULL House</small>Te decimos qué comunicar, a quién y cuándo</div></div><div class="row rv"><div>Quién lo opera</div><div><small>Plataforma que se renta</small>Tú y tu equipo</div><div><small>Creatives FULL House</small>Nosotros, cada mes, con un reporte de resultados</div></div></div>
+ </div>
+</section>
 <section class="band alt" id="planes">
  <div class="wrap">
   <span class="tag rv">Planes</span>
@@ -565,7 +632,7 @@ setTimeout(finish,2100);
    <h3>Marca, espacio y canal digital</h3>
    <p class="price" data-pr="0"></p>
    <p class="dep" data-dp="0"></p>
-   <ul><li>Estrategia y manual de marca completo</li><li>10 aplicaciones y 3 renders del local</li><li>Ecosistema digital completo</li></ul>
+   <ul><li>Estrategia y manual de marca completo</li><li>10 aplicaciones y 3 renders del local</li><li>Ecosistema digital con tarjeta en Wallet</li></ul>
    <button class="more glass" type="button">Ver detalles</button>
   </article>
   <article class="pc p2" data-p="1">
@@ -589,7 +656,7 @@ setTimeout(finish,2100);
    <h3>Tu ecosistema digital, siempre al día</h3>
    <p class="price" data-pr="3"></p>
    <p class="dep" data-dp="3"></p>
-   <ul><li>Menú, precios y especiales al día</li><li>Reservas y WhatsApp funcionando</li><li>Soporte y reporte mensual</li></ul>
+   <ul><li>Menú, precios y especiales al día</li><li>Menú del día y campañas a tus clientes</li><li>Soporte y reporte mensual</li></ul>
    <button class="more glass" type="button">Ver detalles</button>
   </article>
  </div>
@@ -616,6 +683,7 @@ setTimeout(finish,2100);
   <span class="tag rv">Preguntas</span>
   <h2 class="rv d1">Lo que nos preguntan siempre.</h2>
   <div class="faq">
+   <details class="rv"><summary>¿En qué se diferencia de una plataforma que pago cada mes?</summary><p>Una plataforma te renta una plantilla: si dejas de pagar, pierdes todo y cada función extra se cobra aparte. Con nosotros la marca, la página y la base de clientes son tuyas, la tarjeta de fidelización va incluida en tu ecosistema y lo operamos contigo con estrategia y reporte mensual.</p></details>
    <details class="rv"><summary>¿Por qué tengo que apartar para ver la demo?</summary><p>Porque tu demo no es una plantilla: la construimos con tu marca, tu menú y tus fotos en 24 horas. El apartado reserva ese tiempo de producción y se descuenta del total.</p></details>
    <details class="rv"><summary>Ya tengo página web. ¿Para qué necesito esto?</summary><p>Una página o un menú con fotos solo muestra. Un ecosistema vende, atiende, cobra y hace que tus clientes vuelvan.</p></details>
    <details class="rv"><summary>¿Mi equipo tiene que aprender algo nuevo?</summary><p>No. Todo funciona con lo que ya usan: WhatsApp, Google e Instagram. Te dejamos todo configurado y listo.</p></details>
@@ -744,15 +812,20 @@ function calc(){const q=+$('q').value,t=+$('t').value,c=+$('c').value,d=+$('d').
 const cases=$('cases'),dots=[...$('dots').children];
 cases.addEventListener('scroll',()=>{const w=cases.firstElementChild.offsetWidth+14;const i=Math.round(cases.scrollLeft/w);dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
 
+/* fidelizacion */
+(()=>{const st=$('wstage');if(!st)return;const ss=[...$('wstamps').children],ct=$('wcount'),ns=[...st.querySelectorAll('.wnote')];let run=false;
+ const go=()=>{if(run)return;run=true;let n=0;const fill=7;const tick=()=>{if(n<fill){ss[n].classList.add('on');n++;ct.textContent=n+' / 10';setTimeout(tick,R?0:260)}else{ns[0].classList.add('on');setTimeout(()=>ns[1].classList.add('on'),R?0:900)}};tick()};
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){go();o.disconnect()}}),{threshold:.45}).observe(st)})();
+
 /* planes */
 const CUR={USD:{f:n=>'US$'+n.toLocaleString('de-DE'),pr:[2950,1690,890,149],ad:[1770,1014,534],cf:290,rx:120,note:'Valores en dólares estadounidenses. No incluyen impuestos locales ni comisiones de transferencia internacional.'},
  COP:{f:n=>'$'+n.toLocaleString('de-DE'),pr:[6890000,3890000,2200000,269000],ad:[4134000,2334000,1320000],cf:790000,rx:250000,note:'Valores en pesos colombianos, antes de IVA.'}};
 let money=(()=>{try{const v=localStorage.getItem('cfhCur');if(v)return v}catch(e){}const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');return tz==='America/Bogota'||/-CO$/i.test(navigator.language||'')?'COP':'USD'})();
 const P=[
- {k:'Opción 01 · Full House',h:'Marca, espacio y canal digital',t:'20 a 30 días hábiles · 3 rondas de cambios en identidad y web',v:'Full House',l:['Diagnóstico del negocio, competencia y cliente','Estrategia digital, arquetipo, personalidad y tono de marca','2 propuestas de logo y desarrollo de la elegida','Manual de marca completo: versiones, paleta, tipografías y patrones','Hasta 10 aplicaciones con mockups: uniformes, empaques, papelería, señalética y redes','3 renders del local: fachada, interior y un punto clave','Página web en español e inglés, publicada en tu dominio','Menú digital con QR y menú físico','Reservas con confirmación por WhatsApp','Respuestas automáticas de WhatsApp','Linktree con QR para mesas y redes','Perfil de Google y estrategia de reseñas','Capacitación para actualizar menú y precios']},
+ {k:'Opción 01 · Full House',h:'Marca, espacio y canal digital',t:'20 a 30 días hábiles · 3 rondas de cambios en identidad y web',v:'Full House',l:['Diagnóstico del negocio, competencia y cliente','Estrategia digital, arquetipo, personalidad y tono de marca','2 propuestas de logo y desarrollo de la elegida','Manual de marca completo: versiones, paleta, tipografías y patrones','Hasta 10 aplicaciones con mockups: uniformes, empaques, papelería, señalética y redes','3 renders del local: fachada, interior y un punto clave','Página web en español e inglés, publicada en tu dominio','Menú digital con QR y menú físico','Reservas con confirmación por WhatsApp','Respuestas automáticas de WhatsApp','Linktree con QR para mesas y redes','Perfil de Google y estrategia de reseñas','Tarjeta de fidelización en Apple Wallet y Google Wallet, con sellos o puntos','Pedidos en la mesa, para recoger y a domicilio, con pago en línea','Llamar al mesero desde la mesa','Reservas por zonas con anticipo en línea','Varios menús (día, noche, bebidas), menú del día programado y cupones','Menú en las pantallas del local y en varios idiomas','Medición con Meta Pixel y Google Analytics','Capacitación para actualizar menú y precios']},
  {k:'Opción 02 · Integral',h:'La base que más rápido se paga',t:'10 a 15 días hábiles · 3 rondas de cambios en identidad y web',v:'Integral',l:['2 propuestas de logo y desarrollo de la elegida','Versiones, paleta, tipografías y guía de marca','Página web de hasta 6 secciones: inicio, concepto, carta, galería, ubicación y contacto','Botón directo a WhatsApp','Publicación en tu dominio','Menú digital con fotos y precios, con QR para mesas','Menú físico con la nueva marca, listo para imprimir']},
  {k:'Opción 03 · Esencial',h:'Para empezar con pie firme',t:'10 a 15 días hábiles · 3 rondas de cambios en identidad',v:'Esencial',l:['2 propuestas de logo y desarrollo de la elegida','Versiones horizontal, vertical e ícono','Paleta de color y tipografías','Guía de marca con usos correctos','Diseño del menú físico y su diagramación','Archivo final listo para imprimir','+Si luego pasas a Integral o Full House, se suma sin rehacer nada']},
- {k:'Suscripción mensual',h:'Tu ecosistema digital, siempre al día',t:'Permanencia mínima de 6 meses',v:'Integral',l:['Menú y precios actualizados cuando lo pidas','Especiales, temporadas y fechas clave','Reservas y respuestas de WhatsApp al día','Ajustes de textos y fotos en la web','Soporte por WhatsApp en horario hábil','Reporte mensual de visitas y reservas']}
+ {k:'Suscripción mensual',h:'Tu ecosistema digital, siempre al día',t:'Permanencia mínima de 6 meses',v:'Integral',l:['Menú y precios actualizados cuando lo pidas','Especiales, temporadas y fechas clave','Reservas y respuestas de WhatsApp al día','Ajustes de textos y fotos en la web','Menú del día enviado cada mañana a tu base de clientes','Campañas de cumpleaños y a clientes que no han vuelto','Promociones y avisos a quienes tienen tu tarjeta','Soporte por WhatsApp en horario hábil','Reporte mensual de visitas y reservas']}
 ];
 function price(i){const c=CUR[money];return i<3?c.f(c.pr[i])+'<small>pago único</small>':c.f(c.pr[3])+'<small>al mes</small>'}
 function dep(i){const c=CUR[money];return i<3?'Anticipo del 60%: '+c.f(c.ad[i]):'Sin costo de configuración con Full House o Integral'}
