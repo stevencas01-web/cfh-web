@@ -331,32 +331,83 @@ footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mu);fon
 .vbox .vp i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--or);font-style:normal;font-size:13px;padding-left:2px}
 .vbox.on .vp{display:none}
 
-#fideliza .wrap{display:grid;gap:48px;align-items:center}
-@media(min-width:900px){#fideliza .wrap{grid-template-columns:1.05fr .95fr;gap:70px}}
-.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.fchips span{font-size:13.5px;font-weight:500;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--tx)}
-.fchips span b{color:var(--or2);font-weight:600}
-.wstage{position:relative;max-width:360px;margin:0 auto;width:100%}
-.wpass{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1f1f24,#0f0f12);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px rgba(255,97,0,.45),0 0 0 1px rgba(0,0,0,.4)}
-.wpass .wt{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 10px}
-.wpass .wl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-.wpass .wl i{width:30px;height:30px;border-radius:9px;background:var(--or);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
-.wpass .wp{text-align:right;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}.wpass .wp b{display:block;font-size:20px;letter-spacing:0;color:#fff;text-transform:none}
-.wpass .wh{margin:6px 20px 0;padding:18px;border-radius:16px;background:radial-gradient(120% 90% at 20% 0%,#ff9a4d,#ff6100 45%,#9a3200)}
-.wpass .wh small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.wstamps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:12px}
-.wstamps i{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.55);display:grid;place-items:center;font-style:normal;font-size:14px;color:transparent;transition:background .4s,border-color .4s,transform .4s,color .4s}
-.wstamps i.on{background:#fff;border:1.5px solid #fff;color:var(--or);transform:scale(1.04)}
-.wpass .wf{display:flex;justify-content:space-between;padding:14px 20px 6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}.wpass .wf b{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#fff;margin-top:3px}
-.wpass .wq{margin:12px auto 18px;width:92px;height:92px;border-radius:12px;background:#fff;padding:8px}
-.wpass .wq svg{width:100%;height:100%}
-.wnote{position:absolute;left:-14px;right:-14px;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:rgba(28,28,32,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);font-size:13px;line-height:1.35;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .5s,transform .5s}
+/* modulos */
+#modulos .mhd{max-width:760px}
+.mgrid{display:grid;gap:16px;margin-top:40px}
+@media(min-width:760px){.mgrid{grid-template-columns:1fr 1fr;gap:18px}.mcard.feat,.mcard.wide{grid-column:1/-1}}
+.mcard{position:relative;border-radius:28px;padding:28px 26px 26px;background:linear-gradient(180deg,#161618,#111113);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,0,0,.9);transition:border-color .3s,transform .3s}
+.mcard:hover{border-color:rgba(255,138,61,.45);transform:translateY(-2px)}
+.mtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.mic{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.mic svg{width:26px;height:26px;fill:none;stroke:var(--or2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mpill{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:99px;background:rgba(255,97,0,.14);color:var(--or2);white-space:nowrap}
+.mcard h3{font-size:clamp(23px,2.4vw,30px);line-height:1.15;font-weight:600;letter-spacing:-.015em;color:#fff}
+.mcard p{margin-top:12px;color:var(--mu);font-size:15.5px;line-height:1.6}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.mchips span{font-size:13px;font-weight:600;padding:8px 13px;border-radius:11px;background:var(--or);color:#fff}
+.mcard.feat{background:radial-gradient(120% 140% at 0% 0%,rgba(255,97,0,.30),rgba(255,97,0,.06) 45%,#121214 75%);border-color:rgba(255,138,61,.4)}
+.mcard.feat .mic{background:var(--or);border-color:transparent}.mcard.feat .mic svg{stroke:#fff}
+.mcard.feat .mpill{background:#fff;color:#111}
+.mcard.feat p{color:#ece6de;max-width:720px}
+.mcard.feat .mchips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.mtrio{display:grid;gap:10px;margin-top:18px}
+@media(min-width:760px){.mtrio{grid-template-columns:repeat(3,1fr)}}
+.mtrio div{padding:18px 20px;border-radius:18px;border:1px dashed rgba(255,138,61,.35)}
+.mtrio b{display:block;font-weight:600;font-size:16px}.mtrio span{font-size:14px;color:var(--mu)}
+/* fidelizacion */
+#fideliza .wrap{display:grid;gap:56px;align-items:center}
+@media(min-width:900px){#fideliza .wrap{grid-template-columns:1fr 1fr;gap:60px}}
+.wsteps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.wsteps li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.wsi{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,97,0,.14)}
+.wsi svg{width:23px;height:23px;fill:none;stroke:var(--or2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wsteps b{display:block;font-weight:600;font-size:16px}.wsteps span{font-size:14px;color:var(--mu)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fchips span{font-size:13px;font-weight:500;padding:8px 13px;border-radius:99px;border:1px solid var(--line);color:var(--mu)}
+.wstage{position:relative;width:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.wglow{position:absolute;top:10%;left:50%;width:120%;height:70%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,97,0,.35),transparent);filter:blur(20px);pointer-events:none}
+.wph .screen{background:#000;color:#fff}
+.wapp{position:absolute;inset:0;padding:50px 12px 0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Poppins,sans-serif}
+.whead{display:flex;justify-content:space-between;align-items:center;padding:8px 6px 12px}
+.whead b{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.wbtn{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}.wbtn svg{width:18px;height:18px;stroke:#000;stroke-width:2.6;fill:none;stroke-linecap:round}
+.wpass{position:relative;z-index:2;border-radius:14px;background:#a8431f;background:linear-gradient(180deg,#b44a22,#9c3c1a);color:#fff;padding:12px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.55);transform:translateY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.wstage:not(.go) .wpass{transform:translateY(60px);opacity:0}
+.wpass .pt{display:flex;justify-content:space-between;align-items:center}
+.wpass .pl{display:flex;align-items:center;gap:8px}
+.plogo{width:28px;height:28px;border-radius:50%;background:#f6e7d6;display:grid;place-items:center}.plogo svg{width:17px;height:17px;fill:none;stroke:#9c3c1a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pname{font-size:14px;font-weight:700;letter-spacing:.28em}
+.pf small{display:block;font-size:8.5px;font-weight:600;letter-spacing:.08em;opacity:.8}
+.pf b{display:block;font-size:15px;font-weight:500;letter-spacing:0}
+.pf.r{text-align:right}
+.pstrip{margin:12px -14px 0;padding:14px 16px;background:#f6e7d6}
+.wstamps{--stamp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.2 1.3-3 4-3 7 0 1.5.9 2.5 3 2.5'/%3E%3C/svg%3E");display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px}
+.wstamps i{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(156,60,26,.10);border:1.5px dashed rgba(156,60,26,.38);transition:background .35s,transform .35s,border-color .35s}
+.wstamps i:after{content:"";width:62%;height:62%;background:currentColor;color:#9c3c1a;opacity:0;transform:scale(.4) rotate(-20deg);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1);-webkit-mask:var(--stamp) center/contain no-repeat;mask:var(--stamp) center/contain no-repeat}
+.wstamps i.on{background:#b44a22;border:1.5px solid #b44a22;transform:scale(1.03)}
+.wstamps i.on:after{opacity:1;transform:none;color:#f6e7d6}
+.prow{display:flex;justify-content:space-between;margin-top:12px}
+.pqr{display:flex;justify-content:center;margin-top:14px}
+.qbox{background:#fff;border-radius:8px;padding:8px 8px 5px;text-align:center}
+.qbox svg{display:block;width:86px;height:86px}.qbox svg path{fill:#000}
+.qbox small{display:block;color:#222;font-size:8px;letter-spacing:.06em;margin-top:4px}
+.wstack{position:relative;margin-top:14px}
+.wc{display:flex;justify-content:space-between;align-items:flex-start;height:58px;margin-top:-14px;padding:10px 14px;border-radius:14px;font-size:12.5px;box-shadow:0 -6px 16px rgba(0,0,0,.45)}
+.wc:first-child{margin-top:0}
+.wc span{font-weight:600}.wc b{font-weight:500;opacity:.9}
+.wc.c1{background:linear-gradient(120deg,#1d3a5f,#2a5a8c);color:#fff}
+.wc.c2{background:#efe6d6;color:#3a2a1a}.wc.c2 span{font-family:Georgia,serif;font-style:italic;font-size:14px}
+.wc.c3{background:#6b2b7a;color:#fff}
+.wnote{position:absolute;z-index:6;width:min(300px,82vw);display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:20px;background:rgba(38,38,42,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px -14px rgba(0,0,0,.8);font-size:13px;line-height:1.35;color:#f2f2f2;opacity:0;transform:translateY(12px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .wnote.on{opacity:1;transform:none}
-.wnote i{flex:none;width:30px;height:30px;border-radius:8px;background:var(--or);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#fff}
-.wnote b{display:block;font-size:12px;color:var(--mu);font-weight:500;margin-bottom:2px}
-.wstage{padding-top:64px}.wn1{top:0}.wn2{bottom:40px}
-.wbadges{display:flex;gap:10px;justify-content:center;margin-top:56px}
-.wbadges span{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.18)}
+.wnote p{display:flex;justify-content:space-between;gap:8px;margin-bottom:2px}.wnote p b{font-weight:600;font-size:13px}.wnote p em{font-style:normal;font-size:11.5px;color:#a9a9ae}
+.wico{flex:none;width:34px;height:34px;border-radius:9px;background:linear-gradient(180deg,#b44a22,#9c3c1a);display:grid;place-items:center}.wico svg{width:20px;height:20px;fill:none;stroke:#f6e7d6;stroke-width:1.8;stroke-linecap:round}
+.wn1{top:50px;left:50%;margin-left:-146px;width:292px}.wn2{top:548px;right:-18px;width:258px}
+@media(max-width:520px){.wnote{font-size:12px}.wph{width:300px;height:620px}.wn1{margin-left:-142px;width:284px;top:48px}.wn2{right:-4px;top:520px;width:250px}}
+.wbadges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.wbg{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:10px;background:#000;border:1px solid rgba(255,255,255,.35);font-size:15px;font-weight:600;line-height:1.1}
+.wbg svg{width:28px;height:22px}.wbg small{display:block;font-size:10px;font-weight:500;opacity:.85}
+.wcap{margin-top:14px;font-size:12.5px;color:var(--mu);text-align:center;max-width:320px}
 #propio .cmp{margin-top:34px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 #propio .row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
 #propio .row:first-child{border-top:0}
@@ -407,7 +458,7 @@ setTimeout(finish,2100);
 <nav class="top" id="nav">
  <div class="wrap">
   <a class="logo" href="#intro" aria-label="Creatives FULL House"><img src="img/logo.png" alt="Creatives FULL House" width="108" height="34"></a>
-  <div class="nav-links"><a href="#eco">Ecosistema</a><a href="#trabajos">Trabajos</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></div>
+  <div class="nav-links"><a href="#eco">Ecosistema</a><a href="#modulos">Módulos</a><a href="#trabajos">Trabajos</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></div>
   <a class="btn b-or nav-cta" href="#apartar">Aparta tu demo</a>
  </div>
 </nav>
@@ -499,27 +550,124 @@ setTimeout(finish,2100);
 </section>
 <script>(function(){var b=document.getElementById('vplay'),v=document.getElementById('cfhv'),x=document.getElementById('vbox');b.addEventListener('click',function(){x.classList.add('on');v.controls=true;v.play()});v.addEventListener('ended',function(){var d=document.getElementById('diagnostico');if(d)d.scrollIntoView({behavior:'smooth'})})})();</script>
 
+<section class="band" id="modulos">
+ <div class="wrap">
+  <div class="mhd">
+   <span class="tag rv">Módulos integrados</span>
+   <h2 class="rv d1">Todo tu restaurante en un sistema, <em class="s">con tu marca al centro.</em></h2>
+   <p class="lead rv d2">Otros te rentan funciones sueltas sobre una plantilla. Nosotros diseñamos cada módulo con tu identidad, los conectamos entre sí y los operamos contigo.</p>
+  </div>
+  <div class="mgrid">
+   <article class="mcard feat rv">
+    <div class="mtop"><span class="mic"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.8-.7z"/></svg></span><span class="mpill">Nuestro enfoque</span></div>
+    <h3>Una marca propia, no una plantilla</h3>
+    <p>Lo que ninguna plataforma te da. Antes de la tecnología construimos tu identidad: cómo te ves, cómo hablas y por qué te eligen. Después, cada pantalla, QR y mensaje sale con tu marca.</p>
+    <div class="mchips"><span>Logo y manual de marca</span><span>Tono y estrategia</span><span>Aplicaciones y empaques</span><span>Fotos y contenido</span></div>
+   </article>
+   <article class="mcard rv">
+    <div class="mtop"><span class="mic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9s-1.2 6.3-3.8 9c-2.6-2.7-3.8-5.7-3.8-9S9.4 5.7 12 3z"/></svg></span><span class="mpill">Presencia</span></div>
+    <h3>Página web en tu dominio</h3>
+    <p>Tu restaurante en Google con una página rápida, en español e inglés, que lleva a reservar, pedir o escribirte.</p>
+    <div class="mchips"><span>Tu propio dominio</span><span>Perfil de Google</span><span>Español e inglés</span></div>
+   </article>
+   <article class="mcard rv d1">
+    <div class="mtop"><span class="mic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><span class="mpill">Carta dinámica</span></div>
+    <h3>Menú digital con QR</h3>
+    <p>Cambias platos, precios y fotos en un minuto y se actualiza en todos tus canales. Se abre con la cámara, sin descargar nada.</p>
+    <div class="mchips"><span>Buscador</span><span>Fotos y promociones</span><span>Pantallas del local</span></div>
+   </article>
+   <article class="mcard rv">
+    <div class="mtop"><span class="mic"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="mpill">Comandas y pagos</span></div>
+    <h3>Pedidos sin comisiones</h3>
+    <p>Pedidos en la mesa, para recoger y a domicilio, con pago en línea. Llegan ordenados a cocina y a tu WhatsApp, sin pagarle a una app por cada venta.</p>
+    <div class="mchips"><span>Pedido por mesa</span><span>Domicilio propio</span><span>Llamar al mesero</span></div>
+   </article>
+   <article class="mcard rv d1">
+    <div class="mtop"><span class="mic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span><span class="mpill">Gestión de mesas</span></div>
+    <h3>Reservas 24/7</h3>
+    <p>Tus clientes reservan solos, a cualquier hora. Organizas el aforo por salón o terraza y pides anticipo cuando lo necesitas.</p>
+    <div class="mchips"><span>Zonas y salones</span><span>Anticipos</span><span>Confirmación por WhatsApp</span></div>
+   </article>
+   <article class="mcard rv">
+    <div class="mtop"><span class="mic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/><path d="M6 6l1-2.2h10L18 6"/></svg></span><span class="mpill">Puntos y sellos</span></div>
+    <h3>Fidelización en Wallet</h3>
+    <p>Tu tarjeta vive en Apple Wallet y Google Wallet. Premia cada visita y envía avisos de cumpleaños, de menú del día o a quien no ha vuelto.</p>
+    <div class="mchips"><span>Apple y Google Wallet</span><span>Cumpleaños</span><span>Te extrañamos</span></div>
+   </article>
+   <article class="mcard rv d1">
+    <div class="mtop"><span class="mic"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.3z"/><path d="M9 10h6M9 13h4"/></svg></span><span class="mpill">Atención</span></div>
+    <h3>WhatsApp que contesta solo</h3>
+    <p>Responde menú, horarios, ubicación y reservas al instante, y envía tu menú del día con tu marca en lugar de una imagen suelta.</p>
+    <div class="mchips"><span>Respuestas automáticas</span><span>Menú del día</span><span>Base de clientes</span></div>
+   </article>
+   <article class="mcard wide rv">
+    <div class="mtop"><span class="mic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="mpill">Acompañamiento</span></div>
+    <h3>Estrategia y operación cada mes</h3>
+    <p>No te entregamos una herramienta para que veas qué hacer. Te decimos qué comunicar, a quién y cuándo, y te mostramos los resultados.</p>
+    <div class="mchips"><span>Campañas</span><span>Contenido</span><span>Reporte mensual</span></div>
+   </article>
+  </div>
+  <div class="mtrio rv">
+   <div><b>Tu marca primero</b><span>Cada módulo sale con tu identidad.</span></div>
+   <div><b>Todo conectado</b><span>Un cambio se ve en todos tus canales.</span></div>
+   <div><b>Es tuyo</b><span>La página, los archivos y tus clientes.</span></div>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="fideliza">
  <div class="wrap">
   <div>
    <span class="tag rv">Fidelización</span>
    <h2 class="rv d1">Tu restaurante, guardado en <em class="s">el celular de tus clientes.</em></h2>
-   <p class="lead rv d2">Cada cliente lleva tu tarjeta en Apple Wallet o Google Wallet, sin descargar nada. Suma sellos o puntos en cada visita, recibe tu menú del día y vuelve cuando lo invitas.</p>
-   <div class="fchips rv d3"><span><b>Apple</b> y Google Wallet</span><span>Sellos o puntos por visita</span><span>Menú del día cada mañana</span><span>Regalo de cumpleaños</span><span>Aviso a quien no ha vuelto</span><span>Aviso al pasar cerca del local</span><span>Promociones a toda tu base</span><span>Cupones y premios</span></div>
+   <p class="lead rv d2">Tu tarjeta de cliente frecuente vive en Apple Wallet o Google Wallet, junto a sus tarjetas del banco. Sin descargar ninguna app y con tu marca en cada sello.</p>
+   <ol class="wsteps rv d2">
+    <li><span class="wsi"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 8h2v2h-2zM12.5 11h2v2h-2zM9.5 14h2v2h-2z"/></svg></span><div><b>Escanea el QR</b><span>En la mesa, en la caja o en tu Instagram.</span></div></li>
+    <li><span class="wsi"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><div><b>Guarda tu tarjeta en su Wallet</b><span>Un toque. Queda con su nombre y su cumpleaños.</span></div></li>
+    <li><span class="wsi"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg></span><div><b>Suma sellos y vuelve</b><span>Recibe tu menú del día, su regalo y tus promociones.</span></div></li>
+   </ol>
+   <div class="fchips rv d3"><span>Sellos o puntos</span><span>Regalo de cumpleaños</span><span>Aviso a quien no ha vuelto</span><span>Aviso al pasar cerca</span><span>Promociones a toda tu base</span><span>Cupones y premios</span></div>
   </div>
+
   <div class="wstage rv d2" id="wstage" aria-hidden="true">
-   <div class="wnote wn1"><i>CF</i><div><b>Tu restaurante · ahora</b>Hoy en el menú del día: posta cartagenera. Muestra tu tarjeta y suma sello.</div></div>
-   <div class="wpass">
-    <div class="wt"><div class="wl"><i>TR</i>Tu Restaurante</div><div class="wp">Sellos<b id="wcount">0 / 10</b></div></div>
-    <div class="wh"><small>Club de la casa</small><div class="wstamps" id="wstamps"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div></div>
-    <div class="wf"><div>Cliente<b>Andrea M.</b></div><div style="text-align:right">Premio<b>Almuerzo gratis</b></div></div>
-    <div class="wq"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="0" y="14" width="1" height="1"/><rect x="0" y="15" width="1" height="1"/><rect x="0" y="16" width="1" height="1"/><rect x="0" y="17" width="1" height="1"/><rect x="0" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="1" y="20" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="2" y="17" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="5" y="20" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="6" y="17" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="15" y="18" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="17" y="2" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="19" y="1" width="1" height="1"/><rect x="19" y="5" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="20" y="1" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="20" y="5" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/></svg></div>
+   <div class="wglow"></div>
+   <div class="iphone wph">
+    <span class="btn-side"></span>
+    <div class="screen">
+     <div class="sbar"><span>9:41</span><span class="r">
+      <svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg>
+      <svg viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.4 10.8.4 8 .4S2.7 1.4.8 3.3L2 4.6c1.6-1.5 3.7-2.4 6-2.4zm0 3.5c1.3 0 2.6.5 3.5 1.4L12.8 6C11.5 4.7 9.8 4 8 4s-3.5.7-4.8 2l1.3 1.1C5.4 6.2 6.7 5.7 8 5.7zm0 3.4l1.9-1.9C9.4 6.7 8.7 6.5 8 6.5s-1.4.2-1.9.7L8 9.1z"/></svg>
+      <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="17" height="7.6" rx="1.8"/><path d="M24.4 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".5"/></svg>
+     </span></div>
+     <div class="island"></div>
+     <div class="wapp">
+      <div class="whead"><b>Wallet</b><span class="wbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div>
+      <div class="wpass" id="wpass">
+       <div class="pt"><div class="pl"><span class="plogo"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.2 4.5 5 4.5 9.2A4.5 4.5 0 0 1 12 16.7a4.5 4.5 0 0 1-4.5-4.5c0-1.8.8-3 1.7-4 .2 1.5.9 2.4 1.8 2.8C10.6 8.6 11.2 5.6 12 3z"/><path d="M5 20h14"/></svg></span><span class="pname">FOGÓN</span></div><div class="pf r"><small>SELLOS</small><b id="wcount">0/10</b></div></div>
+       <div class="pstrip"><div class="wstamps" id="wstamps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+       <div class="prow"><div class="pf"><small>MIEMBRO</small><b>Andrea M.</b></div><div class="pf r"><small>PREMIO</small><b>Almuerzo gratis</b></div></div>
+       <div class="pqr"><div class="qbox"><svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z"/></svg><small>4471 0098 2615</small></div></div>
+      </div>
+      <div class="wstack">
+       <div class="wc c1"><span>Tarjeta débito</span><b>•••• 4821</b></div>
+       <div class="wc c2"><span>Café Andino</span><b>Rewards&nbsp;&nbsp;3</b></div>
+       <div class="wc c3"><span>Club Cine</span><b>Miembro</b></div>
+      </div>
+     </div>
+     <div class="home"></div>
+    </div>
    </div>
-   <div class="wnote wn2"><i>CF</i><div><b>Tu restaurante · hace 21 días</b>Te extrañamos. Esta semana tu postre va por la casa.</div></div>
-   <div class="wbadges"><span> Apple Wallet</span><span>Google Wallet</span></div>
+   <div class="wnote wn1"><span class="wico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><div><p><b>Fogón</b><em>ahora</em></p>Hoy en el menú del día: posta cartagenera. Ven y suma tu sello.</div></div>
+   <div class="wnote wn2"><span class="wico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><div><p><b>Fogón</b><em>hace 21 días</em></p>Te extrañamos, Andrea. Esta semana tu postre va por la casa.</div></div>
+   <div class="wbadges">
+    <span class="wbg"><svg viewBox="0 0 28 22"><rect x="1" y="1" width="26" height="20" rx="4" fill="#e9e5dd"/><rect x="1" y="4" width="26" height="6" fill="#ff9f0a"/><rect x="1" y="7" width="26" height="6" fill="#34c759"/><rect x="1" y="10" width="26" height="6" fill="#0a84ff"/><path d="M1 13h9a4 4 0 0 0 8 0h9v4a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4z" fill="#e9e5dd"/></svg><span><small>Añadir a</small>Apple Wallet</span></span>
+    <span class="wbg"><svg viewBox="0 0 28 22"><rect x="2" y="2" width="24" height="18" rx="4" fill="#4285f4"/><rect x="2" y="6" width="24" height="14" rx="4" fill="#34a853"/><rect x="2" y="10" width="24" height="10" rx="4" fill="#fbbc04"/><rect x="2" y="13" width="24" height="7" rx="3" fill="#ea4335"/></svg><span><small>Añadir a</small>Google Wallet</span></span>
+   </div>
+   <p class="wcap">Ejemplo con una marca ficticia. La tuya sale con tu logo, tus colores y tu premio.</p>
   </div>
  </div>
 </section>
+
 <section class="band alt" id="diagnostico">
  <div class="wrap">
   <span class="tag rv">Diagnóstico de 30 segundos</span>
@@ -813,8 +961,8 @@ cases.addEventListener('scroll',()=>{const w=cases.firstElementChild.offsetWidth
 
 /* fidelizacion */
 (()=>{const st=$('wstage');if(!st)return;const ss=[...$('wstamps').children],ct=$('wcount'),ns=[...st.querySelectorAll('.wnote')];let run=false;
- const go=()=>{if(run)return;run=true;let n=0;const fill=7;const tick=()=>{if(n<fill){ss[n].classList.add('on');n++;ct.textContent=n+' / 10';setTimeout(tick,R?0:260)}else{ns[0].classList.add('on');setTimeout(()=>ns[1].classList.add('on'),R?0:900)}};tick()};
- new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){go();o.disconnect()}}),{threshold:.45}).observe(st)})();
+ const go=()=>{if(run)return;run=true;st.classList.add('go');let n=0;const fill=7;const tick=()=>{if(n<fill){ss[n].classList.add('on');n++;ct.textContent=n+'/10';setTimeout(tick,R?0:240)}else{ns[0].classList.add('on');setTimeout(()=>ns[1].classList.add('on'),R?0:1100)}};setTimeout(tick,R?0:800)};
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){go();o.disconnect()}}),{threshold:.35}).observe(st)})();
 
 /* planes */
 const CUR={USD:{f:n=>'US$'+n.toLocaleString('de-DE'),pr:[2950,1690,890,149],ad:[1770,1014,534],cf:290,rx:120,note:'Valores en dólares estadounidenses. No incluyen impuestos locales ni comisiones de transferencia internacional.'},
