@@ -419,6 +419,14 @@ footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mu);fon
 #propio .row>div:first-child{grid-column:1/-1;padding:12px 18px 0;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--or2)}
 #propio .hd{display:none}
 @media(min-width:900px){#propio .hd{display:grid}#propio .row{grid-template-columns:.8fr 1fr 1fr}#propio .row>div:first-child{grid-column:auto;padding:16px 18px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--mu);font-size:14px}#propio .row small{display:none}}
+
+/* Barra Kit Mesa Llena */
+.kitbar{position:fixed;inset:0 0 auto 0;height:40px;z-index:51;display:flex;align-items:center;justify-content:center;gap:12px;background:#ff6100;color:#fff;font:600 14px/1 Poppins,system-ui,sans-serif;text-decoration:none;letter-spacing:.01em}
+.kitbar b{font-weight:800}
+.kitbar .go{background:#0a0a0b;color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px}
+.kitbar:hover .go{background:#1d1d20}
+nav.top{top:40px}
+@media(max-width:600px){.kitbar{font-size:12.5px;gap:8px}.kitbar .lg{display:none}}
 </style>
 </head>
 <body>
@@ -455,6 +463,7 @@ setTimeout(finish,2100);
 </script>
 
 
+<a class="kitbar" href="/kit-mesa-llena/"><span><b>Nuevo:</b> Kit Mesa Llena<span class="lg"> · web, menú QR y pedidos por WhatsApp</span> · US$27</span><span class="go">Ver kit →</span></a>
 <nav class="top" id="nav">
  <div class="wrap">
   <a class="logo" href="#intro" aria-label="Creatives FULL House"><img src="img/logo.png" alt="Creatives FULL House" width="108" height="34"></a>
