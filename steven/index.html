@@ -100,6 +100,9 @@ body.locked{overflow:hidden}
 #rpanel .rdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:8px;animation:bl 1.6s infinite}
 #rpanel #rclose{all:unset;cursor:pointer;color:#fff;font-size:18px;padding:0 6px;opacity:.7}
 #rpanel iframe{border-radius:12px;display:block}
+.reel.wide{aspect-ratio:16/9}
+.reel.wide .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4);transition:transform .4s}
+.reel.wide:hover .play{transform:translate(-50%,-50%) scale(1.1)}
 .reel .snd{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:4px 9px;font-size:10px}
 .ytw{position:relative;cursor:pointer;margin-bottom:14px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000}
 .ytw img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
@@ -421,6 +424,6 @@ body.locked{overflow:hidden}
 <div id="lb" aria-hidden="true"><button class="x mono" id="lbx">Cerrar ✕</button><div class="in" id="lbin"></div><div class="c mono" id="lbc"></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=20261218b"></script>
 </body>
 </html>

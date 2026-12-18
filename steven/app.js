@@ -80,9 +80,9 @@ const CHIPS = ['Brand management', 'Benchmark', 'Posicionamiento', 'Arquitectura
 const TOOLS = ['HubSpot', 'Salesforce', 'Mailchimp', 'Meta Ads', 'Google Ads', 'GA4', 'Looker Studio', 'Power BI', 'Figma', 'Adobe CC', 'Shopify', 'Webflow', 'Framer', 'Notion', 'Monday', 'Metricool'];
 
 /* ---------- build DOM ---------- */
-const YTI = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const YTI = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 const ytFrame = id => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:min(92vw,1100px);aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe>`;
-$('#track').innerHTML = REELS.map((r, i) => `<div class="reel" data-i="${i}" data-cursor="Ver con sonido"><span class="tag mono">${pad(i + 1)}</span>${r[0].startsWith('yt:') ? `<img src="${YTI(r[0].slice(3))}" alt="${r[1]}" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<video muted loop playsinline preload="none" poster="${M}${r[0]}_poster.jpg" src="${M}${r[0]}.mp4"></video>`}<span class="snd mono">♪ Sonido</span><div class="cap"><span class="mono">${r[1]}</span><b>${r[2]}</b></div></div>`).join('');
+$('#track').innerHTML = REELS.map((r, i) => `<div class="reel${r[0].startsWith('yt:') ? ' wide' : ''}" data-i="${i}" data-cursor="Ver con sonido"><span class="tag mono">${pad(i + 1)}</span>${r[0].startsWith('yt:') ? `<img src="${YTI(r[0].slice(3))}" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="${r[1]}" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="play">▶</span>` : `<video muted loop playsinline preload="none" poster="${M}${r[0]}_poster.jpg" src="${M}${r[0]}.mp4"></video>`}<span class="snd mono">♪ Sonido</span><div class="cap"><span class="mono">${r[1]}</span><b>${r[2]}</b></div></div>`).join('');
 $('#steps').innerHTML = DIGI.map((s, i) => `<div class="step"><span class="mono">${pad(i + 1)} / ${pad(DIGI.length)}</span><b>${s.t}</b><p>${s.d}</p></div>`).join('');
 $('#dots').innerHTML = DIGI.map(() => '<i></i>').join('');
 $('#macScr').innerHTML = DIGI.map(s => `<img src="${M}${s.m}.jpg" alt="${s.t}" loading="lazy">`).join('');
@@ -434,7 +434,7 @@ function openCase(i) {
   cw.innerHTML = `<h3>${p.n}</h3>
   <div class="meta mono"><div><span>Cliente</span>${p.c}</div><div><span>Rol</span>${p.r}</div>${p.p ? `<div><span>Lugar</span>${p.p}</div>` : ''}${p.y ? `<div><span>Año</span>${p.y}</div>` : ''}</div>
   <p class="body">${p.b}</p>
-  ${p.yt ? `<div class="ytw" data-yt="${p.yt}" data-cursor="Reproducir"><img src="${YTI(p.yt)}" alt="${p.n}"><span class="mono">▶ Ver campaña con sonido</span></div>` : ''}
+  ${p.yt ? `<div class="ytw" data-yt="${p.yt}" data-cursor="Reproducir"><img src="${YTI(p.yt)}" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="${p.n}"><span class="mono">▶ Ver campaña con sonido</span></div>` : ''}
   ${vv.length ? `<div class="vg">${vv.map(v => vid(v[0], v[2])).join('')}</div>` : ''}
   <div class="hg">${hvv.map(v => `<div class="full">${vid(v[0])}</div>`).join('')}${p.i.map((k, j) => `<img src="${M}${k}.jpg" alt="${p.n}" loading="lazy" class="${(j === 0 && !vv.length) || (p.i.length % 2 === 0 && !vv.length && j === p.i.length - 1) || (p.i.length % 2 === 1 && vv.length && j === p.i.length - 1) ? 'full' : ''}">`).join('')}</div>
   ${!p.v.length && !p.i.length && !p.yt ? '<p class="mono" style="color:var(--mute)">Material visual del proyecto en preparación.</p>' : ''}
