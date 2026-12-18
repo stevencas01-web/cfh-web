@@ -1,0 +1,515 @@
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const eo = t => 1 - Math.pow(1 - t, 3);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOUCH = matchMedia('(hover: none)').matches;
+const M = '';
+const pad = n => String(n).padStart(2, '0');
+
+/* ---------- content ---------- */
+// v: [file, 'v' vertical | 'h' horizontal, full version], i: images, cov: cover image
+const P = [
+  { n: 'Cocora', c: 'Cocora', r: 'Rebranding · Lanzamiento', p: 'Barranquilla', y: '2025', b: 'Rebranding integral y campaña de lanzamiento de la nueva línea corporal: posicionamiento, concepto, dirección de arte y dirección audiovisual de principio a fin.', v: [['cocora_a', 'v'], ['cocora_b', 'h']], i: ['cocora_3', 'cocora_1', 'cocora_2'], cov: 'cocora_3' },
+  { n: 'Hex Fest', c: 'Hex Fest', r: 'Lanzamiento · Campaña', p: 'Barranquilla', y: '2025', b: 'Concepto y campaña de lanzamiento del festival: narrativa, dirección de arte y piezas audiovisuales para redes y pauta.', v: [['hex_a', 'v'], ['hex_b', 'v']], i: ['hex_1'], cov: 'hex_1' },
+  { n: 'Trading Solutions', c: 'Trading Solutions', r: 'Rebranding · Comunicación', p: 'Miami', y: '2024', b: 'Rebranding y lanzamiento del nuevo dominio: concepto narrativo, nueva identidad visual y gestión de la comunicación interna y externa de la marca.', v: [['trading', 'v']], i: ['trading_1'], cov: 'trading_1' },
+  { n: 'Escenario', c: 'Proyecto universitario', r: 'Concepto · Diseño de estudio', p: 'Bogotá', y: '2026', b: 'Concepto y diseño de un estudio de radio y streaming universitario: set al aire, laboratorio de clases, recorrido 3D, rider técnico, propuesta académica y dirección del proyecto.', v: [], i: ['esc_prod', 'esc_mesa', 'esc_set', 'esc_ext'], cov: 'esc_prod' },
+  { n: 'Velotti', c: 'Velotti', r: 'Creación de marca · Identidad', p: '', y: '', b: 'Creación de marca: posicionamiento, identidad visual y sistema de aplicaciones digitales y físicas.', v: [], i: ['velotti_1', 'velotti_2', 'velotti_3'], cov: 'velotti_1' },
+  { n: 'Mayor', c: 'Mayor', r: 'Creación de marca · Identidad', p: '', y: '', b: 'Creación de marca: concepto, identidad visual y sistema de papelería y aplicaciones.', v: [], i: ['mayor_1'], cov: 'mayor_1' },
+  { n: 'Cuervo', c: 'Cuervo', r: 'Creación de marca · Packaging', p: '', y: '', b: 'Creación de marca: identidad visual, packaging y sistema de piezas de marca.', v: [], i: ['cuervo_1'], cov: 'cuervo_1' },
+  { n: 'ÖZÜ Essential Beauty', c: 'ÖZÜ', r: 'Creación de marca · Identidad', p: '', y: '', b: 'Creación de marca para una línea de belleza esencial: identidad, empaque y aplicaciones en espacio.', v: [], i: ['ozu_1'], cov: 'ozu_1' },
+  { n: 'Mosaic', c: 'Mosaic', r: 'Rebranding · Identidad', p: '', y: '', b: 'Rebranding de identidad: evolución del logotipo y del sistema visual de la marca.', v: [], i: ['mosaic_1'], cov: 'mosaic_1' },
+  { n: 'Cultus Coffee', c: 'Cultus', r: 'Rebranding · Packaging', p: '', y: '', b: 'Rebranding de una marca de café de especialidad: de Plántula a Cultus, con nueva identidad y packaging.', v: [], i: ['cultus_1'], cov: 'cultus_1' },
+  { n: 'Congreso Nacional de Seguridad Vial', c: 'Ministerio de Transporte', r: 'Lanzamiento · Evento', p: 'Bogotá', y: '2023', b: 'Concepto, identidad visual y producción del congreso nacional, desde el evento mismo hasta todas sus piezas de comunicación.', v: [], i: ['congreso_1'], cov: 'congreso_1' },
+  { n: 'Premio Nacional de Periodismo', c: 'Ministerio de Transporte', r: 'Lanzamiento · Evento', p: 'Bogotá', y: '2023', b: 'Creación de la primera edición del Premio Nacional de Periodismo de Seguridad Vial, desde el formato hasta la identidad visual.', v: [], i: ['premio_1'], cov: 'premio_1' },
+  { n: 'Enzo Terraza', c: 'La Villa', r: 'Brand management · Producción audiovisual', p: 'Barranquilla', y: '2026', b: 'Dirección de marca y producciones audiovisuales de campaña para la pizzería italiana del grupo: la votación de Pizza Master 2026, el Mundial en la Terraza y La Italiana, concursante oficial de Burger Master 2026.', v: [['enzo_pizza', 'v', 'enzo_pizza_full'], ['enzo_mundial', 'v', 'enzo_mundial_full'], ['enzo_italiana', 'v', 'enzo_italiana_full']], i: ['lv_40', 'lv_45', 'lv_46', 'carta_enzoH-01'], cov: 'lv_45' },
+  { n: 'La Villa', c: 'Grupo gastronómico premium', r: 'Brand Manager', p: 'Barranquilla', y: '2026', b: 'Brand management de un portafolio de marcas gastronómicas y un mall, con un equipo de 25 personas: benchmark, posicionamiento, arquitectura de marca, rebranding, lanzamientos, ATL, BTL, ecosistema digital y KPIs.', v: [], i: ['lv_01', 'web_villa_1', 'web_villa_2', 'lv_12'], cov: 'web_villa_2' },
+  { n: 'Marfil Steak House', c: 'La Villa', r: 'Rebranding · Go-to-market', p: 'Barranquilla', y: '2026', b: 'Rebranding integral de un steakhouse: concepto, naming, identidad y propuesta de valor, con un lanzamiento en tres fases sobre una inversión de $350M COP.', v: [], i: ['lv_21', 'lv_23', 'lv_29', 'lv_28', 'carta_marfilH-1'], cov: 'lv_21' },
+  { n: 'Kizuna', c: 'La Villa', r: 'Ecosistema digital · UX/UI', p: 'Barranquilla', y: '2026', b: 'Cocina nikkei y asiática: identidad, carta de coctelería, carta física y ecosistema digital completo con carta digital, reservas, links y panel de operación.', v: [], i: ['lv_58', 'web_kizuna_1', 'web_kizuna_2', 'lv_60', 'carta_kizH-01'], cov: 'web_kizuna_1' },
+  { n: 'Amalín', c: 'La Villa', r: 'Identidad · Digital · Editorial', p: 'Barranquilla', y: '2026', b: 'Dos marcas de la casa: Amalín Arte & Cocina y Amalín Coffee Boutique. Identidad, carta física, carta digital y web con sección de eventos para cotizar.', v: [], i: ['lv_50', 'lv_55', 'web_amalin_1', 'web_amalin_carta', 'lv_32', 'carta_amaH-01'], cov: 'lv_50' },
+  { n: 'Revolver', c: 'Revolver', r: 'Campañas · Moda', p: 'Buenos Aires', y: '2018', b: 'Campañas de producto y moda, y dirección del área creativa de la marca, de la comunicación interna a la externa.', v: [], i: ['revolver_2', 'revolver_1', 'revolver_3', 'revolver_4'], cov: 'revolver_2' },
+  { n: 'Sir Fausto', c: 'Sir Fausto', r: 'Branding · Franquicias', p: 'Buenos Aires', y: '2018', b: 'Estrategia de branding y campañas de producto, con sistemas de marca para franquicias que permitieron una expansión escalable.', v: [], i: ['fausto_1', 'fausto_2', 'fausto_3'], cov: 'fausto_1' },
+  { n: 'Youth x Powerhouse', c: 'Hillsong Buenos Aires', r: 'Eventos · Campañas', p: 'Buenos Aires', y: '2017', b: 'Campañas de eventos y congresos juveniles, obras teatrales y liderazgo de equipos creativos.', v: [], i: ['youth_1', 'youth_2'], cov: 'youth_1' },
+  { n: 'Dale!', c: 'Dale!', r: 'Rebranding · Audiovisual', p: 'Buenos Aires', y: '2020', b: 'Rebranding de la compañía: identidad, narrativa y sistema visual para su posicionamiento nacional, con un equipo de 10 personas.', v: [], i: [], cov: '' },
+  { n: 'Telefe & MTV', c: 'Telefe · MTV', r: 'Producción ejecutiva', p: 'Buenos Aires', y: '2012', b: 'Producción de entretenimiento y contenido digital de punta a punta: presupuestos, cronogramas y equipos técnicos y creativos.', v: [], i: [], cov: '' }
+];
+const N = P.length;
+
+const REELS = [
+  ['enzo_pizza', 'Enzo Terraza', 'Pizza Master 2026', 'enzo_pizza_full'],
+  ['enzo_mundial', 'Enzo Terraza', 'El Mundial en la Terraza', 'enzo_mundial_full'],
+  ['enzo_italiana', 'Enzo Terraza', 'La Italiana · Burger Master', 'enzo_italiana_full'],
+  ['cocora_a', 'Cocora', 'Lanzamiento línea corporal', 'cocora_a'],
+  ['hex_a', 'Hex Fest', 'Campaña de lanzamiento', 'hex_a'],
+  ['hex_b', 'Hex Fest', 'Pieza para redes', 'hex_b'],
+  ['trading', 'Trading Solutions', 'Rebranding', 'trading']
+];
+
+const DIGI = [
+  { t: 'Portal La Villa Mall', d: 'Un portal para una casa con cinco mundos: restaurantes, club, bonos, eventos y experiencias en un solo recorrido.', m: 'web_villa_1', ph: 'web_villa_2' },
+  { t: 'Kizuna · Asian Nikkei', d: 'Carta digital, reservas, links y un panel de operación para el host. Una web que también trabaja en el salón.', m: 'web_kizuna_1', ph: 'web_kizuna_2' },
+  { t: 'Amalín Arte & Cocina', d: 'Web del restaurante con carta y una sección de eventos para cotizar desde el primer clic.', m: 'web_amalin_1', ph: 'web_amalin_2' },
+  { t: 'Carta digital Amalín', d: 'Carta digital del Coffee Boutique: buscador, secciones por momento del día y llamado al mesero.', m: 'web_amalin_carta', ph: 'web_amalin_carta' }
+];
+
+const CARTAS = ['carta_marfilH-1', 'carta_kizH-01', 'carta_amaH-01', 'carta_enzoH-01', 'carta_enzoH-03', 'carta_amaH-03', 'carta_kizH-02', 'carta_enzoH-02'];
+
+const BRANDS = [
+  { n: 'Marfil', s: 'Steak House', d: 'Rebranding total desde Colmillo: un steakhouse que no se anuncia, aparece.', bg: '#2b1f19', ink: '#efe3d3', im: ['lv_21', 'lv_23', 'lv_29'] },
+  { n: 'Amalín', s: 'Coffee Boutique', d: 'El café que la ciudad no sabía que necesitaba: brutalista y cálido al mismo tiempo.', bg: '#17553a', ink: '#f3efe6', im: ['lv_32', 'lv_37', 'web_amalin_carta'] },
+  { n: 'Enzo', s: 'Terraza', d: 'Una terraza siciliana en Barranquilla. Arquetipo, campañas y producciones.', bg: '#0e3a93', ink: '#ffffff', im: ['lv_40', 'lv_45', 'lv_46'] },
+  { n: 'Amalín', s: 'Arte & Cocina', d: 'El orgullo del Caribe convertido en experiencia gastronómica.', bg: '#2c5846', ink: '#f2ecdf', im: ['lv_50', 'lv_52', 'lv_55'] },
+  { n: 'Kizuna', s: 'Asian Nikkei', d: 'El árbol del cerezo, el sol rojo y la ola: cocina nikkei y coctelería de autor.', bg: '#a3191f', ink: '#fff4ec', im: ['lv_58', 'lv_60', 'web_kizuna_1'] },
+  { n: 'La Villa', s: 'Mall', d: 'La casa que lo contiene todo: señalética, portal web y marca paraguas.', bg: '#f2b705', ink: '#0a0a0a', im: ['lv_01', 'web_villa_1', 'lv_12'] }
+];
+
+const TRAY = [
+  ['2026', 'La Villa', 'Brand Manager · equipo de 25', 'Barranquilla, Colombia'],
+  ['2022-2026', 'Creatives FULL House', 'Fundador · Brand & Growth Lead · equipos de 50+', 'Colombia · Panamá · Costa Rica · Uruguay'],
+  ['2020-2021', 'Dale!', 'Rebranding y audiovisual · equipo de 10', 'Buenos Aires, Argentina'],
+  ['2018-2020', 'Sir Fausto', 'Branding y franquicias · Revolver · Levi\'s · Bullbenny · Herencia', 'Buenos Aires, Argentina'],
+  ['2015-2017', 'Telefe & MTV', 'Producción de entretenimiento y contenido digital', 'Buenos Aires, Argentina'],
+  ['2012-2015', 'Telefe', 'Trayectoria temprana en producción', 'Buenos Aires, Argentina']
+];
+const CHIPS = ['Brand management', 'Benchmark', 'Posicionamiento', 'Arquitectura de marca', 'Go-to-market', 'ATL · BTL', 'Growth y pauta', 'CRM', 'KPIs', 'UX/UI', 'Automatización', 'IA', 'Producción audiovisual', 'Liderazgo de equipos'];
+const TOOLS = ['HubSpot', 'Salesforce', 'Mailchimp', 'Meta Ads', 'Google Ads', 'GA4', 'Looker Studio', 'Power BI', 'Figma', 'Adobe CC', 'Shopify', 'Webflow', 'Framer', 'Notion', 'Monday', 'Metricool'];
+
+/* ---------- build DOM ---------- */
+$('#track').innerHTML = REELS.map((r, i) => `<div class="reel" data-i="${i}" data-cursor="Ver completo"><span class="tag mono">${pad(i + 1)}</span><video muted loop playsinline preload="none" poster="${M}${r[0]}_poster.jpg" src="${M}${r[0]}.mp4"></video><div class="cap"><span class="mono">${r[1]}</span><b>${r[2]}</b></div></div>`).join('');
+$('#steps').innerHTML = DIGI.map((s, i) => `<div class="step"><span class="mono">${pad(i + 1)} / ${pad(DIGI.length)}</span><b>${s.t}</b><p>${s.d}</p></div>`).join('');
+$('#dots').innerHTML = DIGI.map(() => '<i></i>').join('');
+$('#macScr').innerHTML = DIGI.map(s => `<img src="${M}${s.m}.jpg" alt="${s.t}" loading="lazy">`).join('');
+$('#phScr').innerHTML = DIGI.map(s => `<img src="${M}${s.ph}.jpg" alt="" loading="lazy">`).join('');
+$('#fan').innerHTML = CARTAS.map(k => `<div class="card${k.startsWith('carta_kiz') ? ' k' : ''}" data-k="${k}" data-cursor="Ampliar" style="background-image:url(${M}${k}.jpg)"></div>`).join('');
+$('#brows').innerHTML = BRANDS.map((b, i) => `<div class="brow" data-i="${i}"><span class="mono">${pad(i + 1)}</span><b>${b.n} <span class="it" style="font-size:.45em">${b.s}</span></b><p>${b.d}</p></div>`).join('');
+$('#trows').innerHTML = TRAY.map(t => `<div class="trow"><span class="mono">${t[0]}</span><b>${t[1]}</b><span>${t[2]}</span><span class="mono">${t[3]}</span></div>`).join('');
+$('#chips').innerHTML = CHIPS.map(c => `<span>${c}</span>`).join('');
+$('#marq').innerHTML = [...TOOLS, ...TOOLS].map(t => `<span>${t}</span>`).join('');
+$('#wlist').innerHTML = P.map((p, i) => `<div class="row" data-i="${i}" data-cursor="Abrir"><span class="mono">${pad(i + 1)}</span><b>${p.n}</b><span class="mono hide">${p.r}</span><span class="mono hide">${p.c}</span><span class="mono">${p.y}</span></div>`).join('');
+
+// manifesto words
+{
+  const el = $('#mtext'); const out = [];
+  el.childNodes.forEach(nd => {
+    if (nd.nodeType === 3) nd.textContent.split(/(\s+)/).forEach(w => out.push(w.trim() ? `<span>${w}</span>` : w));
+    else out.push(`<span class="it">${nd.textContent}</span>`);
+  });
+  el.innerHTML = out.join('');
+}
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+import('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs').then(m => {
+  if (RM) return;
+  lenis = new m.default({ lerp: .085, smoothWheel: true });
+  if (document.body.classList.contains('locked')) lenis.stop();
+}).catch(() => { });
+function goTo(el) { if (lenis) lenis.scrollTo(el, { duration: 1.6 }); else el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+  e.preventDefault(); goTo(t);
+});
+
+/* ---------- layout metrics ---------- */
+const S = {};
+function measure() { for (const id of ['hero', 'manifesto', 'reels', 'work', 'digital', 'cartas']) { const el = document.getElementById(id); S[id] = { top: el.offsetTop, h: el.offsetHeight }; } }
+const prog = id => { const s = S[id]; return clamp((scrollY - s.top) / Math.max(1, s.h - innerHeight)); };
+const inView = id => { const s = S[id]; return scrollY + innerHeight > s.top && scrollY < s.top + s.h; };
+
+/* ---------- WebGL ---------- */
+const canvas = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const envTex = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+
+// Scene A: supernova of cubes that becomes the name
+const sA = new THREE.Scene(); sA.environment = envTex;
+const camA = new THREE.PerspectiveCamera(35, 1, .1, 300); camA.position.set(0, 0, 34);
+const gA = new THREE.Group(); sA.add(gA);
+const key = new THREE.DirectionalLight(0xfff1e0, 1.4); key.position.set(6, 10, 12); sA.add(key);
+const glow = new THREE.PointLight(0xff4a1c, 0, 40, 1.6); glow.position.set(0, 0, 8); sA.add(glow);
+
+let NA = 0, meshes = [], idxMap = [], Ppos, Pvel, Ptxt, Psph, Psct, Prot, Pdel, cubeS = .3, textW = 20;
+const ivoryMat = new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: .3, metalness: .12 });
+const accMat = new THREE.MeshStandardMaterial({ color: 0xff4a1c, roughness: .35, metalness: .1, emissive: 0xff3a10, emissiveIntensity: .25 });
+const darkMat = new THREE.MeshStandardMaterial({ color: 0x2a2826, roughness: .45, metalness: .3 });
+
+function buildCubes() {
+  const W = 1200, H = 520, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.textAlign = 'center';
+  g.font = '400 250px Anton, Impact, sans-serif';
+  g.fillText('STEVEN', W / 2, 242); g.fillText('CASTRO', W / 2, 505);
+  const d = g.getImageData(0, 0, W, H).data;
+  let step = 7, pts;
+  for (; ;) { pts = []; for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 140) pts.push([x, y]); if (pts.length <= (innerWidth < 700 ? 1500 : 2400) || step > 22) break; step++; }
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const k = .03, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; textW = (x1 - x0) * k; cubeS = step * k * .9;
+  NA = pts.length;
+  Ppos = new Float32Array(NA * 3); Pvel = new Float32Array(NA * 3); Ptxt = new Float32Array(NA * 3); Psph = new Float32Array(NA * 3); Psct = new Float32Array(NA * 3); Prot = new Float32Array(NA * 4); Pdel = new Float32Array(NA);
+  const ga = Math.PI * (3 - Math.sqrt(5));
+  const order = pts.map((_, i) => i).sort(() => Math.random() - .5);
+  for (let i = 0; i < NA; i++) {
+    const [x, y] = pts[i];
+    Ptxt[i * 3] = (x - cx) * k; Ptxt[i * 3 + 1] = -(y - cy) * k + .8; Ptxt[i * 3 + 2] = (Math.random() - .5) * .35;
+    const j = order[i], yy = 1 - (j / (NA - 1)) * 2, rr = Math.sqrt(1 - yy * yy), th = ga * j, R = 1 + (Math.random() - .5) * .14;
+    Psph[i * 3] = Math.cos(th) * rr * R; Psph[i * 3 + 1] = yy * R; Psph[i * 3 + 2] = Math.sin(th) * rr * R;
+    Psct[i * 3] = (Math.random() - .5) * 64; Psct[i * 3 + 1] = (Math.random() - .5) * 40; Psct[i * 3 + 2] = -24 + Math.random() * 34;
+    Prot[i * 4] = Math.random() * 6.28; Prot[i * 4 + 1] = Math.random() * 6.28; Prot[i * 4 + 2] = Math.random() * 6.28; Prot[i * 4 + 3] = .4 + Math.random() * 1.6;
+    Pdel[i] = ((x - x0) / (x1 - x0)) * .7 + Math.random() * .25;
+    Ppos[i * 3] = Psph[i * 3] * 7.5; Ppos[i * 3 + 1] = Psph[i * 3 + 1] * 7.5; Ppos[i * 3 + 2] = Psph[i * 3 + 2] * 7.5;
+  }
+  const geo = new THREE.BoxGeometry(1, 1, 1);
+  const groups = [[], [], []];
+  for (let i = 0; i < NA; i++) { const r = Math.random(); const g2 = r < .075 ? 1 : r < .17 ? 2 : 0; idxMap[i] = g2; groups[g2].push(i); }
+  meshes = [ivoryMat, accMat, darkMat].map((m, gi) => { const im = new THREE.InstancedMesh(geo, m, Math.max(1, groups[gi].length)); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false; gA.add(im); return im; });
+  fitA();
+}
+function fitA() {
+  const vh = 2 * camA.position.z * Math.tan(THREE.MathUtils.degToRad(camA.fov / 2)), vw = vh * camA.aspect;
+  gA.userData.s = Math.min(1, vw * .86 / textW);
+}
+
+const dummy = new THREE.Object3D();
+let phase = 'gate', hold = 0, burstT = 0, tA = 0, spin = 0;
+const mouse = { x: 0, y: 0, nx: 0, ny: 0, sx: 0, sy: 0 };
+const mw = new THREE.Vector3(), tmpV = new THREE.Vector3();
+function stepA(dt, heroP) {
+  tA += dt; const f = Math.min(3, dt * 60);
+  const s = gA.userData.s || 1; gA.scale.setScalar(lerp(gA.scale.x, phase === 'gate' ? Math.min(1, s * 1.1) : s, .06));
+  gA.rotation.y = lerp(gA.rotation.y, mouse.sx * .22, .05); gA.rotation.x = lerp(gA.rotation.x, -mouse.sy * .12, .05);
+  tmpV.set(mouse.nx, mouse.ny, .5).unproject(camA).sub(camA.position).normalize();
+  const tt = -camA.position.z / tmpV.z; mw.copy(camA.position).addScaledVector(tmpV, tt); gA.worldToLocal(mw);
+  let R = 7.5, k = .045, damp = .86, amt = 1, e = 0;
+  if (phase === 'gate') { spin += dt * (.25 + hold * 5); R = 7.5 * (1 - .62 * ease(hold)) + Math.sin(tA * 2) * .15; glow.intensity = hold * 260; accMat.emissiveIntensity = .25 + hold * 3; }
+  else if (phase === 'burst') { burstT += dt; damp = .965; k = 0; glow.intensity *= .9; accMat.emissiveIntensity = lerp(accMat.emissiveIntensity, .3, .05); if (burstT > .5) phase = 'text'; }
+  else { burstT += dt; e = ease(clamp(heroP * 1.15)); amt = e; glow.intensity = lerp(glow.intensity, 40 + e * 60, .05); accMat.emissiveIntensity = lerp(accMat.emissiveIntensity, .3, .05); }
+  const cs = Math.cos(spin), sn = Math.sin(spin), mr = 3.2;
+  const counters = [0, 0, 0];
+  for (let i = 0; i < NA; i++) {
+    const i3 = i * 3; let tx = null, ty = 0, tz = 0;
+    if (phase === 'gate') { const x = Psph[i3] * R, y = Psph[i3 + 1] * R, z = Psph[i3 + 2] * R; tx = x * cs - z * sn; ty = y; tz = x * sn + z * cs; }
+    else if (phase === 'text' && burstT - .5 > Pdel[i] * .9) {
+      tx = lerp(Ptxt[i3], Psct[i3], e); ty = lerp(Ptxt[i3 + 1], Psct[i3 + 1], e) + Math.sin(tA * 1.3 + i) * .03 * (1 - e) + e * Math.sin(tA * .3 + i) * 1.5; tz = lerp(Ptxt[i3 + 2], Psct[i3 + 2], e);
+    }
+    if (tx !== null) {
+      const kk = phase === 'gate' ? .08 : k;
+      Pvel[i3] += (tx - Ppos[i3]) * kk * f; Pvel[i3 + 1] += (ty - Ppos[i3 + 1]) * kk * f; Pvel[i3 + 2] += (tz - Ppos[i3 + 2]) * kk * f;
+    }
+    const dx = Ppos[i3] - mw.x, dy = Ppos[i3 + 1] - mw.y, d2 = dx * dx + dy * dy;
+    if (d2 < mr * mr && phase !== 'burst' && !TOUCH) { const d = Math.sqrt(d2) + 1e-4, p = (1 - d / mr) * .32 * f; Pvel[i3] += dx / d * p; Pvel[i3 + 1] += dy / d * p; Pvel[i3 + 2] += p * .8; }
+    const dm = Math.pow(damp, f);
+    Pvel[i3] *= dm; Pvel[i3 + 1] *= dm; Pvel[i3 + 2] *= dm;
+    Ppos[i3] += Pvel[i3] * f; Ppos[i3 + 1] += Pvel[i3 + 1] * f; Ppos[i3 + 2] += Pvel[i3 + 2] * f;
+    const sp = Math.abs(Pvel[i3]) + Math.abs(Pvel[i3 + 1]);
+    const ra = phase === 'text' ? clamp(amt + sp * 2, 0, 1) : 1;
+    const rt = tA * Prot[i * 4 + 3] * (phase === 'text' ? e : 1);
+    dummy.position.set(Ppos[i3], Ppos[i3 + 1], Ppos[i3 + 2]);
+    dummy.rotation.set((Prot[i * 4] + rt) * ra, (Prot[i * 4 + 1] + rt) * ra, Prot[i * 4 + 2] * ra);
+    dummy.scale.setScalar(cubeS * (phase === 'gate' ? .72 : 1) * (1 + e * .6));
+    dummy.updateMatrix();
+    const gi = idxMap[i]; meshes[gi].setMatrixAt(counters[gi]++, dummy.matrix);
+  }
+  meshes.forEach(m => m.instanceMatrix.needsUpdate = true);
+  glow.position.set(mw.x * .5, mw.y * .5, 9);
+}
+function burst() {
+  phase = 'burst'; burstT = 0;
+  for (let i = 0; i < NA; i++) { const i3 = i * 3, l = Math.hypot(Ppos[i3], Ppos[i3 + 1], Ppos[i3 + 2]) + .01, f = .9 + Math.random() * 1.4; Pvel[i3] = Ppos[i3] / l * f; Pvel[i3 + 1] = Ppos[i3 + 1] / l * f; Pvel[i3 + 2] = Ppos[i3 + 2] / l * f + Math.random() * .4; }
+}
+
+// Scene B: helix tower of projects
+const sB = new THREE.Scene();
+const camB = new THREE.PerspectiveCamera(32, 1, .1, 300); camB.position.set(0, 1.6, 25);
+const helix = new THREE.Group(); sB.add(helix);
+const HR = 7.4, PER = 8, STEP = Math.PI * 2 / PER, PITCH = .66;
+const PW = 2 * Math.PI * HR / PER * .9, PH = PW * .64;
+const planes = [];
+const vsh = `varying vec2 vUv;uniform float uVel,uHover,uTime;void main(){vUv=uv;vec3 p=position;p.y+=sin(uv.x*3.14159)*uVel*.9;vec3 n=normalize(vec3(p.x,0.,p.z));p+=n*uHover*.45;p.y+=sin(uv.x*6.28+uTime*2.)*uHover*.06;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
+const fsh = `uniform sampler2D uTex;uniform float uHover,uFocus,uVel;uniform vec2 uScale;varying vec2 vUv;void main(){vec2 uv=(vUv-.5)*uScale+.5;float s=clamp(abs(uVel)*.035,0.,.05);vec3 c;c.r=texture2D(uTex,uv+vec2(s,0.)).r;c.g=texture2D(uTex,uv).g;c.b=texture2D(uTex,uv-vec2(s,0.)).b;float g=dot(c,vec3(.299,.587,.114));float k=clamp(uFocus*.55+uHover,0.,1.);vec3 col=mix(vec3(g),c,k);col*=mix(.28,1.,clamp(uFocus*.8+uHover,0.,1.));if(!gl_FrontFacing)col*=.22;float e=smoothstep(0.,.012,vUv.x)*smoothstep(0.,.012,1.-vUv.x)*smoothstep(0.,.02,vUv.y)*smoothstep(0.,.02,1.-vUv.y);gl_FragColor=vec4(col*e,1.);
+#include <colorspace_fragment>
+}`;
+function coverScale(ia) { const pa = PW / PH; return ia > pa ? new THREE.Vector2(pa / ia, 1) : new THREE.Vector2(1, ia / pa); }
+function typeTex(p) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 655; const g = c.getContext('2d');
+  g.fillStyle = '#ff4a1c'; g.fillRect(0, 0, 1024, 655); g.fillStyle = '#0a0a0a';
+  g.font = '400 190px Anton, Impact, sans-serif'; g.fillText(p.n.toUpperCase(), 40, 610);
+  g.font = '28px Mono, monospace'; g.fillText((p.r + ' · ' + p.p + ' ' + p.y).toUpperCase(), 44, 70);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const IMG = {};
+function buildHelix() {
+  const geo = new THREE.PlaneGeometry(PW, PH, 40, 1), pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), ph = x / HR; pos.setXYZ(i, HR * Math.sin(ph), pos.getY(i), HR * Math.cos(ph)); }
+  P.forEach((p, i) => {
+    let tex, ia;
+    if (p.cov && IMG[p.cov]) { tex = new THREE.Texture(IMG[p.cov]); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true; ia = IMG[p.cov].naturalWidth / IMG[p.cov].naturalHeight; }
+    else { tex = typeTex(p); ia = 1024 / 655; }
+    tex.anisotropy = 4;
+    const mat = new THREE.ShaderMaterial({ vertexShader: vsh, fragmentShader: fsh, side: THREE.DoubleSide, uniforms: { uTex: { value: tex }, uHover: { value: 0 }, uFocus: { value: 0 }, uVel: { value: 0 }, uTime: { value: 0 }, uScale: { value: coverScale(ia) } } });
+    const m = new THREE.Mesh(geo, mat); m.rotation.y = i * STEP; m.position.y = -i * PITCH; m.userData = { i, tex, ia };
+    helix.add(m); planes.push(m);
+  });
+}
+let fiS = 0, fiV = 0, hovered = -1, hv = null;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
+function setHoverVideo(i) {
+  if (hv) { hv.el.pause(); hv.el.removeAttribute('src'); const pm = planes[hv.i]; pm.material.uniforms.uTex.value = pm.userData.tex; pm.material.uniforms.uScale.value = coverScale(pm.userData.ia); hv.t.dispose(); hv = null; }
+  if (i < 0 || !P[i].v.length) return;
+  const el = document.createElement('video'); el.src = M + P[i].v[0][0] + '.mp4'; el.muted = true; el.loop = true; el.playsInline = true;
+  const t = new THREE.VideoTexture(el); t.colorSpace = THREE.SRGBColorSpace; hv = { i, el, t };
+  el.addEventListener('loadeddata', () => { if (!hv || hv.i !== i) return; const pm = planes[i]; pm.material.uniforms.uTex.value = t; pm.material.uniforms.uScale.value = coverScale(el.videoWidth / el.videoHeight); });
+  el.play().catch(() => { });
+}
+let wlistOn = false, hudI = -1;
+function stepB(dt, wp, t) {
+  const fi = wp * (N - 1), prev = fiS; fiS = lerp(fiS, fi, .08); fiV = lerp(fiV, (fiS - prev) / Math.max(dt, .001), .1);
+  helix.rotation.y = -fiS * STEP + mouse.sx * .08;
+  const cy = -fiS * PITCH; camB.position.y = lerp(camB.position.y, cy + 1.7 - mouse.sy * .6, .1); camB.position.x = lerp(camB.position.x, mouse.sx * 1.2, .05);
+  camB.lookAt(0, cy, 0);
+  let h = -1;
+  if (!TOUCH && !wlistOn) {
+    ndc.set(mouse.nx, mouse.ny); ray.setFromCamera(ndc, camB);
+    const hits = ray.intersectObjects(planes, false);
+    for (const hit of hits) { v1.set(hit.point.x, 0, hit.point.z); v2.subVectors(camB.position, hit.point); v2.y = 0; if (v1.dot(v2) > 0) { h = hit.object.userData.i; break; } }
+  }
+  if (h !== hovered) { hovered = h; setHoverVideo(h); cursorHint(h >= 0 ? 'Ver' : ''); }
+  for (const m of planes) {
+    const u = m.material.uniforms, i = m.userData.i;
+    let a = (i - fiS) * STEP; a = Math.atan2(Math.sin(a), Math.cos(a));
+    const vy = Math.abs(i - fiS) / PER;
+    u.uFocus.value = clamp(1 - Math.abs(a) / (STEP * 1.3)) * clamp(1 - vy * .6);
+    u.uHover.value = lerp(u.uHover.value, i === hovered ? 1 : 0, .1);
+    u.uVel.value = clamp(fiV * .12, -1, 1); u.uTime.value = t;
+  }
+  const ci = clamp(Math.round(fiS), 0, N - 1);
+  if (ci !== hudI) setHud(ci);
+}
+function setHud(i) {
+  hudI = i; const p = P[i];
+  $('#hnum').textContent = `${pad(i + 1)} / ${pad(N)}`; $('#hnm').textContent = p.n;
+  $('#hmeta').textContent = [p.r, p.c, p.p, p.y].filter(Boolean).join(' · ');
+  $('#wt').textContent = p.n;
+}
+
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false);
+  camA.aspect = camB.aspect = w / h; camA.updateProjectionMatrix(); camB.updateProjectionMatrix();
+  camB.position.z = w < 700 ? 50 : 22.5; camB.fov = w < 700 ? 38 : 32; camB.updateProjectionMatrix();
+  if (NA) fitA(); measure();
+}
+addEventListener('resize', resize);
+
+/* ---------- loader ---------- */
+let loaded = 0, total = 0, shown = 0, ready = false;
+function loadImg(k) { total++; return new Promise(r => { const i = new Image(); i.decoding = 'async'; i.onload = () => { IMG[k] = i; loaded++; r(); }; i.onerror = () => { loaded++; r(); }; i.src = M + k + '.jpg'; }); }
+const pre = [...new Set(P.map(p => p.cov).filter(Boolean))].map(loadImg);
+const fontsP = Promise.all(['400 100px Anton', '400 20px Mono', 'italic 30px Serif', '500 20px "Inter Tight"'].map(f => document.fonts.load(f).catch(() => { })));
+Promise.all([...pre, fontsP, new Promise(r => setTimeout(r, 900))]).then(() => { ready = true; });
+
+/* ---------- gate ---------- */
+const gate = $('#gate'), gp = $('#gp');
+let holding = false, entered = false, gateOn = false;
+gate.addEventListener('pointerdown', e => { if (e.target.closest('#skip')) return; holding = true; try { gate.setPointerCapture(e.pointerId); } catch (x) { } });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) gate.addEventListener(ev, () => holding = false);
+addEventListener('keydown', e => { if (e.code === 'Space' && gateOn && !entered) { e.preventDefault(); holding = true; } if (e.key === 'Escape') { closeLb(); closeCase(); } });
+addEventListener('keyup', e => { if (e.code === 'Space') holding = false; });
+$('#skip').addEventListener('click', () => enter());
+function enter() {
+  if (entered || !built) return; entered = true; holding = false;
+  burst();
+  const fl = document.createElement('div'); fl.style.cssText = 'position:fixed;inset:0;z-index:45;background:#fff8ef;pointer-events:none;transition:opacity 1.1s ease-out';
+  document.body.appendChild(fl); requestAnimationFrame(() => requestAnimationFrame(() => { fl.style.opacity = 0; }));
+  setTimeout(() => fl.remove(), 1300);
+  gate.classList.add('gone'); document.body.classList.remove('locked'); lenis?.start();
+  setTimeout(() => { $('#top').classList.add('on'); }, 700);
+  measure();
+}
+$('#heroBot').style.opacity = 0;
+
+/* ---------- reels ---------- */
+const reelEls = $$('.reel');
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector('video'); if (e.isIntersecting) v.play().catch(() => { }); else v.pause(); }), { threshold: .3 });
+reelEls.forEach(r => { vio.observe(r); r.addEventListener('click', () => { const R = REELS[+r.dataset.i]; openLb(`<video src="${M}${R[3]}.mp4" autoplay loop playsinline controls muted></video>`, `${R[1]} · ${R[2]}`); }); });
+let rx = 0, rv = 0;
+
+/* ---------- work list toggle ---------- */
+$$('.tog button').forEach(b => b.addEventListener('click', () => {
+  wlistOn = b.dataset.v === 'list'; $$('.tog button').forEach(x => x.classList.toggle('on', x === b));
+  $('#wlist').classList.toggle('on', wlistOn); if (wlistOn) lenis?.stop(); else lenis?.start();
+}));
+const peek = $('#peek');
+$$('#wlist .row').forEach(r => {
+  const i = +r.dataset.i;
+  r.addEventListener('mouseenter', () => { const p = P[i]; peek.style.backgroundImage = p.cov ? `url(${M}${p.cov}.jpg)` : 'none'; peek.style.backgroundColor = p.cov ? '#222' : '#ff4a1c'; peek.style.opacity = 1; });
+  r.addEventListener('mouseleave', () => peek.style.opacity = 0);
+  r.addEventListener('click', () => openCase(i));
+});
+$('#hopen').addEventListener('click', () => openCase(hudI < 0 ? 0 : hudI));
+addEventListener('click', e => {
+  if (!entered || active !== 'B' || hovered < 0) return;
+  if (e.target.closest('button,a,#wlist,.whead,#hud,#case,#lb')) return;
+  openCase(hovered);
+});
+
+/* ---------- cartas ---------- */
+const cards = $$('.card'); let cardHover = -1;
+cards.forEach((c, i) => { c.addEventListener('mouseenter', () => cardHover = i); c.addEventListener('mouseleave', () => cardHover = -1); c.addEventListener('click', () => openLb(`<img src="${M}${c.dataset.k}.jpg" alt="Carta">`, 'Carta física')); });
+const cardL = cards.map(() => ({ x: 0, y: 0, r: 0, l: 0 }));
+
+/* ---------- reveals ---------- */
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .06 });
+$$('.trow').forEach(el => rio.observe(el));
+const gio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.rv').forEach((r, k) => setTimeout(() => r.classList.add('in'), k * 180)); gio.unobserve(e.target); } }), { threshold: .05 });
+gio.observe($('.rgrid'));
+const nio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; nio.unobserve(e.target);
+  const b = e.target, n = +b.dataset.n, pf = b.dataset.pre || '', suf = b.dataset.suf || '', sm = b.querySelector('small')?.outerHTML || '', t0 = performance.now();
+  const tick = now => { const p = clamp((now - t0) / 1600), v = Math.round(eo(p) * n); b.innerHTML = pf + v.toLocaleString('es-CO') + suf + sm; if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}), { threshold: .5 });
+$$('#nums b').forEach(b => nio.observe(b));
+
+/* ---------- brands ---------- */
+const mar = $('#marcas'), bpeek = $('#bpeek'); let bTimer = null, bIdx = 0;
+$$('.brow').forEach(r => {
+  const b = BRANDS[+r.dataset.i];
+  r.addEventListener('mouseenter', () => {
+    mar.style.setProperty('--bb', b.bg); mar.style.setProperty('--bi', b.ink);
+    bpeek.innerHTML = b.im.map((k, j) => `<img src="${M}${k}.jpg" alt="" style="opacity:${j ? 0 : 1};transition:opacity .4s">`).join(''); bpeek.style.opacity = TOUCH ? 0 : 1; bIdx = 0;
+    clearInterval(bTimer); bTimer = setInterval(() => { const ims = bpeek.querySelectorAll('img'); if (!ims.length) return; ims[bIdx].style.opacity = 0; bIdx = (bIdx + 1) % ims.length; ims[bIdx].style.opacity = 1; }, 750);
+  });
+});
+mar.addEventListener('mouseleave', () => { mar.style.removeProperty('--bb'); mar.style.removeProperty('--bi'); bpeek.style.opacity = 0; clearInterval(bTimer); });
+let bpx = 0, bpy = 0;
+
+/* ---------- case ---------- */
+const caseEl = $('#case'), cw = $('#cw');
+function openCase(i) {
+  const p = P[i];
+  const vv = p.v.filter(v => v[1] === 'v'), hvv = p.v.filter(v => v[1] === 'h');
+  const vid = (f, full) => `<video src="${M}${full || f}.mp4" poster="${M}${f}_poster.jpg" autoplay muted loop playsinline${full && full !== f ? ' controls' : ''}></video>`;
+  const nx = (i + 1) % N;
+  cw.innerHTML = `<h3>${p.n}</h3>
+  <div class="meta mono"><div><span>Cliente</span>${p.c}</div><div><span>Rol</span>${p.r}</div>${p.p ? `<div><span>Lugar</span>${p.p}</div>` : ''}${p.y ? `<div><span>Año</span>${p.y}</div>` : ''}</div>
+  <p class="body">${p.b}</p>
+  ${vv.length ? `<div class="vg">${vv.map(v => vid(v[0], v[2])).join('')}</div>` : ''}
+  <div class="hg">${hvv.map(v => `<div class="full">${vid(v[0])}</div>`).join('')}${p.i.map((k, j) => `<img src="${M}${k}.jpg" alt="${p.n}" loading="lazy" class="${(j === 0 && !vv.length) || (p.i.length % 2 === 0 && !vv.length && j === p.i.length - 1) || (p.i.length % 2 === 1 && vv.length && j === p.i.length - 1) ? 'full' : ''}">`).join('')}</div>
+  ${!p.v.length && !p.i.length ? '<p class="mono" style="color:var(--mute)">Material visual del proyecto en preparación.</p>' : ''}
+  <div class="next" id="cnext" data-cursor="Siguiente"><div><span class="mono" style="color:var(--mute)">Siguiente proyecto</span><br><b>${P[nx].n}</b></div><span class="mono">${pad(nx + 1)} / ${pad(N)} →</span></div>`;
+  cw.querySelectorAll('.hg .full video').forEach(v => v.style.cssText = 'width:100%;border-radius:10px');
+  $('#cnum').textContent = `${pad(i + 1)} / ${pad(N)} · ${p.n}`;
+  $('#cnext').addEventListener('click', () => { caseEl.scrollTo({ top: 0 }); openCase(nx); });
+  caseEl.classList.add('on'); caseEl.setAttribute('aria-hidden', 'false'); caseEl.scrollTop = 0;
+  lenis?.stop(); document.body.classList.add('locked'); peek.style.opacity = 0;
+}
+function closeCase() {
+  if (!caseEl.classList.contains('on')) return;
+  caseEl.classList.remove('on'); caseEl.setAttribute('aria-hidden', 'true'); document.body.classList.remove('locked');
+  cw.querySelectorAll('video').forEach(v => v.pause());
+  if (!wlistOn) lenis?.start();
+  setTimeout(() => { if (!caseEl.classList.contains('on')) cw.innerHTML = ''; }, 900);
+}
+$('#cclose').addEventListener('click', closeCase);
+
+/* ---------- lightbox ---------- */
+const lb = $('#lb');
+function openLb(html, cap) { $('#lbin').innerHTML = html; $('#lbc').textContent = cap || ''; lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false'); lenis?.stop(); }
+function closeLb() { if (!lb.classList.contains('on')) return; lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); $('#lbin').innerHTML = ''; if (!caseEl.classList.contains('on') && !wlistOn) lenis?.start(); }
+$('#lbx').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+/* ---------- cursor + magnetic ---------- */
+const cur = $('#cur'), cur2 = $('#cur2'), curL = cur2.querySelector('span'); let cx = innerWidth / 2, cy = innerHeight / 2, c2x = cx, c2y = cy, hint = '';
+function cursorHint(t) { hint = t; curL.textContent = t; cur2.classList.toggle('big', !!t); }
+const mags = $$('.mag');
+addEventListener('pointermove', e => {
+  cx = e.clientX; cy = e.clientY; mouse.x = e.clientX; mouse.y = e.clientY;
+  mouse.nx = e.clientX / innerWidth * 2 - 1; mouse.ny = -(e.clientY / innerHeight * 2 - 1);
+  const el = e.target.closest?.('[data-cursor]'); const t = el ? el.dataset.cursor : hint;
+  curL.textContent = t; cur2.classList.toggle('big', !!t);
+  if (active === 'B') $('#xy').textContent = `X ${String(Math.round(e.clientX)).padStart(4, '0')} · Y ${String(Math.round(e.clientY)).padStart(4, '0')}`;
+  for (const m of mags) { const r = m.getBoundingClientRect(), mx = r.left + r.width / 2, my = r.top + r.height / 2, dx = e.clientX - mx, dy = e.clientY - my; if (Math.abs(dx) < r.width / 2 + 50 && Math.abs(dy) < r.height / 2 + 50) m.style.transform = `translate(${dx * .25}px,${dy * .3}px)`; else m.style.transform = ''; }
+});
+
+/* ---------- clock + copy ---------- */
+const fmt = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+setInterval(() => { $('#clock').textContent = fmt.format(new Date()); }, 1000);
+const copyBtn = $('#copy');
+copyBtn.addEventListener('click', async () => { const addr = $('#contact .mail').textContent.trim(); try { await navigator.clipboard.writeText(addr); copyBtn.textContent = 'Copiado ✓'; } catch (x) { copyBtn.textContent = addr; } setTimeout(() => copyBtn.textContent = 'Copiar correo', 2200); });
+
+/* ---------- main loop ---------- */
+let active = 'A', last = performance.now(), T = 0, built = false;
+const digiSteps = $$('.step'), digiDots = $$('#dots i'), macImgs = $$('#macScr img'), phImgs = $$('#phScr img'), mac = $('#mac'), phone = $('#phone'), heroBot = $('#heroBot'), mtext = $('#mtext'), track = $('#track');
+let digiI = -1;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
+  lenis?.raf(now);
+  if (!built) {
+    const lt = ready ? 100 : Math.round(loaded / Math.max(1, total) * 92);
+    shown = lerp(shown, lt, .08); $('#lnum').textContent = String(Math.round(shown)).padStart(3, '0'); $('#lbar').style.width = shown + '%';
+    if (ready && shown > 99.2) {
+      built = true; buildCubes(); buildHelix(); resize();
+      $('#lnum').textContent = '100'; $('#loader').classList.add('out'); gateOn = true;
+      if (RM) setTimeout(enter, 400);
+    }
+  }
+  mouse.sx = lerp(mouse.sx, mouse.nx, .06); mouse.sy = lerp(mouse.sy, mouse.ny, .06);
+  c2x = lerp(c2x, cx, .16); c2y = lerp(c2y, cy, .16);
+  cur.style.transform = `translate(${cx}px,${cy}px)`; cur2.style.transform = `translate(${c2x}px,${c2y}px)`;
+  peek.style.left = c2x + 'px'; peek.style.top = c2y + 'px';
+  bpx = lerp(bpx, cx, .1); bpy = lerp(bpy, cy, .1); bpeek.style.left = bpx + 'px'; bpeek.style.top = bpy + 'px';
+  if (built) {
+    if (!entered) { hold = clamp(hold + (holding ? dt / 1.5 : -dt * 1.4)); gp.style.strokeDashoffset = 502.7 * (1 - hold); if (hold >= 1) enter(); }
+    const heroP = entered ? prog('hero') : 0;
+    if (entered) { heroBot.style.opacity = clamp(burstT - .6) * (1 - clamp((heroP - .35) / .3)); heroBot.style.transform = `translateY(${-heroP * 120}px)`; }
+    let next = 'none';
+    if (!entered || scrollY < S.hero.top + S.hero.h - innerHeight * .2) next = 'A';
+    else if (inView('work') && scrollY > S.work.top - innerHeight * .5) next = 'B';
+    active = next;
+    let op = 0;
+    if (active === 'A') op = 1 - clamp((heroP - .78) / .22);
+    if (active === 'B') { const a0 = (scrollY - S.work.top) / innerHeight, a1 = (S.work.top + S.work.h - innerHeight - scrollY) / innerHeight; op = clamp(Math.min(a0 + .5, a1 + .4) * 1.6) * (wlistOn ? 0 : 1); }
+    canvas.style.opacity = op;
+    if (active === 'A' && op > 0) { stepA(dt, heroP); renderer.render(sA, camA); }
+    else if (active === 'B' && op > 0) { stepB(dt, prog('work'), T); renderer.render(sB, camB); }
+    if (active !== 'B' && (hovered >= 0 || hv)) { hovered = -1; setHoverVideo(-1); cursorHint(''); }
+    // manifesto words
+    { const r = mtext.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { const ws = mtext.children, p = clamp((innerHeight * .8 - r.top) / (r.height + innerHeight * .25)), n = Math.round(p * ws.length * 1.05); for (let i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i < n); } }
+    // reels
+    if (inView('reels')) {
+      const p = prog('reels'), max = track.scrollWidth - innerWidth;
+      const tx = -max * p, prev = rx; rx = lerp(rx, tx, .12); rv = lerp(rv, rx - prev, .15);
+      track.style.transform = `translate3d(${rx}px,0,0)`;
+      const sk = clamp(rv * .06, -8, 8); reelEls.forEach((r, i) => r.style.transform = `skewX(${sk}deg) translateY(${Math.sin(T * .8 + i) * 8}px)`);
+      $('#reelsBg').style.transform = `translate(${-p * 60}vw,-50%)`; $('#reelsProg').style.width = (p * 100) + '%';
+    }
+    // digital
+    if (inView('digital')) {
+      const p = prog('digital'), e = ease(clamp(p / .16)), i = Math.min(DIGI.length - 1, Math.floor(clamp((p - .08) / .9) * DIGI.length));
+      mac.style.transform = `translateY(${(1 - e) * 120}px) rotateX(${(1 - e) * 38 + mouse.sy * -3}deg) rotateY(${mouse.sx * 5}deg) scale(${.72 + .28 * e})`;
+      phone.style.transform = `translate3d(${(1 - e) * 140}px,${(1 - e) * 220 + Math.sin(T) * 6}px,60px) rotate(${(1 - e) * 12 - 3}deg)`;
+      if (i !== digiI) { digiI = i; digiSteps.forEach((s, j) => s.classList.toggle('on', j === i)); digiDots.forEach((s, j) => s.classList.toggle('on', j === i)); macImgs.forEach((s, j) => s.classList.toggle('on', j === i)); phImgs.forEach((s, j) => s.classList.toggle('on', j === i)); }
+    }
+    // cartas
+    if (inView('cartas')) {
+      const p = prog('cartas'), sp = ease(clamp(p * 1.8)), n = cards.length, w = Math.min(innerWidth * .11, 170);
+      cards.forEach((c, i) => {
+        const o = i - (n - 1) / 2, L = cardL[i], hov = i === cardHover ? 1 : 0;
+        L.x = lerp(L.x, o * w * sp, .12); L.r = lerp(L.r, o * 7 * sp + mouse.sx * 4, .12); L.y = lerp(L.y, Math.abs(o) * 16 * sp - hov * 60, .14); L.l = lerp(L.l, hov, .15);
+        c.style.transform = `translate(-50%,-50%) translate3d(${L.x}px,${L.y + (1 - sp) * 40}px,${L.l * 80}px) rotate(${L.r}deg) rotateY(${mouse.sx * -8}deg) scale(${1 + L.l * .06})`;
+        c.style.zIndex = hov ? 50 : 10 + i;
+      });
+    }
+  }
+  requestAnimationFrame(frame);
+}
+resize();
+requestAnimationFrame(frame);
