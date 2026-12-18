@@ -87,12 +87,33 @@ body.locked{overflow:hidden}
 #top .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:6px;animation:bl 1.6s infinite}
 @keyframes bl{50%{opacity:.25}}
 @media(max-width:860px){#top{grid-template-columns:1fr 1fr}#top nav{display:none}}
+#radio{all:unset;cursor:pointer;display:inline-flex;align-items:flex-end;gap:2px;margin-right:16px;padding:5px 11px 5px 9px;border:1px solid currentColor;border-radius:99px;font:inherit;line-height:1;vertical-align:middle;transition:background .3s,color .3s}
+#radio i{display:block;width:2px;height:4px;background:currentColor;border-radius:1px;transform-origin:bottom}
+#radio i:nth-of-type(4){margin-right:7px}
+#radio:hover{background:#fff;color:#000}
+#radio.play i{animation:eq .9s ease-in-out infinite}
+#radio.play i:nth-of-type(2){animation-delay:-.3s}#radio.play i:nth-of-type(3){animation-delay:-.55s}#radio.play i:nth-of-type(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:3px}50%{height:11px}}
+#rpanel{position:fixed;top:58px;right:18px;z-index:60;width:min(380px,calc(100vw - 24px));background:rgba(12,12,12,.86);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;transform:translateY(-10px) scale(.97);transform-origin:top right;pointer-events:none;transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
+#rpanel.on{opacity:1;transform:none;pointer-events:auto}
+#rpanel .rh{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:2px 4px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+#rpanel .rdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:8px;animation:bl 1.6s infinite}
+#rpanel #rclose{all:unset;cursor:pointer;color:#fff;font-size:18px;padding:0 6px;opacity:.7}
+#rpanel iframe{border-radius:12px;display:block}
+.reel .snd{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:4px 9px;font-size:10px}
+.ytw{position:relative;cursor:pointer;margin-bottom:14px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.ytw img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.ytw:hover img{transform:scale(1.03)}
+.ytw span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--acc);color:#fff;border-radius:99px;padding:12px 20px}
+@media(max-width:860px){#radio{margin-right:8px;padding:5px 9px}#rpanel{top:52px;right:12px}}
+
 </style>
 <header id="top" class="mono">
   <a href="#hero" style="text-decoration:none">Steven Castro</a>
   <nav><a href="#reels">Producción</a><a href="#work">Proyectos</a><a href="#digital">Digital</a><a href="#cartas">Cartas</a><a href="#espacios">Espacios</a><a href="#marcas">Marcas</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav>
-  <div class="r"><span class="dot"></span>Disponible · BOG <span id="clock">00:00:00</span></div>
+  <div class="r"><button id="radio" class="mono" aria-label="Radio Steven" data-cursor="Radio"><i></i><i></i><i></i><i></i>Radio</button><span class="dot"></span>Disponible · BOG <span id="clock">00:00:00</span></div>
 </header>
+<div id="rpanel" aria-label="Radio"><div class="rh mono"><span><span class="rdot"></span>Steven Radio · Live selection</span><button id="rclose" aria-label="Cerrar">×</button></div><div id="spotEmbed"></div></div>
 
 <main>
 <style>

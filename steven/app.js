@@ -32,7 +32,7 @@ const P = [
   { n: 'Kizuna', c: 'La Villa', r: 'Ecosistema digital · UX/UI', p: 'Barranquilla', y: '2026', b: 'Cocina nikkei y asiática: identidad, carta de coctelería, carta física y ecosistema digital completo con carta digital, reservas, links y panel de operación.', v: [], i: ['lv_58', 'web_kizuna_1', 'web_kizuna_2', 'lv_60', 'carta_kizH-01'], cov: 'web_kizuna_1' },
   { n: 'Amalín', c: 'La Villa', r: 'Identidad · Digital · Editorial', p: 'Barranquilla', y: '2026', b: 'Dos marcas de la casa: Amalín Arte & Cocina y Amalín Coffee Boutique. Identidad, carta física, carta digital y web con sección de eventos para cotizar.', v: [], i: ['lv_50', 'lv_55', 'web_amalin_1', 'web_amalin_carta', 'lv_32', 'carta_amaH-01'], cov: 'lv_50' },
   { n: 'Revolver', c: 'Revolver', r: 'Campañas · Moda', p: 'Buenos Aires', y: '2018', b: 'Campañas de producto y moda, y dirección del área creativa de la marca, de la comunicación interna a la externa.', v: [], i: ['revolver_2', 'revolver_1', 'revolver_3', 'revolver_4'], cov: 'revolver_2' },
-  { n: 'Sir Fausto', c: 'Sir Fausto', r: 'Branding · Franquicias', p: 'Buenos Aires', y: '2018', b: 'Estrategia de branding y campañas de producto, con sistemas de marca para franquicias que permitieron una expansión escalable.', v: [], i: ['fausto_1', 'fausto_2', 'fausto_3'], cov: 'fausto_1' },
+  { n: 'Sir Fausto', c: 'Sir Fausto', r: 'Branding · Franquicias · Producción audiovisual', p: 'Buenos Aires', y: '2018', b: 'Estrategia de branding, campañas de producto y dirección audiovisual, con sistemas de marca para franquicias que permitieron una expansión escalable.', yt: '50mdejTssxs', v: [], i: ['fausto_1', 'fausto_2', 'fausto_3'], cov: 'fausto_1' },
   { n: 'Youth x Powerhouse', c: 'Hillsong Buenos Aires', r: 'Eventos · Campañas', p: 'Buenos Aires', y: '2017', b: 'Campañas de eventos y congresos juveniles, obras teatrales y liderazgo de equipos creativos.', v: [], i: ['youth_1', 'youth_2'], cov: 'youth_1' },
   { n: 'Dale!', c: 'Dale!', r: 'Rebranding · Audiovisual', p: 'Buenos Aires', y: '2020', b: 'Rebranding de la compañía: identidad, narrativa y sistema visual para su posicionamiento nacional, con un equipo de 10 personas.', v: [], i: [], cov: '' },
   { n: 'Telefe & MTV', c: 'Telefe · MTV', r: 'Producción ejecutiva', p: 'Buenos Aires', y: '2012', b: 'Producción de entretenimiento y contenido digital de punta a punta: presupuestos, cronogramas y equipos técnicos y creativos.', v: [], i: [], cov: '' }
@@ -43,6 +43,7 @@ const REELS = [
   ['enzo_pizza', 'Enzo Terraza', 'Pizza Master 2026', 'enzo_pizza_full'],
   ['enzo_mundial', 'Enzo Terraza', 'El Mundial en la Terraza', 'enzo_mundial_full'],
   ['enzo_italiana', 'Enzo Terraza', 'La Italiana · Burger Master', 'enzo_italiana_full'],
+  ['yt:50mdejTssxs', 'Sir Fausto', 'Campaña audiovisual', 'yt:50mdejTssxs'],
   ['cocora_a', 'Cocora', 'Lanzamiento línea corporal', 'cocora_a'],
   ['hex_a', 'Hex Fest', 'Campaña de lanzamiento', 'hex_a'],
   ['hex_b', 'Hex Fest', 'Pieza para redes', 'hex_b'],
@@ -79,7 +80,9 @@ const CHIPS = ['Brand management', 'Benchmark', 'Posicionamiento', 'Arquitectura
 const TOOLS = ['HubSpot', 'Salesforce', 'Mailchimp', 'Meta Ads', 'Google Ads', 'GA4', 'Looker Studio', 'Power BI', 'Figma', 'Adobe CC', 'Shopify', 'Webflow', 'Framer', 'Notion', 'Monday', 'Metricool'];
 
 /* ---------- build DOM ---------- */
-$('#track').innerHTML = REELS.map((r, i) => `<div class="reel" data-i="${i}" data-cursor="Ver completo"><span class="tag mono">${pad(i + 1)}</span><video muted loop playsinline preload="none" poster="${M}${r[0]}_poster.jpg" src="${M}${r[0]}.mp4"></video><div class="cap"><span class="mono">${r[1]}</span><b>${r[2]}</b></div></div>`).join('');
+const YTI = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const ytFrame = id => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:min(92vw,1100px);aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe>`;
+$('#track').innerHTML = REELS.map((r, i) => `<div class="reel" data-i="${i}" data-cursor="Ver con sonido"><span class="tag mono">${pad(i + 1)}</span>${r[0].startsWith('yt:') ? `<img src="${YTI(r[0].slice(3))}" alt="${r[1]}" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<video muted loop playsinline preload="none" poster="${M}${r[0]}_poster.jpg" src="${M}${r[0]}.mp4"></video>`}<span class="snd mono">♪ Sonido</span><div class="cap"><span class="mono">${r[1]}</span><b>${r[2]}</b></div></div>`).join('');
 $('#steps').innerHTML = DIGI.map((s, i) => `<div class="step"><span class="mono">${pad(i + 1)} / ${pad(DIGI.length)}</span><b>${s.t}</b><p>${s.d}</p></div>`).join('');
 $('#dots').innerHTML = DIGI.map(() => '<i></i>').join('');
 $('#macScr').innerHTML = DIGI.map(s => `<img src="${M}${s.m}.jpg" alt="${s.t}" loading="lazy">`).join('');
@@ -367,8 +370,8 @@ $('#heroBot').style.opacity = 0;
 
 /* ---------- reels ---------- */
 const reelEls = $$('.reel');
-const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector('video'); if (e.isIntersecting) v.play().catch(() => { }); else v.pause(); }), { threshold: .3 });
-reelEls.forEach(r => { vio.observe(r); r.addEventListener('click', () => { const R = REELS[+r.dataset.i]; openLb(`<video src="${M}${R[3]}.mp4" autoplay loop playsinline controls muted></video>`, `${R[1]} · ${R[2]}`); }); });
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector('video'); if (!v) return; if (e.isIntersecting) v.play().catch(() => { }); else v.pause(); }), { threshold: .3 });
+reelEls.forEach(r => { vio.observe(r); r.addEventListener('click', () => { const R = REELS[+r.dataset.i]; radioPause(); openLb(R[3].startsWith('yt:') ? ytFrame(R[3].slice(3)) : `<video src="${M}${R[3]}.mp4" autoplay playsinline controls></video>`, `${R[1]} · ${R[2]}`); }); });
 let rx = 0, rv = 0;
 
 /* ---------- work list toggle ---------- */
@@ -426,17 +429,20 @@ const caseEl = $('#case'), cw = $('#cw');
 function openCase(i) {
   const p = P[i];
   const vv = p.v.filter(v => v[1] === 'v'), hvv = p.v.filter(v => v[1] === 'h');
-  const vid = (f, full) => `<video src="${M}${full || f}.mp4" poster="${M}${f}_poster.jpg" autoplay muted loop playsinline${full && full !== f ? ' controls' : ''}></video>`;
+  const vid = (f, full) => full && full !== f ? `<video src="${M}${full}.mp4" poster="${M}${f}_poster.jpg" preload="metadata" playsinline controls></video>` : `<video src="${M}${f}.mp4" poster="${M}${f}_poster.jpg" autoplay muted loop playsinline></video>`;
   const nx = (i + 1) % N;
   cw.innerHTML = `<h3>${p.n}</h3>
   <div class="meta mono"><div><span>Cliente</span>${p.c}</div><div><span>Rol</span>${p.r}</div>${p.p ? `<div><span>Lugar</span>${p.p}</div>` : ''}${p.y ? `<div><span>Año</span>${p.y}</div>` : ''}</div>
   <p class="body">${p.b}</p>
+  ${p.yt ? `<div class="ytw" data-yt="${p.yt}" data-cursor="Reproducir"><img src="${YTI(p.yt)}" alt="${p.n}"><span class="mono">▶ Ver campaña con sonido</span></div>` : ''}
   ${vv.length ? `<div class="vg">${vv.map(v => vid(v[0], v[2])).join('')}</div>` : ''}
   <div class="hg">${hvv.map(v => `<div class="full">${vid(v[0])}</div>`).join('')}${p.i.map((k, j) => `<img src="${M}${k}.jpg" alt="${p.n}" loading="lazy" class="${(j === 0 && !vv.length) || (p.i.length % 2 === 0 && !vv.length && j === p.i.length - 1) || (p.i.length % 2 === 1 && vv.length && j === p.i.length - 1) ? 'full' : ''}">`).join('')}</div>
-  ${!p.v.length && !p.i.length ? '<p class="mono" style="color:var(--mute)">Material visual del proyecto en preparación.</p>' : ''}
+  ${!p.v.length && !p.i.length && !p.yt ? '<p class="mono" style="color:var(--mute)">Material visual del proyecto en preparación.</p>' : ''}
   <div class="next" id="cnext" data-cursor="Siguiente"><div><span class="mono" style="color:var(--mute)">Siguiente proyecto</span><br><b>${P[nx].n}</b></div><span class="mono">${pad(nx + 1)} / ${pad(N)} →</span></div>`;
   cw.querySelectorAll('.hg .full video').forEach(v => v.style.cssText = 'width:100%;border-radius:10px');
   $('#cnum').textContent = `${pad(i + 1)} / ${pad(N)} · ${p.n}`;
+  cw.querySelectorAll('.ytw').forEach(w => w.addEventListener('click', () => { radioPause(); w.outerHTML = ytFrame(w.dataset.yt).replace('width:min(92vw,1100px)', 'width:100%'); }));
+  cw.querySelectorAll('video[controls]').forEach(v => v.addEventListener('play', () => { radioPause(); cw.querySelectorAll('video[controls]').forEach(o => { if (o !== v) o.pause(); }); }));
   $('#cnext').addEventListener('click', () => { caseEl.scrollTo({ top: 0 }); openCase(nx); });
   caseEl.classList.add('on'); caseEl.setAttribute('aria-hidden', 'false'); caseEl.scrollTop = 0;
   lenis?.stop(); document.body.classList.add('locked'); peek.style.opacity = 0;
@@ -544,3 +550,27 @@ function frame(now) {
 }
 resize();
 requestAnimationFrame(frame);
+
+/* ---------- radio (Spotify) ---------- */
+let spot = null, spotOn = false, spotWant = false;
+const radio = document.getElementById('radio'), rpanel = document.getElementById('rpanel');
+function radioPause() { if (spot && spotOn) spot.pause(); }
+window.radioPause = radioPause;
+function loadSpot() {
+  if (window.__spotLoaded) return; window.__spotLoaded = true;
+  window.onSpotifyIframeApiReady = API => {
+    API.createController(document.getElementById('spotEmbed'), { uri: 'spotify:playlist:2FKRErGwy769qMUSI0Pzd3', width: '100%', height: 152 }, c => {
+      spot = c;
+      c.addListener('playback_update', e => { spotOn = !e.data.isPaused; radio.classList.toggle('play', spotOn); });
+      c.addListener('ready', () => { if (spotWant) { c.play(); spotWant = false; } });
+    });
+  };
+  const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true; document.body.appendChild(s);
+}
+radio.addEventListener('click', e => {
+  e.preventDefault(); loadSpot();
+  const open = !rpanel.classList.contains('on');
+  rpanel.classList.toggle('on', open);
+  if (open) { if (spot) { if (!spotOn) spot.play(); } else spotWant = true; }
+});
+document.getElementById('rclose').addEventListener('click', () => rpanel.classList.remove('on'));
