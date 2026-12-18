@@ -137,44 +137,66 @@ const gA = new THREE.Group(); sA.add(gA);
 const key = new THREE.DirectionalLight(0xfff1e0, 1.4); key.position.set(6, 10, 12); sA.add(key);
 const glow = new THREE.PointLight(0xff4a1c, 0, 40, 1.6); glow.position.set(0, 0, 8); sA.add(glow);
 
-let NA = 0, meshes = [], idxMap = [], Ppos, Pvel, Ptxt, Psph, Psct, Prot, Pdel, cubeS = .3, textW = 20;
-const ivoryMat = new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: .3, metalness: .12 });
-const accMat = new THREE.MeshStandardMaterial({ color: 0xff4a1c, roughness: .35, metalness: .1, emissive: 0xff3a10, emissiveIntensity: .25 });
-const darkMat = new THREE.MeshStandardMaterial({ color: 0x2a2826, roughness: .45, metalness: .3 });
+let NA = 0, mesh = null, Ppos, Pvel, Ptxt, Psph, Psct, Pface, Prot, Pdel, Cface, Ctxt, cubeS = .3, faceS = .3, textW = 20, colT = -1;
+const cubeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .34, metalness: .08 });
+const tmpC = new THREE.Color();
 
+function samplePts(d, W, H, target, test) {
+  let step = 3, pts;
+  for (; ;) { pts = []; for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) { const o = (y * W + x) * 4; if (test(d, o)) pts.push([x, y, o]); } if (pts.length <= target || step > 24) break; step++; }
+  return { pts, step };
+}
 function buildCubes() {
   const W = 1200, H = 520, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.textAlign = 'center';
   g.font = '400 250px Anton, Impact, sans-serif';
   g.fillText('STEVEN', W / 2, 242); g.fillText('CASTRO', W / 2, 505);
   const d = g.getImageData(0, 0, W, H).data;
-  let step = 7, pts;
-  for (; ;) { pts = []; for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 140) pts.push([x, y]); if (pts.length <= (innerWidth < 700 ? 1500 : 2400) || step > 22) break; step++; }
+  const T = samplePts(d, W, H, innerWidth < 700 ? 1500 : 2400, (d, o) => d[o + 3] > 140), pts = T.pts, step = T.step;
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   const k = .03, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; textW = (x1 - x0) * k; cubeS = step * k * .9;
   NA = pts.length;
-  Ppos = new Float32Array(NA * 3); Pvel = new Float32Array(NA * 3); Ptxt = new Float32Array(NA * 3); Psph = new Float32Array(NA * 3); Psct = new Float32Array(NA * 3); Prot = new Float32Array(NA * 4); Pdel = new Float32Array(NA);
+  // face of the emoji
+  let face = [], fstep = 6, fd = null, FW = 1, FH = 1;
+  const em = IMG.steven_emoji;
+  if (em) {
+    FW = em.naturalWidth; FH = em.naturalHeight; const fc = document.createElement('canvas'); fc.width = FW; fc.height = FH;
+    const fg = fc.getContext('2d'); fg.drawImage(em, 0, 0); fd = fg.getImageData(0, 0, FW, FH).data;
+    const F = samplePts(fd, FW, FH, NA, (d, o) => d[o + 3] > 150); face = F.pts; fstep = F.step;
+  }
+  const kf = 18.5 / FH; faceS = fstep * kf * 1.02;
+  Ppos = new Float32Array(NA * 3); Pvel = new Float32Array(NA * 3); Ptxt = new Float32Array(NA * 3); Psph = new Float32Array(NA * 3); Psct = new Float32Array(NA * 3); Pface = new Float32Array(NA * 3); Prot = new Float32Array(NA * 4); Pdel = new Float32Array(NA);
+  Cface = new Float32Array(NA * 3); Ctxt = new Float32Array(NA * 3);
   const ga = Math.PI * (3 - Math.sqrt(5));
   const order = pts.map((_, i) => i).sort(() => Math.random() - .5);
+  const fo = face.map((_, i) => i).sort(() => Math.random() - .5);
   for (let i = 0; i < NA; i++) {
-    const [x, y] = pts[i];
-    Ptxt[i * 3] = (x - cx) * k; Ptxt[i * 3 + 1] = -(y - cy) * k + .8; Ptxt[i * 3 + 2] = (Math.random() - .5) * .35;
+    const [x, y] = pts[i], i3 = i * 3;
+    Ptxt[i3] = (x - cx) * k; Ptxt[i3 + 1] = -(y - cy) * k + .8; Ptxt[i3 + 2] = (Math.random() - .5) * .35;
     const j = order[i], yy = 1 - (j / (NA - 1)) * 2, rr = Math.sqrt(1 - yy * yy), th = ga * j, R = 1 + (Math.random() - .5) * .14;
-    Psph[i * 3] = Math.cos(th) * rr * R; Psph[i * 3 + 1] = yy * R; Psph[i * 3 + 2] = Math.sin(th) * rr * R;
-    Psct[i * 3] = (Math.random() - .5) * 64; Psct[i * 3 + 1] = (Math.random() - .5) * 40; Psct[i * 3 + 2] = -24 + Math.random() * 34;
+    Psph[i3] = Math.cos(th) * rr * R; Psph[i3 + 1] = yy * R; Psph[i3 + 2] = Math.sin(th) * rr * R;
+    Psct[i3] = (Math.random() - .5) * 64; Psct[i3 + 1] = (Math.random() - .5) * 40; Psct[i3 + 2] = -24 + Math.random() * 34;
     Prot[i * 4] = Math.random() * 6.28; Prot[i * 4 + 1] = Math.random() * 6.28; Prot[i * 4 + 2] = Math.random() * 6.28; Prot[i * 4 + 3] = .4 + Math.random() * 1.6;
     Pdel[i] = ((x - x0) / (x1 - x0)) * .7 + Math.random() * .25;
-    Ppos[i * 3] = Psph[i * 3] * 7.5; Ppos[i * 3 + 1] = Psph[i * 3 + 1] * 7.5; Ppos[i * 3 + 2] = Psph[i * 3 + 2] * 7.5;
+    const r = Math.random(); tmpC.set(r < .075 ? 0xff4a1c : r < .17 ? 0x2a2826 : 0xf1ece2); Ctxt[i3] = tmpC.r; Ctxt[i3 + 1] = tmpC.g; Ctxt[i3 + 2] = tmpC.b;
+    if (face.length) {
+      const extra = i >= face.length, fp = face[extra ? fo[i % face.length] : (face.length > NA ? Math.floor(i * face.length / NA) : i)];
+      const nx = (fp[0] - FW / 2) / (FW / 2), ny = (fp[1] - FH * .42) / (FH * .62);
+      Pface[i3] = (fp[0] - FW / 2) * kf; Pface[i3 + 1] = -(fp[1] - FH / 2) * kf + .4; Pface[i3 + 2] = 2.4 * Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)) - (extra ? .6 : 0);
+      tmpC.setRGB(Math.pow(fd[fp[2]] / 255, 1.25), Math.pow(fd[fp[2] + 1] / 255, 1.25), Math.pow(fd[fp[2] + 2] / 255, 1.25), THREE.SRGBColorSpace); Cface[i3] = tmpC.r; Cface[i3 + 1] = tmpC.g; Cface[i3 + 2] = tmpC.b;
+    } else { Pface[i3] = Psph[i3] * 7.5; Pface[i3 + 1] = Psph[i3 + 1] * 7.5; Pface[i3 + 2] = Psph[i3 + 2] * 7.5; Cface[i3] = Ctxt[i3]; Cface[i3 + 1] = Ctxt[i3 + 1]; Cface[i3 + 2] = Ctxt[i3 + 2]; }
+    Ppos[i3] = Pface[i3] + (Math.random() - .5) * 30; Ppos[i3 + 1] = Pface[i3 + 1] + (Math.random() - .5) * 30; Ppos[i3 + 2] = Pface[i3 + 2] - 10 - Math.random() * 20;
   }
-  const geo = new THREE.BoxGeometry(1, 1, 1);
-  const groups = [[], [], []];
-  for (let i = 0; i < NA; i++) { const r = Math.random(); const g2 = r < .075 ? 1 : r < .17 ? 2 : 0; idxMap[i] = g2; groups[g2].push(i); }
-  meshes = [ivoryMat, accMat, darkMat].map((m, gi) => { const im = new THREE.InstancedMesh(geo, m, Math.max(1, groups[gi].length)); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false; gA.add(im); return im; });
+  mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), cubeMat, NA);
+  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mesh.frustumCulled = false;
+  for (let i = 0; i < NA; i++) mesh.setColorAt(i, tmpC.setRGB(Cface[i * 3], Cface[i * 3 + 1], Cface[i * 3 + 2]));
+  gA.add(mesh);
   fitA();
 }
 function fitA() {
   const vh = 2 * camA.position.z * Math.tan(THREE.MathUtils.degToRad(camA.fov / 2)), vw = vh * camA.aspect;
   gA.userData.s = Math.min(1, vw * .86 / textW);
+  gA.userData.sf = Math.min(1, vh * .78 / 18.5, vw * .9 / (18.5 * .8));
 }
 
 const dummy = new THREE.Object3D();
@@ -183,41 +205,50 @@ const mouse = { x: 0, y: 0, nx: 0, ny: 0, sx: 0, sy: 0 };
 const mw = new THREE.Vector3(), tmpV = new THREE.Vector3();
 function stepA(dt, heroP) {
   tA += dt; const f = Math.min(3, dt * 60);
-  const s = gA.userData.s || 1; gA.scale.setScalar(lerp(gA.scale.x, phase === 'gate' ? Math.min(1, s * 1.1) : s, .06));
-  gA.rotation.y = lerp(gA.rotation.y, mouse.sx * .22, .05); gA.rotation.x = lerp(gA.rotation.x, -mouse.sy * .12, .05);
+  const s = gA.userData.s || 1, sf = gA.userData.sf || 1;
+  gA.scale.setScalar(lerp(gA.scale.x, phase === 'gate' ? lerp(sf, Math.min(1, s * 1.1), ease(hold)) : s, .06));
+  gA.rotation.y = lerp(gA.rotation.y, mouse.sx * .3, .05); gA.rotation.x = lerp(gA.rotation.x, -mouse.sy * .15, .05);
   tmpV.set(mouse.nx, mouse.ny, .5).unproject(camA).sub(camA.position).normalize();
   const tt = -camA.position.z / tmpV.z; mw.copy(camA.position).addScaledVector(tmpV, tt); gA.worldToLocal(mw);
-  let R = 7.5, k = .045, damp = .86, amt = 1, e = 0;
-  if (phase === 'gate') { spin += dt * (.25 + hold * 5); R = 7.5 * (1 - .62 * ease(hold)) + Math.sin(tA * 2) * .15; glow.intensity = hold * 260; accMat.emissiveIntensity = .25 + hold * 3; }
-  else if (phase === 'burst') { burstT += dt; damp = .965; k = 0; glow.intensity *= .9; accMat.emissiveIntensity = lerp(accMat.emissiveIntensity, .3, .05); if (burstT > .5) phase = 'text'; }
-  else { burstT += dt; e = ease(clamp(heroP * 1.15)); amt = e; glow.intensity = lerp(glow.intensity, 40 + e * 60, .05); accMat.emissiveIntensity = lerp(accMat.emissiveIntensity, .3, .05); }
-  const cs = Math.cos(spin), sn = Math.sin(spin), mr = 3.2;
-  const counters = [0, 0, 0];
+  let k = .045, damp = .86, amt = 1, e = 0, h = 0, R = 7.5;
+  if (phase === 'gate') { h = ease(hold); spin += dt * (hold * 6); R = 7.5 * (1 - .65 * h); glow.intensity = hold * 300; amt = h; }
+  else if (phase === 'burst') { burstT += dt; damp = .965; k = 0; glow.intensity *= .9; if (burstT > .5) phase = 'text'; }
+  else { burstT += dt; e = ease(clamp(heroP * 1.15)); amt = e; glow.intensity = lerp(glow.intensity, 40 + e * 60, .05); }
+  // colors: face while waiting, brand colors once it ignites
+  const cm = phase === 'gate' ? h : 1;
+  if (Math.abs(cm - colT) > .002) { colT = cm; for (let i = 0; i < NA; i++) { const i3 = i * 3; mesh.setColorAt(i, tmpC.setRGB(lerp(Cface[i3], Ctxt[i3], cm), lerp(Cface[i3 + 1], Ctxt[i3 + 1], cm), lerp(Cface[i3 + 2], Ctxt[i3 + 2], cm))); } mesh.instanceColor.needsUpdate = true; }
+  const cs = Math.cos(spin), sn = Math.sin(spin), mr = phase === 'gate' ? 2.2 : 3.2, mp = phase === 'gate' ? .12 : .32;
+  const size = phase === 'gate' ? lerp(faceS, cubeS * .72, h) : cubeS;
   for (let i = 0; i < NA; i++) {
     const i3 = i * 3; let tx = null, ty = 0, tz = 0;
-    if (phase === 'gate') { const x = Psph[i3] * R, y = Psph[i3 + 1] * R, z = Psph[i3 + 2] * R; tx = x * cs - z * sn; ty = y; tz = x * sn + z * cs; }
+    if (phase === 'gate') {
+      const sx = Psph[i3] * R, sy = Psph[i3 + 1] * R, sz = Psph[i3 + 2] * R;
+      const bx = sx * cs - sz * sn, bz = sx * sn + sz * cs;
+      const br = Math.sin(tA * 1.6 + Pface[i3 + 1] * .3) * .12 * (1 - h);
+      tx = lerp(Pface[i3], bx, h); ty = lerp(Pface[i3 + 1] + br, sy, h); tz = lerp(Pface[i3 + 2], bz, h);
+    }
     else if (phase === 'text' && burstT - .5 > Pdel[i] * .9) {
       tx = lerp(Ptxt[i3], Psct[i3], e); ty = lerp(Ptxt[i3 + 1], Psct[i3 + 1], e) + Math.sin(tA * 1.3 + i) * .03 * (1 - e) + e * Math.sin(tA * .3 + i) * 1.5; tz = lerp(Ptxt[i3 + 2], Psct[i3 + 2], e);
     }
     if (tx !== null) {
-      const kk = phase === 'gate' ? .08 : k;
+      const kk = phase === 'gate' ? .06 : k;
       Pvel[i3] += (tx - Ppos[i3]) * kk * f; Pvel[i3 + 1] += (ty - Ppos[i3 + 1]) * kk * f; Pvel[i3 + 2] += (tz - Ppos[i3 + 2]) * kk * f;
     }
     const dx = Ppos[i3] - mw.x, dy = Ppos[i3 + 1] - mw.y, d2 = dx * dx + dy * dy;
-    if (d2 < mr * mr && phase !== 'burst' && !TOUCH) { const d = Math.sqrt(d2) + 1e-4, p = (1 - d / mr) * .32 * f; Pvel[i3] += dx / d * p; Pvel[i3 + 1] += dy / d * p; Pvel[i3 + 2] += p * .8; }
+    if (d2 < mr * mr && phase !== 'burst' && !TOUCH) { const d = Math.sqrt(d2) + 1e-4, p = (1 - d / mr) * mp * f; Pvel[i3] += dx / d * p; Pvel[i3 + 1] += dy / d * p; Pvel[i3 + 2] += p * .8; }
     const dm = Math.pow(damp, f);
     Pvel[i3] *= dm; Pvel[i3 + 1] *= dm; Pvel[i3 + 2] *= dm;
     Ppos[i3] += Pvel[i3] * f; Ppos[i3 + 1] += Pvel[i3 + 1] * f; Ppos[i3 + 2] += Pvel[i3 + 2] * f;
     const sp = Math.abs(Pvel[i3]) + Math.abs(Pvel[i3 + 1]);
-    const ra = phase === 'text' ? clamp(amt + sp * 2, 0, 1) : 1;
-    const rt = tA * Prot[i * 4 + 3] * (phase === 'text' ? e : 1);
+    const ra = clamp(amt + sp * 2, 0, 1);
+    const rt = tA * Prot[i * 4 + 3] * (phase === 'text' ? e : phase === 'gate' ? h : 1);
     dummy.position.set(Ppos[i3], Ppos[i3 + 1], Ppos[i3 + 2]);
     dummy.rotation.set((Prot[i * 4] + rt) * ra, (Prot[i * 4 + 1] + rt) * ra, Prot[i * 4 + 2] * ra);
-    dummy.scale.setScalar(cubeS * (phase === 'gate' ? .72 : 1) * (1 + e * .6));
+    dummy.scale.setScalar(size * (1 + e * .6));
     dummy.updateMatrix();
-    const gi = idxMap[i]; meshes[gi].setMatrixAt(counters[gi]++, dummy.matrix);
+    mesh.setMatrixAt(i, dummy.matrix);
   }
-  meshes.forEach(m => m.instanceMatrix.needsUpdate = true);
+  mesh.instanceMatrix.needsUpdate = true;
   glow.position.set(mw.x * .5, mw.y * .5, 9);
 }
 function burst() {
@@ -309,8 +340,8 @@ addEventListener('resize', resize);
 
 /* ---------- loader ---------- */
 let loaded = 0, total = 0, shown = 0, ready = false;
-function loadImg(k) { total++; return new Promise(r => { const i = new Image(); i.decoding = 'async'; i.onload = () => { IMG[k] = i; loaded++; r(); }; i.onerror = () => { loaded++; r(); }; i.src = M + k + '.jpg'; }); }
-const pre = [...new Set(P.map(p => p.cov).filter(Boolean))].map(loadImg);
+function loadImg(k, ext = '.jpg') { total++; return new Promise(r => { const i = new Image(); i.decoding = 'async'; i.onload = () => { IMG[k] = i; loaded++; r(); }; i.onerror = () => { loaded++; r(); }; i.src = M + k + ext; }); }
+const pre = [...new Set(P.map(p => p.cov).filter(Boolean))].map(k => loadImg(k)); pre.push(loadImg('steven_emoji', '.png'));
 const fontsP = Promise.all(['400 100px Anton', '400 20px Mono', 'italic 30px Serif', '500 20px "Inter Tight"'].map(f => document.fonts.load(f).catch(() => { })));
 Promise.all([...pre, fontsP, new Promise(r => setTimeout(r, 900))]).then(() => { ready = true; });
 

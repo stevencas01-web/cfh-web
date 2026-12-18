@@ -58,11 +58,11 @@ body.locked{overflow:hidden}
 <style>
 #gate{position:fixed;inset:0;z-index:40;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .9s}
 #gate.gone{opacity:0;pointer-events:none}
-#gate .ring{position:relative;width:180px;height:180px;display:grid;place-items:center}
+#gate .ring{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:120px;height:120px;display:grid;place-items:center}
 #gate svg{position:absolute;inset:0;transform:rotate(-90deg)}
 #gate circle{fill:none;stroke-width:1.5}
-#gate .lbl{text-align:center;max-width:150px;position:relative}
-#gate .ring::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(rgba(10,10,10,.85) 40%,transparent 70%)}
+#gate .lbl{text-align:center;max-width:96px;position:relative;font-size:9px}
+#gate .ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(rgba(10,10,10,.8) 45%,transparent 72%)}
 #gate .foot{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:space-between;padding:0 22px}
 #gate .top{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:space-between;padding:0 22px}
 #gate .skip{text-decoration:underline;text-underline-offset:3px}
