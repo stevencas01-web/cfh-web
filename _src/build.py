@@ -4,7 +4,7 @@ SITE = 'https://creativesfullhouse.com'
 WA = '573019388158'
 TODAY = datetime.date.today().isoformat()
 RADIO = json.load(open('/home/claude/radio.json'))
-V = '20261219a'
+V = '20261219b'
 M = '/steven/'
 
 COUNTRIES = ['Colombia', 'México', 'España', 'Argentina', 'Chile', 'Perú', 'Ecuador', 'Venezuela', 'Uruguay', 'Paraguay', 'Bolivia', 'Panamá', 'Costa Rica', 'Guatemala', 'Honduras', 'El Salvador', 'Nicaragua', 'República Dominicana', 'Puerto Rico', 'Estados Unidos']
@@ -114,7 +114,7 @@ def head(title, desc, path, ld, extra_kw=''):
 def nav(prefix=''):
     return f'''<div id="cur"></div>
 <header class="nav"><a class="logo" href="/" aria-label="Creatives FULL House, inicio"><img src="/img/logo.png" alt="Creatives FULL House" width="110" height="22"></a>
-<nav class="links" aria-label="Principal"><a href="/#servicios">Servicios</a><a href="/#metodo">Método</a><a href="/#trabajos">Trabajos</a><a href="/kit/">Kit restaurantes</a><a href="/steven/">Director creativo</a><a href="/#faq">Preguntas</a></nav>
+<nav class="links" aria-label="Principal"><a href="/#servicios">Servicios</a><a href="/#metodo">Método</a><a href="/#trabajos">Trabajos</a><a href="/#diagnostico">Diagnóstico</a><a href="/kit/">Kit restaurantes</a><a href="/steven/">Director creativo</a><a href="/#faq">Preguntas</a></nav>
 <button class="fm" aria-label="Escuchar FULL House FM"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="t">FULL House FM</span></button>
 <a class="btn" href="#cotizar" data-quote="">Cotizar</a><button class="burger" aria-label="Menú">☰</button></header>'''
 
@@ -204,6 +204,10 @@ def home():
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="nums">
 <div><b data-to="10" data-pre="+">0</b><span>años construyendo marcas</span></div><div><b data-to="50" data-pre="+">0</b><span>personas en los equipos que hemos liderado</span></div><div><b data-to="4000" data-pre="$" data-suf="M">0</b><span>COP en el lanzamiento de marca más grande que dirigimos</span></div><div><b data-to="1.8" data-dec="1">0</b><span>de ROAS en campañas de pauta que dirigimos</span></div></div></div></section>
 
+<section class="sec diag" id="diagnostico"><div class="wrap dg"><div class="dl"><span class="eyebrow"><i></i>Juego · 60 segundos</span><h2 class="split" style="margin-top:18px">Tu marca,<br><span class="it acc">¿qué tan fuerte?</span></h2><p class="rv">Ocho preguntas, sesenta segundos. Responde rápido y sin pensarlo mucho: al final te decimos dónde está fuerte tu marca, dónde se está escapando la plata y qué haríamos primero.</p></div>
+<div class="dgame" id="dgame" aria-live="polite"><div class="dtop"><div class="dtime"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="dring" cx="22" cy="22" r="19"/></svg><b id="dsec">60</b></div><div class="dpts"><span>Puntos</span><b id="dpts">0</b></div><div class="dprog" id="dprog"></div></div>
+<div class="dbody" id="dbody"><div class="dstart"><h3>Diagnóstico de marca<br>en 60 segundos</h3><p>Sí, a medias o no. Cada respuesta suma. Puedes usar las teclas 1, 2 y 3.</p><button class="btn" id="dgo">Empezar el juego {ICON_AR}</button></div></div></div></div></section>
+
 <section class="sec" style="padding-top:0" id="produccion"><div class="wrap"><div class="sh"><h2 class="split">Producción<br>en vivo</h2><p class="rv">Campañas que dirigimos de la idea al set. Toca un video para escucharlo.</p></div></div><div class="reels">{reels}</div></section>
 
 <section class="sec"><div class="wrap"><div class="sh"><h2 class="split">Una casa,<br>tres puertas</h2><p class="rv">La agencia, el kit para restaurantes y el portafolio de nuestro director creativo.</p></div>
@@ -257,7 +261,7 @@ if 'rel="canonical"' not in k: k = k.replace('</title>', '</title><link rel="can
 write('/kit/index.html', k)
 urls = ['/', '/kit/', '/steven/', '/kit-mesa-llena/'] + [f'/servicios/{s["slug"]}' for s in SV]
 write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>{"1.0" if u == "/" else "0.8"}</priority></url>' for u in urls) + '</urlset>\n')
-write('/robots.txt', f'User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+write('/robots.txt', f'User-agent: *\nAllow: /\nDisallow: /_src/\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 llm = f'''# Creatives FULL House
 
 > Agencia y estudio creativo con base en Bogotá, Colombia, que construye marcas que venden para empresas en todos los países de habla hispana y en Estados Unidos. Fundada en 2022 por Steven Castro (CEO & Creative Director, más de 10 años en marca, marketing y producción audiovisual).
