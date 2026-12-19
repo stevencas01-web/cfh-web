@@ -282,3 +282,4 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;margin-top:50px;
 .dcta{display:flex;flex-wrap:wrap;gap:10px}
 .dcta .ghost{padding:13px 18px}
 @media(max-width:860px){.dg{grid-template-columns:1fr}.dgame{min-height:440px;padding:18px;border-radius:22px}.dprog i{width:10px}.dbars div{grid-template-columns:92px 1fr 32px}}
+@media(max-width:860px){footer .g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .g>:first-child{grid-column:1/-1}footer .g a{overflow-wrap:anywhere}}
