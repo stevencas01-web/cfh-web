@@ -321,21 +321,45 @@ body.in #rfab{opacity:1;pointer-events:auto}
 </section>
 
 <style>
-#cartas{height:300vh;z-index:2}
-#cartas .stick{display:flex;flex-direction:column;justify-content:center;align-items:center}
-#cartas h2{position:absolute;top:84px;left:22px;margin:0;font:400 clamp(44px,7vw,110px)/.86 var(--disp);text-transform:uppercase}
-#cartas .sub{position:absolute;top:92px;right:22px;max-width:32ch;text-align:right;color:var(--mute)}
-#fan{position:relative;width:100%;height:62vh;perspective:1400px;margin-top:60px}
-.card{position:absolute;left:50%;top:50%;height:58vh;aspect-ratio:1/1.41;border-radius:10px;background:#111 center/cover;box-shadow:0 30px 70px rgba(0,0,0,.65);will-change:transform;transition:box-shadow .3s;cursor:pointer}
-.card.k{aspect-ratio:1/2.8}
-.card:hover{box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 0 1px var(--acc)}
-@media(max-width:760px){.card{height:38vh}}
+#cartas{position:relative;z-index:2;padding:14vh 22px 12vh;background:radial-gradient(120% 80% at 70% 40%,#1a1712 0%,var(--bg) 60%)}
+#cartas .cw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center;max-width:1240px;margin:0 auto}
+#cartas h2{margin:0 0 18px;font:400 clamp(54px,8vw,130px)/.84 var(--disp);text-transform:uppercase}
+#cartas .sub{color:var(--mute);max-width:44ch;margin:0 0 34px}
+.cl{display:flex;flex-direction:column;gap:10px;max-width:520px}
+.cl button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 18px;border:1px solid rgba(241,236,226,.14);border-radius:14px;transition:background .3s,border-color .3s,transform .3s}
+.cl button:hover{border-color:rgba(241,236,226,.4);transform:translateX(4px)}
+.cl button.on{background:var(--ink,#f1ece2);color:#111;border-color:transparent}
+.cl button i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.cl button b{font:400 clamp(24px,2.4vw,34px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.cl button small{display:block;font:12px/1.3 var(--mono,monospace);opacity:.6;margin-top:6px;text-transform:none;letter-spacing:0}
+.cl button em{font-style:normal;font-size:11px;padding:5px 9px;border-radius:99px;border:1px solid currentColor;opacity:.75;white-space:nowrap}
+.cact{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cact a{color:inherit;text-decoration:none;padding:12px 18px;border-radius:99px;border:1px solid rgba(241,236,226,.3);transition:background .3s,color .3s}
+.cact a:hover{background:var(--ink,#f1ece2);color:#111}
+.phone{position:relative;width:min(37vh,370px);border-radius:54px;padding:13px;background:linear-gradient(145deg,#3a3a3c,#111 40%,#2a2a2c);box-shadow:0 0 0 2px #0a0a0a,0 50px 120px rgba(0,0,0,.7),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.phone .scr{position:relative;width:100%;aspect-ratio:390/800;border-radius:42px;overflow:hidden;background:#000}
+.phone .vp{position:absolute;left:0;right:0;top:5%;bottom:0;overflow:hidden}
+.phone .sb{position:absolute;top:0;left:0;right:0;height:5%;display:flex;justify-content:space-between;align-items:center;padding:0 9%;font:600 12px/1 system-ui,sans-serif;color:#fff}
+.phone .scr video,.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.phone .scr iframe{position:absolute;top:0;left:0;width:390px;height:760px;border:0;transform-origin:0 0;background:#fff}
+.phone .isl{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:28%;height:22px;border-radius:20px;background:#000;z-index:3}
+.phone .live{position:absolute;bottom:-46px;left:0;right:0;text-align:center;color:var(--mute);font-size:12px}
+.phone .live b{color:#6fe39a;font-weight:400}
+.phone .scr .fade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .35s;pointer-events:none;z-index:2}
+.phone .scr.sw .fade{opacity:1}
+.phone .vp video,.phone .vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.phone .vp iframe{position:absolute;top:0;left:0;width:390px;height:760px;border:0;transform-origin:0 0;background:#fff}
+@media(max-width:860px){#cartas .cw{grid-template-columns:1fr;gap:40px}#cartas .phone{width:min(37vh,330px);margin:0 auto 40px}.cl{flex-direction:row;overflow-x:auto;max-width:none;padding-bottom:6px;scrollbar-width:none}.cl button{grid-template-columns:auto auto;flex:0 0 auto;padding:12px 14px}.cl button em{display:none}.cl button b{font-size:22px}.cact{justify-content:center}}
 </style>
-<section id="cartas" class="pin">
-  <div class="stick">
-    <h2>Cartas</h2>
-    <div class="sub mono">Diseño editorial de cartas físicas para Enzo Terraza, Kizuna, Amalín y Marfil. Toca una para abrirla completa.</div>
-    <div id="fan"></div>
+<section id="cartas">
+  <div class="cw">
+    <div>
+      <h2>Cartas<br>digitales</h2>
+      <p class="sub mono">Cartas vivas que diseñé para los restaurantes del grupo: categorías ilustradas, buscador, pedido a la mesa, llamado al mesero y reservas. Elige un restaurante y recórrela en el teléfono.</p>
+      <div class="cl" id="clist"></div>
+      <div class="cact mono"><a id="copen" href="#" target="_blank" rel="noopener" data-cursor="Abrir">Abrir carta real ↗</a></div>
+    </div>
+    <div class="phone" data-lenis-prevent><div class="isl"></div><div class="scr"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="vp" id="cscr"></div><div class="fade"></div></div><div class="live mono" id="clive"></div></div>
   </div>
 </section>
 
@@ -511,6 +535,6 @@ body.in #rfab{opacity:1;pointer-events:auto}
 <div id="lb" aria-hidden="true" data-lenis-prevent><button class="x mono" id="lbx">Cerrar ✕</button><div class="in" id="lbin"></div><div class="c mono" id="lbc"></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="app.js?v=20261219c"></script>
+<script type="module" src="app.js?v=20261219d"></script>
 </body>
 </html>

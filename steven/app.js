@@ -93,7 +93,6 @@ $('#dots').innerHTML = DIGI.map(() => '<i></i>').join('');
 $('#wview').innerHTML = DIGI.map(s => s.os ? OSHTML : `<img src="${M}${s.m}.jpg" alt="${s.t}" loading="lazy">`).join('');
 $('#sview').innerHTML = DIGI.map((s, i) => s.os ? '' : `<img data-i="${i}" src="${M}${s.s}.jpg" alt="" loading="lazy">`).join('');
 { const kp = $('#osKpis'), tb = [...$('#osTabs').children]; let oi = 0; const paint = () => { kp.innerHTML = OSK[oi].map(k => `<div class="kpi"><small>${k[0]}</small><strong>${k[1]}</strong><em>${k[2]}</em></div>`).join(''); tb.forEach((t, j) => t.classList.toggle('on', j === oi)); }; paint(); tb.forEach((t, j) => t.addEventListener('click', e => { e.stopPropagation(); oi = j; paint(); })); setInterval(() => { if (DIGI[digiI]?.os) { oi = (oi + 1) % OSK.length; paint(); } }, 2600); }
-$('#fan').innerHTML = CARTAS.map(([b, pg]) => `<div class="card${BOOKS[b].tall ? ' k' : ''}" data-b="${b}" data-p="${pg}" data-cursor="Abrir carta" style="background-image:url(${M}${BOOKS[b].p[pg]}.jpg)"></div>`).join('');
 $('#brows').innerHTML = BRANDS.map((b, i) => `<div class="brow" data-i="${i}"><span class="mono">${pad(i + 1)}</span><b>${b.n} <span class="it" style="font-size:.45em">${b.s}</span></b><p>${b.d}</p></div>`).join('');
 $('#trows').innerHTML = TRAY.map(t => `<div class="trow"><span class="mono">${t[0]}</span><b>${t[1]}</b><span>${t[2]}</span><span class="mono">${t[3]}</span></div>`).join('');
 $('#chips').innerHTML = CHIPS.map(c => `<span>${c}</span>`).join('');
@@ -424,10 +423,37 @@ function openBook(id, start) {
   bk = go; draw(0);
 }
 addEventListener('keydown', e => { if (!bk || !lb.classList.contains('on') || !$('#bstage')) return; if (e.key === 'ArrowRight') bk(1); if (e.key === 'ArrowLeft') bk(-1); });
-/* ---------- cartas ---------- */
-const cards = $$('.card'); let cardHover = -1;
-cards.forEach((c, i) => { c.addEventListener('mouseenter', () => cardHover = i); c.addEventListener('mouseleave', () => cardHover = -1); c.addEventListener('click', () => openBook(c.dataset.b, +c.dataset.p)); });
-const cardL = cards.map(() => ({ x: 0, y: 0, r: 0, l: 0 }));
+/* ---------- cartas digitales ---------- */
+const LIVE = [
+  { n: 'Kizuna', s: 'Asian Nikkei', c: '#c0392b', u: 'https://kizunaasiannikkei.com/menu/', v: 'carta_live_kizuna' },
+  { n: 'Amalín', s: 'Arte & Cocina', c: '#5f8f74', u: 'https://amalinarteycocina.com/menu/', v: 'carta_live_amalin' },
+  { n: 'Amalín', s: 'Coffee Boutique · en vivo', c: '#17553a', u: 'https://amalincoffee.com/menu/', live: 1 },
+  { n: 'Enzo', s: 'Terraza · pizzería', c: '#ff6a00', u: 'https://enzoterraza.com/menu/', v: 'carta_live_enzo' },
+  { n: 'Marfil', s: 'Steak House', c: '#b98a5a', u: 'https://marfilsteakhouse.com/menu/', v: 'carta_live_marfil' }
+];
+const cards = [], cardL = [];
+{
+  const list = $('#clist'), scr = $('#cscr'), open = $('#copen'), live = $('#clive'); let ci = -1, io = null;
+  list.innerHTML = LIVE.map((c, i) => `<button data-i="${i}" style="--c:${c.c}" data-cursor="Ver carta"><i></i><span><b>${c.n}</b><small>${c.s}</small></span><em>${c.live ? 'En vivo' : 'Recorrido'}</em></button>`).join('');
+  const btns = [...list.children];
+  const fit = () => { const f = scr.querySelector('iframe'); if (f) { const k = scr.clientWidth / 390; f.style.transform = `scale(${k})`; f.style.height = (scr.clientHeight / k) + 'px'; } };
+  const show = i => {
+    if (i === ci) return; ci = i; const c = LIVE[i];
+    btns.forEach((b, j) => b.classList.toggle('on', j === i));
+    open.href = c.u;
+    scr.parentElement.classList.add('sw');
+    setTimeout(() => {
+      scr.querySelectorAll('video,iframe').forEach(e => e.remove());
+      if (c.live) { scr.insertAdjacentHTML('afterbegin', `<iframe src="${c.u}" title="Carta digital ${c.n}" loading="lazy"></iframe>`); fit(); live.innerHTML = '<b>●</b> Carta en vivo, puedes tocarla'; }
+      else { scr.insertAdjacentHTML('afterbegin', `<video src="${M}${c.v}.mp4" poster="${M}${c.v}_poster.jpg" muted loop playsinline autoplay preload="metadata"></video>`); const v = scr.querySelector('video'); v.play().catch(() => { }); live.textContent = 'Recorrido real de la carta · ' + c.n + ' ' + c.s.split(' ·')[0]; }
+      scr.parentElement.classList.remove('sw');
+    }, 300);
+  };
+  btns.forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+  addEventListener('resize', fit);
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && ci < 0) show(0); const v = scr.querySelector('video'); if (v) e.isIntersecting ? v.play().catch(() => { }) : v.pause(); }), { threshold: .2 });
+  io.observe($('#cartas'));
+}
 
 /* ---------- reveals ---------- */
 const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .06 });
@@ -570,16 +596,6 @@ function frame(now) {
       side.style.transform = `translate3d(${mouse.sx * 14 + (1 - e) * 60}px,${(1 - e) * 140 + Math.sin(T * .9) * 6}px,0)`;
       side.style.opacity = so;
       if (i !== digiI) { digiI = i; const d = DIGI[i]; digiSteps.forEach((s, j) => s.classList.toggle('on', j === i)); digiDots.forEach((s, j) => s.classList.toggle('on', j === i)); winViews.forEach((s, j) => s.classList.toggle('on', j === i)); $$('#sview img').forEach(im => im.classList.toggle('on', im.dataset.i == i)); $('#wurl').textContent = d.u; win.classList.toggle('os-on', !!d.os); }
-    }
-    // cartas
-    if (inView('cartas')) {
-      const p = prog('cartas'), sp = ease(clamp(p * 1.8)), n = cards.length, w = Math.min(innerWidth * .11, 170);
-      cards.forEach((c, i) => {
-        const o = i - (n - 1) / 2, L = cardL[i], hov = i === cardHover ? 1 : 0;
-        L.x = lerp(L.x, o * w * sp, .12); L.r = lerp(L.r, o * 7 * sp + mouse.sx * 4, .12); L.y = lerp(L.y, Math.abs(o) * 16 * sp - hov * 60, .14); L.l = lerp(L.l, hov, .15);
-        c.style.transform = `translate(-50%,-50%) translate3d(${L.x}px,${L.y + (1 - sp) * 40}px,${L.l * 80}px) rotate(${L.r}deg) rotateY(${mouse.sx * -8}deg) scale(${1 + L.l * .06})`;
-        c.style.zIndex = hov ? 50 : 10 + i;
-      });
     }
   }
   requestAnimationFrame(frame);
