@@ -51,13 +51,18 @@ const REELS = [
 ];
 
 const DIGI = [
-  { t: 'Portal La Villa Mall', d: 'Un portal para una casa con cinco mundos: restaurantes, club, bonos, eventos y experiencias en un solo recorrido.', m: 'web_villa_1', ph: 'web_villa_2' },
-  { t: 'Kizuna · Asian Nikkei', d: 'Carta digital, reservas, links y un panel de operación para el host. Una web que también trabaja en el salón.', m: 'web_kizuna_1', ph: 'web_kizuna_2' },
-  { t: 'Amalín Arte & Cocina', d: 'Web del restaurante con carta y una sección de eventos para cotizar desde el primer clic.', m: 'web_amalin_1', ph: 'web_amalin_2' },
-  { t: 'Carta digital Amalín', d: 'Carta digital del Coffee Boutique: buscador, secciones por momento del día y llamado al mesero.', m: 'web_amalin_carta', ph: 'web_amalin_carta' }
+  { t: 'Portal La Villa Mall', d: 'Una casa con cinco mundos en un solo recorrido: restaurantes, club, bonos, eventos y experiencias, con reserva para cualquier restaurante desde el portal.', u: 'villadelprado.co', m: 'web_villa_1', s: 'web_villa_2', mods: ['Portal', 'Reservas', 'Club', 'Eventos', 'Bonos'] },
+  { t: 'Kizuna · Asian Nikkei', d: 'Web de marca, carta digital, reservas, links y un panel de operación para el host. Una web que también trabaja en el salón.', u: 'kizuna · web + carta + reservas', m: 'web_kizuna_1', s: 'web_kizuna_2', mods: ['Web', 'Carta digital', 'Reservas', 'Links', 'Panel host'] },
+  { t: 'Amalín Arte & Cocina', d: 'La web del restaurante con su carta y una sección de eventos para cotizar desde el primer clic, sobre el mismo sistema de Kizuna.', u: 'amalín · arte & cocina', m: 'web_amalin_1', s: 'web_amalin_2', mods: ['Web', 'Carta digital', 'Eventos', 'Reservas'] },
+  { t: 'Carta digital Amalín', d: 'Carta digital del Coffee Boutique: buscador, secciones por momento del día y llamado al mesero desde la mesa.', u: 'amalín coffee · carta digital', m: 'web_amalin_carta', s: 'web_amalin_1', mods: ['Carta digital', 'Buscador', 'Llamar mesero'] },
+  { t: 'Sistema de gestión La Villa', d: 'La operación de toda la casa en una sola herramienta: ingreso por área y por restaurante, KPIs del día, tareas, reservas, compras e inventario. Yo definí la estructura, el flujo de trabajo y la experiencia de usuario.', u: 'gestión · la villa', os: true, mods: ['Operación', 'Marketing', 'Finanzas', 'Por restaurante', 'KPIs'] }
 ];
+const OSHTML = `<div class="os"><aside><div class="lg">LA VILLA · OS</div><a class="on">Operación</a><a>Marketing</a><a>Finanzas</a><a>Compras</a><a>Inventarios</a><a>Reservas</a><a>Personal</a><a>Capacitaciones</a></aside><main><div class="tabs" id="osTabs"><b class="on">Toda la casa</b><b>Marfil</b><b>Enzo</b><b>Kizuna</b><b>Amalín</b></div><div class="kpis" id="osKpis"></div><div class="board"><div class="col"><h5>Por hacer</h5><div class="tk">Montaje evento corporativo · 80 pax<span>Kizuna · viernes</span></div><div class="tk b">Pedido de proteínas semana 52<span>Compras</span></div><div class="tk g">Capacitación servicio de vinos<span>Marfil · equipo de sala</span></div></div><div class="col"><h5>En curso</h5><div class="tk">Campaña Navidad en la Terraza<span>Marketing · Enzo</span></div><div class="tk b">Conteo de inventario de barra<span>Amalín</span></div></div><div class="col"><h5>Listo</h5><div class="tk g">Carta digital actualizada<span>Kizuna</span></div><div class="tk g">Horarios de diciembre aprobados<span>Personal</span></div></div></div></main><div class="note">Concepto UX · datos de ejemplo</div></div>`;
+const OSK = [[['Reservas hoy', '64', '+12%'], ['Ocupación', '78%', '+6 pts'], ['Tareas abiertas', '23', '7 urgentes'], ['Stock crítico', '5', 'ítems']], [['Reservas hoy', '14', '+3'], ['Ticket prom.', '$182k', '+4%'], ['Tareas', '6', '2 urgentes'], ['Stock crítico', '1', 'ítem']], [['Reservas hoy', '18', '+5'], ['Ticket prom.', '$74k', '+2%'], ['Tareas', '5', '1 urgente'], ['Stock crítico', '2', 'ítems']], [['Reservas hoy', '21', '+4'], ['Ticket prom.', '$126k', '+7%'], ['Tareas', '7', '3 urgentes'], ['Stock crítico', '1', 'ítem']], [['Reservas hoy', '11', '+1'], ['Ticket prom.', '$96k', '+3%'], ['Tareas', '5', '1 urgente'], ['Stock crítico', '1', 'ítem']]];
 
-const CARTAS = ['carta_marfilH-1', 'carta_kizH-01', 'carta_amaH-01', 'carta_enzoH-01', 'carta_enzoH-03', 'carta_amaH-03', 'carta_kizH-02', 'carta_enzoH-02'];
+
+const BOOKS = {"marfil": {"n": "Marfil Steak House", "sub": "Carta de cocina", "p": ["carta_marfilH-1", "cp_marf-1", "cp_marf-2", "cp_marf-3", "cp_marf-4"]}, "kizc": {"n": "Kizuna Asian Nikkei", "sub": "Carta de cocina", "p": ["cp_kizc-01", "cp_kizc-02", "cp_kizc-03", "cp_kizc-04", "cp_kizc-05", "cp_kizc-06", "cp_kizc-07", "cp_kizc-08", "cp_kizc-09", "cp_kizc-10"], "tall": 1}, "kizb": {"n": "Kizuna Asian Nikkei", "sub": "Barra y bodega", "p": ["cp_kizb-1", "cp_kizb-2", "cp_kizb-3", "cp_kizb-4", "cp_kizb-5", "cp_kizb-6", "cp_kizb-7"], "tall": 1}, "amac": {"n": "Amalín Arte & Cocina", "sub": "Carta de cocina", "p": ["cp_amac-01", "cp_amac-02", "cp_amac-03", "cp_amac-04", "cp_amac-05", "cp_amac-06", "cp_amac-07", "cp_amac-08", "cp_amac-09", "cp_amac-10", "cp_amac-11", "cp_amac-12", "cp_amac-13", "cp_amac-14", "cp_amac-15", "cp_amac-16", "cp_amac-17"]}, "amab": {"n": "Amalín Arte & Cocina", "sub": "Carta de barra", "p": ["cp_amab-01", "cp_amab-02", "cp_amab-03", "cp_amab-04", "cp_amab-05", "cp_amab-06", "cp_amab-07", "cp_amab-08", "cp_amab-09", "cp_amab-10", "cp_amab-11", "cp_amab-12"]}, "enzo": {"n": "Enzo Terraza", "sub": "Carta", "p": ["cp_enzo-01", "cp_enzo-02", "cp_enzo-03", "cp_enzo-04", "cp_enzo-05", "cp_enzo-06", "cp_enzo-07", "cp_enzo-08", "cp_enzo-09", "cp_enzo-10", "cp_enzo-11"]}};
+const CARTAS = [['marfil', 0], ['kizc', 0], ['amac', 0], ['enzo', 0], ['enzo', 4], ['amab', 0], ['kizb', 0], ['amac', 7]];
 
 const BRANDS = [
   { n: 'Marfil', s: 'Steak House', d: 'Rebranding total desde Colmillo: un steakhouse que no se anuncia, aparece.', bg: '#2b1f19', ink: '#efe3d3', im: ['lv_21', 'lv_23', 'lv_29'] },
@@ -83,11 +88,12 @@ const TOOLS = ['HubSpot', 'Salesforce', 'Mailchimp', 'Meta Ads', 'Google Ads', '
 const YTI = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 const ytFrame = id => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:min(92vw,1100px);aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe>`;
 $('#track').innerHTML = REELS.map((r, i) => `<div class="reel${r[0].startsWith('yt:') ? ' wide' : ''}" data-i="${i}" data-cursor="Ver con sonido"><span class="tag mono">${pad(i + 1)}</span>${r[0].startsWith('yt:') ? `<img src="${YTI(r[0].slice(3))}" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="${r[1]}" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="play">▶</span>` : `<video muted loop playsinline preload="none" poster="${M}${r[0]}_poster.jpg" src="${M}${r[0]}.mp4"></video>`}<span class="snd mono">♪ Sonido</span><div class="cap"><span class="mono">${r[1]}</span><b>${r[2]}</b></div></div>`).join('');
-$('#steps').innerHTML = DIGI.map((s, i) => `<div class="step"><span class="mono">${pad(i + 1)} / ${pad(DIGI.length)}</span><b>${s.t}</b><p>${s.d}</p></div>`).join('');
+$('#steps').innerHTML = DIGI.map((s, i) => `<div class="step"><span class="mono">${pad(i + 1)} / ${pad(DIGI.length)}</span><b>${s.t}</b><p>${s.d}</p><div class="mods">${s.mods.map(m => `<span>${m}</span>`).join('')}</div></div>`).join('');
 $('#dots').innerHTML = DIGI.map(() => '<i></i>').join('');
-$('#macScr').innerHTML = DIGI.map(s => `<img src="${M}${s.m}.jpg" alt="${s.t}" loading="lazy">`).join('');
-$('#phScr').innerHTML = DIGI.map(s => `<img src="${M}${s.ph}.jpg" alt="" loading="lazy">`).join('');
-$('#fan').innerHTML = CARTAS.map(k => `<div class="card${k.startsWith('carta_kiz') ? ' k' : ''}" data-k="${k}" data-cursor="Ampliar" style="background-image:url(${M}${k}.jpg)"></div>`).join('');
+$('#wview').innerHTML = DIGI.map(s => s.os ? OSHTML : `<img src="${M}${s.m}.jpg" alt="${s.t}" loading="lazy">`).join('');
+$('#sview').innerHTML = DIGI.map((s, i) => s.os ? '' : `<img data-i="${i}" src="${M}${s.s}.jpg" alt="" loading="lazy">`).join('');
+{ const kp = $('#osKpis'), tb = [...$('#osTabs').children]; let oi = 0; const paint = () => { kp.innerHTML = OSK[oi].map(k => `<div class="kpi"><small>${k[0]}</small><strong>${k[1]}</strong><em>${k[2]}</em></div>`).join(''); tb.forEach((t, j) => t.classList.toggle('on', j === oi)); }; paint(); tb.forEach((t, j) => t.addEventListener('click', e => { e.stopPropagation(); oi = j; paint(); })); setInterval(() => { if (DIGI[digiI]?.os) { oi = (oi + 1) % OSK.length; paint(); } }, 2600); }
+$('#fan').innerHTML = CARTAS.map(([b, pg]) => `<div class="card${BOOKS[b].tall ? ' k' : ''}" data-b="${b}" data-p="${pg}" data-cursor="Abrir carta" style="background-image:url(${M}${BOOKS[b].p[pg]}.jpg)"></div>`).join('');
 $('#brows').innerHTML = BRANDS.map((b, i) => `<div class="brow" data-i="${i}"><span class="mono">${pad(i + 1)}</span><b>${b.n} <span class="it" style="font-size:.45em">${b.s}</span></b><p>${b.d}</p></div>`).join('');
 $('#trows').innerHTML = TRAY.map(t => `<div class="trow"><span class="mono">${t[0]}</span><b>${t[1]}</b><span>${t[2]}</span><span class="mono">${t[3]}</span></div>`).join('');
 $('#chips').innerHTML = CHIPS.map(c => `<span>${c}</span>`).join('');
@@ -358,7 +364,7 @@ addEventListener('keyup', e => { if (e.code === 'Space') holding = false; });
 $('#skip').addEventListener('click', () => enter());
 function enter() {
   if (entered || !built) return; entered = true; holding = false;
-  burst();
+  burst(); document.body.classList.add('in');
   const fl = document.createElement('div'); fl.style.cssText = 'position:fixed;inset:0;z-index:45;background:#fff8ef;pointer-events:none;transition:opacity 1.1s ease-out';
   document.body.appendChild(fl); requestAnimationFrame(() => requestAnimationFrame(() => { fl.style.opacity = 0; }));
   setTimeout(() => fl.remove(), 1300);
@@ -393,9 +399,34 @@ addEventListener('click', e => {
   openCase(hovered);
 });
 
+$('#win').addEventListener('click', () => { const d = DIGI[Math.max(0, digiI)]; if (d.os) return; openLb(`<div style="display:grid;gap:18px;max-height:88vh;overflow:auto;width:min(94vw,1300px)"><img src="${M}${d.m}.jpg" style="width:100%;height:auto;border-radius:10px"><img src="${M}${d.s}.jpg" style="width:100%;height:auto;border-radius:10px"></div>`, d.t); });
+/* ---------- cartas: libro ---------- */
+let bk = null;
+function openBook(id, start) {
+  const B = BOOKS[id], two = innerWidth > 900, step = two ? 2 : 1;
+  let i = two ? Math.max(0, start - (start % 2)) : start;
+  openLb(`<div class="book${B.tall ? ' tall' : ''}"><div class="bhead"><div><span class="mono">${B.sub}</span><b>${B.n}</b></div><span class="mono" id="bnum"></span></div><div class="bstage" id="bstage"></div><div class="bnav"><button class="mono" id="bprev">← Anterior</button><div class="bthumbs" id="bthumbs">${B.p.map((p, j) => `<img data-j="${j}" src="${M}${p}.jpg" alt="">`).join('')}</div><button class="mono" id="bnext">Siguiente →</button></div></div>`, 'Carta física · ' + B.n);
+  const st = $('#bstage'), th = [...$('#bthumbs').children];
+  const draw = (dir) => {
+    const pages = B.p.slice(i, i + step);
+    st.innerHTML = `<div class="spread ${dir > 0 ? 'fwd' : dir < 0 ? 'back' : ''}">${pages.map(p => `<img src="${M}${p}.jpg" alt="Página">`).join('')}</div>`;
+    $('#bnum').textContent = `${String(i + 1).padStart(2, '0')}${pages.length > 1 ? '-' + String(i + 2).padStart(2, '0') : ''} / ${String(B.p.length).padStart(2, '0')}`;
+    th.forEach((t, j) => t.classList.toggle('on', j >= i && j < i + step));
+    th[i]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    if (B.p[i + step]) new Image().src = M + B.p[i + step] + '.jpg';
+  };
+  const go = d => { const n = i + d * step; if (n < 0 || n >= B.p.length) return; i = n; draw(d); };
+  $('#bprev').onclick = e => { e.stopPropagation(); go(-1); };
+  $('#bnext').onclick = e => { e.stopPropagation(); go(1); };
+  st.onclick = e => { e.stopPropagation(); const r = st.getBoundingClientRect(); go(e.clientX > r.left + r.width / 2 ? 1 : -1); };
+  th.forEach(t => t.onclick = e => { e.stopPropagation(); const j = +t.dataset.j; i = two ? j - (j % 2) : j; draw(0); });
+  let sx = null; st.ontouchstart = e => sx = e.touches[0].clientX; st.ontouchend = e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); sx = null; };
+  bk = go; draw(0);
+}
+addEventListener('keydown', e => { if (!bk || !lb.classList.contains('on') || !$('#bstage')) return; if (e.key === 'ArrowRight') bk(1); if (e.key === 'ArrowLeft') bk(-1); });
 /* ---------- cartas ---------- */
 const cards = $$('.card'); let cardHover = -1;
-cards.forEach((c, i) => { c.addEventListener('mouseenter', () => cardHover = i); c.addEventListener('mouseleave', () => cardHover = -1); c.addEventListener('click', () => openLb(`<img src="${M}${c.dataset.k}.jpg" alt="Carta">`, 'Carta física')); });
+cards.forEach((c, i) => { c.addEventListener('mouseenter', () => cardHover = i); c.addEventListener('mouseleave', () => cardHover = -1); c.addEventListener('click', () => openBook(c.dataset.b, +c.dataset.p)); });
 const cardL = cards.map(() => ({ x: 0, y: 0, r: 0, l: 0 }));
 
 /* ---------- reveals ---------- */
@@ -484,7 +515,7 @@ copyBtn.addEventListener('click', async () => { const addr = $('#contact .mail')
 
 /* ---------- main loop ---------- */
 let active = 'A', last = performance.now(), T = 0, built = false;
-const digiSteps = $$('.step'), digiDots = $$('#dots i'), macImgs = $$('#macScr img'), phImgs = $$('#phScr img'), mac = $('#mac'), phone = $('#phone'), heroBot = $('#heroBot'), mtext = $('#mtext'), track = $('#track');
+const digiSteps = $$('.step'), digiDots = $$('#dots i'), winViews = [...$('#wview').children], win = $('#win'), side = $('#side'), heroBot = $('#heroBot'), mtext = $('#mtext'), track = $('#track');
 let digiI = -1;
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
@@ -530,10 +561,13 @@ function frame(now) {
     }
     // digital
     if (inView('digital')) {
-      const p = prog('digital'), e = ease(clamp(p / .16)), i = Math.min(DIGI.length - 1, Math.floor(clamp((p - .08) / .9) * DIGI.length));
-      mac.style.transform = `translateY(${(1 - e) * 120}px) rotateX(${(1 - e) * 38 + mouse.sy * -3}deg) rotateY(${mouse.sx * 5}deg) scale(${.72 + .28 * e})`;
-      phone.style.transform = `translate3d(${(1 - e) * 140}px,${(1 - e) * 220 + Math.sin(T) * 6}px,60px) rotate(${(1 - e) * 12 - 3}deg)`;
-      if (i !== digiI) { digiI = i; digiSteps.forEach((s, j) => s.classList.toggle('on', j === i)); digiDots.forEach((s, j) => s.classList.toggle('on', j === i)); macImgs.forEach((s, j) => s.classList.toggle('on', j === i)); phImgs.forEach((s, j) => s.classList.toggle('on', j === i)); }
+      const p = prog('digital'), e = ease(clamp(p / .12)), i = Math.min(DIGI.length - 1, Math.floor(clamp((p - .06) / .92) * DIGI.length));
+      win.style.transform = `translate3d(${mouse.sx * -8}px,${(1 - e) * 80 + mouse.sy * -6}px,0) scale(${.9 + .1 * e})`;
+      win.style.opacity = e;
+      const so = DIGI[Math.max(0, digiI)]?.os ? 0 : e;
+      side.style.transform = `translate3d(${mouse.sx * 14 + (1 - e) * 60}px,${(1 - e) * 140 + Math.sin(T * .9) * 6}px,0)`;
+      side.style.opacity = so;
+      if (i !== digiI) { digiI = i; const d = DIGI[i]; digiSteps.forEach((s, j) => s.classList.toggle('on', j === i)); digiDots.forEach((s, j) => s.classList.toggle('on', j === i)); winViews.forEach((s, j) => s.classList.toggle('on', j === i)); $$('#sview img').forEach(im => im.classList.toggle('on', im.dataset.i == i)); $('#wurl').textContent = d.u; win.classList.toggle('os-on', !!d.os); }
     }
     // cartas
     if (inView('cartas')) {
@@ -551,26 +585,35 @@ function frame(now) {
 resize();
 requestAnimationFrame(frame);
 
-/* ---------- radio (Spotify) ---------- */
-let spot = null, spotOn = false, spotWant = false;
-const radio = document.getElementById('radio'), rpanel = document.getElementById('rpanel');
-function radioPause() { if (spot && spotOn) spot.pause(); }
+/* ---------- radio (YouTube, canciones completas) ---------- */
+const RADIO = [["vBy7FaapGRo", "Best Part", "Daniel Caesar, H.E.R."], ["xyUQKDE57Ag", "Get You", "Daniel Caesar, Kali Uchis"], ["cbBSTPjOMOA", "Japanese Denim", "Daniel Caesar"], ["9RyyTNuGQkQ", "Please Do Not Lean", "Daniel Caesar, BADBADNOTGOOD"], ["yNNMKN9BUmU", "Like I Want You", "GIVEON"], ["6JHu3b-pbh8", "Thinkin Bout You", "Frank Ocean"], ["V7Sy2AywSkw", "Nobody But You", "Sonder, Jorja Smith"], ["Ol0-9Ob-QNk", "Infrunami", "Steve Lacy"], ["vNBNIce9XDM", "One Night Only", "Sonder"], ["xBJ4YkQq1i8", "Hold Me Down", "Daniel Caesar"], ["KQuIZzgDkfg", "Who Hurt You?", "Daniel Caesar"], ["BME88lS6aVY", "Self Control", "Frank Ocean"], ["P18g4rKns6Q", "Godspeed", "Frank Ocean"], ["F4_eZI--8Vk", "Honesty", "Pink Sweat$"], ["-cy_tDQPXHk", "After Last Night", "Silk Sonic, Thundercat, Bootsy Collins"], ["O8CKxlmkZtw", "Poison", "Brent Faiyaz"], ["uzS3WG6__G4", "Pink + White", "Frank Ocean"], ["mXiFHDfvn4A", "Moon River", "Frank Ocean"], ["0BdlKkvjEgA", "Good Days", "SZA"], ["wVzvXW9bo5U", "Can't Take My Eyes Off of You", "Ms. Lauryn Hill"], ["1aJq2yoO6GQ", "Remember the Time", "Michael Jackson"], ["cE-bnWqLqxE", "Ex-Factor", "Ms. Lauryn Hill"], ["mr2v1s79Tig", "Too Close", "Next"], ["zTvjPfY2sUs", "Doo Wop (That Thing)", "Ms. Lauryn Hill"], ["Y27l81cgOI8", "Still Not a Player", "Big Pun, Joe"], ["5aDIqM0n0Eg", "Nothing Even Matters", "Ms. Lauryn Hill, D'Angelo"], ["_i92fOWfHTA", "To Zion", "Ms. Lauryn Hill, Carlos Santana"], ["3KL9mRus19o", "No Diggity", "Blackstreet, Dr. Dre, Queen Pen"], ["JguQIUGoE3E", "Say My Name", "Destiny's Child"], ["ocrfVSeR-z4", "La Ducha", "ELENA ROSE"], ["O8BLUzAxNmQ", "BUENOS AIRES", "NATHY PELUSO"], ["MD8IZJjKiuM", "Tu Te Imaginas", "De La Ghetto"], ["mhTiOYFF0wg", "Messy", "Lola Young"], ["u2ah9tWTkmk", "Ordinary", "Alex Warren"], ["XWlddgsP1Ck", "Coolo", "Illya Kuryaki & The Valderramas"], ["7KIQznPY8TY", "Abarajame", "Illya Kuryaki & The Valderramas"], ["_ClEVvHvcwc", "Jazz Funk", "Militantes del Climax"], ["w5UFJu74-qU", "Rock the House", "Gorillaz"], ["04mfKJWDSzI", "On Melancholy Hill", "Gorillaz"], ["hN5X4kGhAtU", "We Are The People", "Empire Of The Sun"], ["mkGT1c98soU", "The Spins", "Mac Miller"], ["kNCMxxYVYYY", "Walking On A Dream", "Empire Of The Sun"], ["Y3ywicffOj4", "Dreams", "Fleetwood Mac"], ["dhAR_VnEAZ8", "Tieduprightnow", "Parcels"], ["_mVJJvx04_w", "Something About You", "Hayden James"], ["em0MknB6wFo", "Something About Us", "Daft Punk"], ["jxKjOOR9sPU", "Sweet Disposition", "The Temper Trap"], ["sFrNsSnk8GM", "The Look", "Metronomy"], ["wKRRW25kXAY", "Pyro", "Kings of Leon"], ["fDsdUoRRXTE", "Just Friends", "Hayden James, Boy Matthews"], ["kf1pVxHqSdI", "Just A Lover", "Hayden James"], ["jt8W33OV8nA", "Wonderwall", "TEEMID"], ["13EifDb4GYs", "Porcelain", "Moby"], ["6A2V9Bu80J4", "Flower", "Moby"], ["JJS5ywEIsA4", "The Fall", "Rhye"], ["J_8xCOSekog", "My Favorite Part", "Mac Miller, Ariana Grande"], ["HbDOdFRLV0U", "Dang!", "Mac Miller, Anderson .Paak"], ["wqCz3-v3PHA", "Good Morning", "Kanye West"], ["ila-hAUXR5U", "Flashing Lights", "Kanye West, Dwele"], ["Gb_-rZB2Foc", "It Was A Good Day", "Ice Cube"], ["PH3KD2bb_yc", "Follow God", "Kanye West"], ["tDwRroPayIk", "CTRL + V", "Dinos"], ["U8F5G5wR1mk", "tv off", "Kendrick Lamar"], ["d5gf9dXbPi0", "BIRDS OF A FEATHER", "Billie Eilish"], ["uaLV003llhY", "Pink Matter", "Frank Ocean, André 3000"], ["r58GQYFZeLE", "Fantasy", "Earth, Wind & Fire"], ["LsmJWp92Qxw", "Ghetto", "Mustard, Young Thug, Lil Durk"], ["eYSbUOoq4Vg", "My Baby Just Cares for Me", "Nina Simone"], ["sCQfTNOC5aE", "In A Sentimental Mood", "Duke Ellington, John Coltrane"], ["CBEJo18auXE", "Seven Nation Army", "The White Stripes"], ["N4bFqW_eu2I", "House of the Rising Sun", "The Animals"], ["6L0LIo35sF4", "Californication", "Red Hot Chili Peppers"], ["FVdjZYfDuLE", "Wonderwall", "Oasis"], ["oplra1FJxWI", "Don't Look Back in Anger", "Oasis"], ["tI-5uv4wryI", "Champagne Supernova", "Oasis"], ["5-rbSNzU_b8", "Sunsetz", "Cigarettes After Sex"], ["sElE_BfQ67s", "Apocalypse", "Cigarettes After Sex"], ["3XqqkrJENB4", "Cry", "Cigarettes After Sex"], ["w31GDDH_enM", "The Logical Song", "Supertramp"], ["ngzQTxXEcxQ", "In My Life", "The Beatles"], ["YuKfiH0Scao", "Ain't No Sunshine", "Bill Withers"], ["QI8VrXkffcg", "Nothing's Gonna Hurt You Baby", "Cigarettes After Sex"], ["fd02pGJx0s0", "Sunrise", "Norah Jones"], ["kwUtA8bUS30", "Turn Me On", "Norah Jones"], ["oG6fayQBm9w", "Walk On the Wild Side", "Lou Reed"], ["jRqhGC5vgC0", "White Flag", "Dido"], ["YrkPp-TwQk4", "Evergreen", "Richy Mitch & The Coal Miners"], ["wN5MQBRv8oc", "Where You're At", "Allen Stone"], ["IQEIfAGjdaE", "Fruto", "Bizarrap, Milo j"], ["BOyO8sZOaOQ", "this is what falling in love feels like", "JVKE"], ["Rip0bX2qrIs", "Catch & Release Deepend Remix", "Matt Simons"], ["4vaN01VLYSQ", "Shoop", "Salt-N-Pepa"], ["XOcyKObnwg4", "Insane in the Brain", "Cypress Hill"], ["MaaEVFNDQLo", "FEEL ME??", "Trueno"], ["7DXlY8LhWnI", "Gangsta's Paradise", "Coolio, L.V."], ["2UOY1JeFvAw", "Kingston Town", "UB40"], ["8jQ7Jyb-j8A", "If You're Too Shy (Let Me Know)", "The 1975"], ["jSJUb9C58yM", "Chocolate", "The 1975"], ["44FId4BpMx0", "Heroes", "David Bowie"], ["gGdGFtwCNBE", "Mr. Brightside", "The Killers"], ["TOOr1HfrjsA", "Cold Cold Man", "Saint Motel"], ["_XC2mqcMMGQ", "A-Punk", "Vampire Weekend"], ["dX3k_QDnzHE", "Midnight City", "M83"], ["0XCQNpjWmRE", "Super Rich Kids", "Frank Ocean, Earl Sweatshirt"], ["Ic5vxw3eijY", "American Boy", "Estelle, Kanye West"], ["COz9lDCFHjw", "Passionfruit", "Drake"], ["NkMTKGM-efw", "BEST INTEREST", "Tyler, The Creator"], ["v2E3ATcEGM4", "Small Worlds", "Mac Miller"], ["jx96Twg-Aew", "Sober", "Childish Gambino"], ["XXx6RDzR6eM", "Let's Stay Together", "Al Green"], ["5S6az6odzPI", "Ghost Town", "Kanye West, PARTYNEXTDOOR"], ["QfZHEJ5HwZ8", "Slow Dancing in a Burning Room", "John Mayer"], ["_iGOWk-r614", "Gravity", "John Mayer"], ["7ESO6SHEwGk", "Highs & Lows", "Hillsong Young & Free"], ["j_oqP6OM1i4", "Hell N Back", "Bakar"], ["AE005nZeF-A", "Ivy", "Frank Ocean"], ["E5WJ5p3Fu_s", "BBY ROMEO", "rusowsky, Ralphie Choo"], ["_om0W6xzQd8", "Canopée", "Polo & Pan"]];
+let yp = null, yOn = false, yWant = false, shuf = true;
+const radio = document.getElementById('radio'), rpanel = document.getElementById('rpanel'), rfab = document.getElementById('rfab');
+const ids = RADIO.map(r => r[0]);
+function radioPause() { if (yp && yOn) yp.pauseVideo(); }
 window.radioPause = radioPause;
-function loadSpot() {
-  if (window.__spotLoaded) return; window.__spotLoaded = true;
-  window.onSpotifyIframeApiReady = API => {
-    API.createController(document.getElementById('spotEmbed'), { uri: 'spotify:playlist:2FKRErGwy769qMUSI0Pzd3', width: '100%', height: 152 }, c => {
-      spot = c;
-      c.addListener('playback_update', e => { spotOn = !e.data.isPaused; radio.classList.toggle('play', spotOn); });
-      c.addListener('ready', () => { if (spotWant) { c.play(); spotWant = false; } });
-    });
-  };
-  const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true; document.body.appendChild(s);
+function setNow() {
+  if (!yp || !yp.getPlaylistIndex) return; const v = yp.getVideoData?.().video_id, k = ids.indexOf(v), r = RADIO[k];
+  if (r) { $('#rtit').textContent = r[1]; $('#rart').textContent = r[2]; $('#rfabt').textContent = r[1] + ' · ' + r[2]; }
 }
-radio.addEventListener('click', e => {
-  e.preventDefault(); loadSpot();
-  const open = !rpanel.classList.contains('on');
-  rpanel.classList.toggle('on', open);
-  if (open) { if (spot) { if (!spotOn) spot.play(); } else spotWant = true; }
-});
+function setPlay(on) { yOn = on; radio.classList.toggle('play', on); rfab.classList.toggle('play', on); $('#rplay').textContent = on ? '❚❚' : '▶'; }
+function loadYT() {
+  if (window.__ytLoaded) return; window.__ytLoaded = true;
+  window.onYouTubeIframeAPIReady = () => {
+    yp = new YT.Player('ytRadio', { width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 0 }, events: {
+      onReady: () => { const st = Math.floor(Math.random() * ids.length); yp.cuePlaylist(ids, st); setTimeout(() => { yp.setShuffle(shuf); yp.setLoop(true); if (yWant) { yp.playVideo(); yWant = false; } }, 400); },
+      onStateChange: e => { if (e.data === 1) { setPlay(true); setNow(); } else if (e.data === 2 || e.data === 0) setPlay(false); },
+      onError: () => yp.nextVideo()
+    } });
+  };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true; document.body.appendChild(s);
+}
+function openRadio(play) { loadYT(); rpanel.classList.add('on'); if (play) { if (yp && yp.playVideo) yp.playVideo(); else yWant = true; } }
+radio.addEventListener('click', e => { e.preventDefault(); const open = !rpanel.classList.contains('on'); if (open) openRadio(true); else rpanel.classList.remove('on'); });
+rfab.addEventListener('click', e => { e.preventDefault(); if (!rpanel.classList.contains('on')) openRadio(true); else if (yp) (yOn ? yp.pauseVideo() : yp.playVideo()); });
+$('#rplay').addEventListener('click', () => { if (!yp) return openRadio(true); yOn ? yp.pauseVideo() : yp.playVideo(); });
+$('#rnext').addEventListener('click', () => yp && yp.nextVideo());
+$('#rprev').addEventListener('click', () => yp && yp.previousVideo());
+$('#rshuf').classList.add('on');
+$('#rshuf').addEventListener('click', () => { shuf = !shuf; $('#rshuf').classList.toggle('on', shuf); yp && yp.setShuffle(shuf); });
 document.getElementById('rclose').addEventListener('click', () => rpanel.classList.remove('on'));
