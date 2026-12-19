@@ -17,7 +17,7 @@ if (cur && matchMedia('(hover:hover)').matches) {
 }
 
 /* reveal + split */
-$$('.split').forEach(el => { el.innerHTML = el.innerHTML.split(/(<br>| )/).map(t => t === ' ' ? ' ' : t === '<br>' ? '<br>' : `<span class="w"><span>${t}</span></span>`).join(''); });
+$$('.split').forEach(el => { const out = []; const W = (h) => `<span class="w"><span>${h}</span></span>`; el.childNodes.forEach(nd => { if (nd.nodeType === 3) nd.textContent.split(/(\s+)/).forEach(t => { if (t) out.push(/^\s+$/.test(t) ? ' ' : W(t)); }); else if (nd.nodeName === 'BR') out.push('<br>'); else if (nd.nodeType === 1) nd.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { out.push(' '); return; } const c = nd.cloneNode(false); c.textContent = t; out.push(W(c.outerHTML)); }); }); el.innerHTML = out.join(''); });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 $$('.rv,.split,.case').forEach(el => io.observe(el));
 
@@ -160,4 +160,56 @@ if (fm) {
   $('#fmp').addEventListener('click', () => yp && yp.previousVideo());
 }
 $$('a[href^="https://wa.me"]').forEach(a => a.addEventListener('click', () => track('whatsapp_click')));
+})();
+
+/* diagnóstico de marca en 60 segundos */
+(() => {
+  const g = document.getElementById('dgame'); if (!g) return;
+  const track = (n, p) => { try { window.dataLayer && dataLayer.push({ event: n, ...p }); } catch (e) { } };
+  const PIL = { e: ['Estrategia', 'consultoria-de-marca', 'Consultoría de marca y negocio'], i: ['Identidad', 'branding', 'Branding y framework de marca'], w: ['Web', 'paginas-web', 'Páginas web y UX/UI'], a: ['Automatización', 'automatizaciones', 'Automatizaciones e IA aplicada'], c: ['Contenido', 'produccion-audiovisual', 'Producción audiovisual'], g: ['Growth', 'growth-y-pauta', 'Growth, pauta y redes'] };
+  const Q = [
+    ['e', '¿Puedes explicar en una frase por qué te eligen a ti y no a la competencia?'],
+    ['i', '¿Tu logo, colores y tipografías se ven iguales en todos lados?'],
+    ['w', '¿Tu web carga rápido en el celular y lleva a WhatsApp o a comprar en un toque?'],
+    ['a', '¿Respondes a un cliente nuevo en menos de cinco minutos, incluso de noche?'],
+    ['c', '¿Publicas contenido propio, con buena calidad, al menos cada semana?'],
+    ['g', '¿Sabes cuánto te cuesta conseguir un cliente y cuánto te deja?'],
+    ['a', '¿Tienes una base de datos de clientes que usas para que vuelvan?'],
+    ['i', '¿Tu marca se ve al nivel de lo que cobras?']
+  ];
+  const body = document.getElementById('dbody'), prog = document.getElementById('dprog'), ring = document.getElementById('dring'), secEl = document.getElementById('dsec'), ptsEl = document.getElementById('dpts');
+  let i = 0, ans = [], pts = 0, left = 60, tm = null, done = false, lock = false;
+  const C = 119.4;
+  prog.innerHTML = Q.map(() => '<i></i>').join('');
+  const tick = () => { left--; secEl.textContent = left; ring.style.strokeDashoffset = C * (1 - left / 60); g.classList.toggle('hurry', left <= 10); if (left <= 0) end(true); };
+  function start() { i = 0; ans = []; pts = 0; left = 60; done = false; ptsEl.textContent = 0; secEl.textContent = 60; ring.style.strokeDashoffset = 0; g.classList.remove('hurry'); [...prog.children].forEach(x => x.className = ''); clearInterval(tm); tm = setInterval(tick, 1000); ask(); track('diag_start', {}); }
+  function ask() {
+    const [p, t] = Q[i]; lock = false;
+    body.innerHTML = `<div class="dq"><span class="k">${String(i + 1).padStart(2, '0')} / ${String(Q.length).padStart(2, '0')} · ${PIL[p][0]}</span><h3>${t}</h3><div class="dans"><button data-v="2">Sí, totalmente <small>1</small></button><button data-v="1">A medias <small>2</small></button><button data-v="0">Todavía no <small>3</small></button></div></div>`;
+    body.querySelectorAll('.dans button').forEach(b => b.addEventListener('click', () => pick(+b.dataset.v, b)));
+  }
+  function pick(v, b) {
+    if (lock || done) return; lock = true; b?.classList.add('pick');
+    ans.push(v); const bonus = v === 2 ? (left > 40 ? 15 : 10) : v === 1 ? 5 : 0; pts += bonus; ptsEl.textContent = pts;
+    prog.children[i].className = v === 2 ? 'y' : v === 1 ? 'm' : 'n';
+    if (bonus) { const s = document.createElement('span'); s.className = 'dpop'; s.textContent = '+' + bonus; body.appendChild(s); }
+    setTimeout(() => { i++; if (i >= Q.length) end(false); else ask(); }, 380);
+  }
+  function end(timeout) {
+    if (done) return; done = true; clearInterval(tm);
+    while (ans.length < Q.length) ans.push(0);
+    const per = {}; Q.forEach(([p], k) => { per[p] = per[p] || [0, 0]; per[p][0] += ans[k]; per[p][1] += 2; });
+    const score = Math.round(ans.reduce((a, b) => a + b, 0) / (Q.length * 2) * 100);
+    const rows = Object.keys(per).map(k => [k, Math.round(per[k][0] / per[k][1] * 100)]).sort((a, b) => a[1] - b[1]);
+    const weak = rows.filter(r => r[1] < 100).slice(0, 2).map(r => r[0]);
+    const lvl = score < 40 ? ['Marca en obra negra', 'Hay buen material, pero hoy tu marca está dejando ventas sobre la mesa. La buena noticia: lo primero que se arregla es lo que más se nota.'] : score < 75 ? ['Marca en construcción', 'Tienes bases sólidas y algunos huecos que cuestan clientes todos los días. Con dos o tres ajustes bien elegidos, el salto se siente rápido.'] : ['Marca lista para escalar', 'Tu marca está en forma. El siguiente paso es acelerar: más alcance, más automatización y contenido que trabaje por ti.'];
+    const first = PIL[weak[0] || 'g'];
+    body.innerHTML = `<div class="dres"><span class="k" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)">${timeout ? 'Se acabó el tiempo · ' : ''}Salud de tu marca</span><div class="sc"><b>${score}</b><span>/ 100 · ${pts} puntos</span></div><h3>${lvl[0]}</h3><p>${lvl[1]}</p><div class="dbars">${rows.slice().sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><span>${PIL[k][0]}</span><i><em style="--v:${v / 100}"></em></i><span>${v}%</span></div>`).join('')}</div>${weak.length ? `<div class="drec">${weak.map(k => `<a href="/servicios/${PIL[k][1]}">Mejorar ${PIL[k][0].toLowerCase()} →</a>`).join('')}</div>` : ''}<div class="dcta"><a class="btn" href="#cotizar" id="dq">Cotizar con mi diagnóstico</a><button class="btn ghost" id="dagain">Jugar otra vez</button></div></div>`;
+    requestAnimationFrame(() => setTimeout(() => body.querySelectorAll('.dbars em').forEach(e => e.style.transform = `scaleX(${e.style.getPropertyValue('--v')})`), 60));
+    document.getElementById('dq').addEventListener('click', e => { e.preventDefault(); track('diag_quote', { score }); if (window.openQuote) { openQuote(first[2]); const ta = document.querySelector('#q textarea[name=msg]'); if (ta && !ta.value) ta.value = `Hice el diagnóstico de marca: ${score}/100 (${lvl[0]}). Lo más débil: ${weak.map(k => PIL[k][0].toLowerCase()).join(' y ') || 'nada, quiero escalar'}.`; } else location.href = `https://wa.me/573019388158?text=${encodeURIComponent('Hola Creatives FULL House, hice el diagnóstico de marca: ' + score + '/100. Quiero ayuda con ' + first[2] + '.')}`; });
+    document.getElementById('dagain').addEventListener('click', start);
+    track('diag_end', { score, timeout });
+  }
+  document.getElementById('dgo').addEventListener('click', start);
+  addEventListener('keydown', e => { if (done || !tm || lock || !body.querySelector('.dans')) return; const r = g.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const m = { '1': 2, '2': 1, '3': 0 }[e.key]; if (m != null) pick(m, body.querySelector(`.dans button[data-v="${m}"]`)); });
 })();
