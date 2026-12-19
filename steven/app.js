@@ -51,10 +51,10 @@ const REELS = [
 ];
 
 const DIGI = [
-  { t: 'Portal La Villa Mall', d: 'Una casa con cinco mundos en un solo recorrido: restaurantes, club, bonos, eventos y experiencias, con reserva para cualquier restaurante desde el portal.', u: 'villadelprado.co', m: 'web_villa_1', s: 'web_villa_2', mods: ['Portal', 'Reservas', 'Club', 'Eventos', 'Bonos'] },
-  { t: 'Kizuna · Asian Nikkei', d: 'Web de marca, carta digital, reservas, links y un panel de operación para el host. Una web que también trabaja en el salón.', u: 'kizuna · web + carta + reservas', m: 'web_kizuna_1', s: 'web_kizuna_2', mods: ['Web', 'Carta digital', 'Reservas', 'Links', 'Panel host'] },
-  { t: 'Amalín Arte & Cocina', d: 'La web del restaurante con su carta y una sección de eventos para cotizar desde el primer clic, sobre el mismo sistema de Kizuna.', u: 'amalín · arte & cocina', m: 'web_amalin_1', s: 'web_amalin_2', mods: ['Web', 'Carta digital', 'Eventos', 'Reservas'] },
-  { t: 'Carta digital Amalín', d: 'Carta digital del Coffee Boutique: buscador, secciones por momento del día y llamado al mesero desde la mesa.', u: 'amalín coffee · carta digital', m: 'web_amalin_carta', s: 'web_amalin_1', mods: ['Carta digital', 'Buscador', 'Llamar mesero'] },
+  { t: 'Portal La Villa Mall', d: 'Una casa con cinco mundos en un solo recorrido: restaurantes, club, bonos, eventos y experiencias, con reserva para cualquier restaurante desde el portal.', u: 'lavillamall.com', v: 'web_live_villa', href: 'https://lavillamall.com/', mods: ['Portal', 'Reservas', 'Club', 'Eventos', 'Bonos'] },
+  { t: 'Kizuna · Asian Nikkei', d: 'Web de marca, carta digital, reservas, links y un panel de operación para el host. Una web que también trabaja en el salón.', u: 'kizunaasiannikkei.com', v: 'web_live_kizuna', sv: 'carta_live_kizuna', href: 'https://kizunaasiannikkei.com/', mods: ['Web', 'Carta digital', 'Reservas', 'Links', 'Panel host'] },
+  { t: 'Amalín Arte & Cocina', d: 'La web del restaurante con su carta y una sección de eventos para cotizar desde el primer clic, sobre el mismo sistema de Kizuna.', u: 'amalinarteycocina.com', v: 'web_live_amalin', sv: 'carta_live_amalin', href: 'https://amalinarteycocina.com/', mods: ['Web', 'Carta digital', 'Eventos', 'Reservas'] },
+  { t: 'Carta digital Amalín', d: 'Carta digital del Coffee Boutique: buscador, secciones por momento del día y llamado al mesero desde la mesa.', u: 'amalincoffee.com/menu', live: 'https://amalincoffee.com/menu/', href: 'https://amalincoffee.com/menu/', mods: ['Carta digital', 'Buscador', 'Llamar mesero'] },
   { t: 'Sistema de gestión La Villa', d: 'La operación de toda la casa en una sola herramienta: ingreso por área y por restaurante, KPIs del día, tareas, reservas, compras e inventario. Yo definí la estructura, el flujo de trabajo y la experiencia de usuario.', u: 'gestión · la villa', os: true, mods: ['Operación', 'Marketing', 'Finanzas', 'Por restaurante', 'KPIs'] }
 ];
 const OSHTML = `<div class="os"><aside><div class="lg">LA VILLA · OS</div><a class="on">Operación</a><a>Marketing</a><a>Finanzas</a><a>Compras</a><a>Inventarios</a><a>Reservas</a><a>Personal</a><a>Capacitaciones</a></aside><main><div class="tabs" id="osTabs"><b class="on">Toda la casa</b><b>Marfil</b><b>Enzo</b><b>Kizuna</b><b>Amalín</b></div><div class="kpis" id="osKpis"></div><div class="board"><div class="col"><h5>Por hacer</h5><div class="tk">Montaje evento corporativo · 80 pax<span>Kizuna · viernes</span></div><div class="tk b">Pedido de proteínas semana 52<span>Compras</span></div><div class="tk g">Capacitación servicio de vinos<span>Marfil · equipo de sala</span></div></div><div class="col"><h5>En curso</h5><div class="tk">Campaña Navidad en la Terraza<span>Marketing · Enzo</span></div><div class="tk b">Conteo de inventario de barra<span>Amalín</span></div></div><div class="col"><h5>Listo</h5><div class="tk g">Carta digital actualizada<span>Kizuna</span></div><div class="tk g">Horarios de diciembre aprobados<span>Personal</span></div></div></div></main><div class="note">Concepto UX · datos de ejemplo</div></div>`;
@@ -90,8 +90,15 @@ const ytFrame = id => `<iframe src="https://www.youtube-nocookie.com/embed/${id}
 $('#track').innerHTML = REELS.map((r, i) => `<div class="reel${r[0].startsWith('yt:') ? ' wide' : ''}" data-i="${i}" data-cursor="Ver con sonido"><span class="tag mono">${pad(i + 1)}</span>${r[0].startsWith('yt:') ? `<img src="${YTI(r[0].slice(3))}" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="${r[1]}" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="play">▶</span>` : `<video muted loop playsinline preload="none" poster="${M}${r[0]}_poster.jpg" src="${M}${r[0]}.mp4"></video>`}<span class="snd mono">♪ Sonido</span><div class="cap"><span class="mono">${r[1]}</span><b>${r[2]}</b></div></div>`).join('');
 $('#steps').innerHTML = DIGI.map((s, i) => `<div class="step"><span class="mono">${pad(i + 1)} / ${pad(DIGI.length)}</span><b>${s.t}</b><p>${s.d}</p><div class="mods">${s.mods.map(m => `<span>${m}</span>`).join('')}</div></div>`).join('');
 $('#dots').innerHTML = DIGI.map(() => '<i></i>').join('');
-$('#wview').innerHTML = DIGI.map(s => s.os ? OSHTML : `<img src="${M}${s.m}.jpg" alt="${s.t}" loading="lazy">`).join('');
-$('#sview').innerHTML = DIGI.map((s, i) => s.os ? '' : `<img data-i="${i}" src="${M}${s.s}.jpg" alt="" loading="lazy">`).join('');
+$('#wview').innerHTML = DIGI.map(s => s.os ? OSHTML : s.live ? `<div class="lvw"><iframe data-src="${s.live}" title="${s.t}"></iframe></div>` : `<video data-src="${M}${s.v}.mp4" poster="${M}${s.v}_poster.jpg" muted loop playsinline preload="none"></video>`).join('');
+$('#sview').innerHTML = DIGI.map((s, i) => s.sv ? `<video data-i="${i}" data-src="${M}${s.sv}.mp4" poster="${M}${s.sv}_poster.jpg" muted loop playsinline preload="none"></video>` : '').join('');
+function digiFit() { $$('#wview .lvw iframe').forEach(f => { const w = f.parentElement.clientWidth || 800; const k = w / 1280; f.style.transform = `scale(${k})`; f.style.height = (f.parentElement.clientHeight / k) + 'px'; }); }
+addEventListener('resize', digiFit);
+function digiMedia(i) {
+  const vw = [...$('#wview').children];
+  vw.forEach((el, j) => { const md = el.tagName === 'VIDEO' ? el : el.querySelector('iframe'); if (!md) return; if (j === i && md.dataset.src && !md.src) { md.src = md.dataset.src; if (md.tagName === 'IFRAME') digiFit(); } if (md.tagName === 'VIDEO') { j === i ? md.play().catch(() => { }) : md.pause(); } });
+  $$('#sview video').forEach(v => { const on = +v.dataset.i === i; v.classList.toggle('on', on); if (on) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => { }); } else v.pause(); });
+}
 { const kp = $('#osKpis'), tb = [...$('#osTabs').children]; let oi = 0; const paint = () => { kp.innerHTML = OSK[oi].map(k => `<div class="kpi"><small>${k[0]}</small><strong>${k[1]}</strong><em>${k[2]}</em></div>`).join(''); tb.forEach((t, j) => t.classList.toggle('on', j === oi)); }; paint(); tb.forEach((t, j) => t.addEventListener('click', e => { e.stopPropagation(); oi = j; paint(); })); setInterval(() => { if (DIGI[digiI]?.os) { oi = (oi + 1) % OSK.length; paint(); } }, 2600); }
 $('#brows').innerHTML = BRANDS.map((b, i) => `<div class="brow" data-i="${i}"><span class="mono">${pad(i + 1)}</span><b>${b.n} <span class="it" style="font-size:.45em">${b.s}</span></b><p>${b.d}</p></div>`).join('');
 $('#trows').innerHTML = TRAY.map(t => `<div class="trow"><span class="mono">${t[0]}</span><b>${t[1]}</b><span>${t[2]}</span><span class="mono">${t[3]}</span></div>`).join('');
@@ -398,7 +405,7 @@ addEventListener('click', e => {
   openCase(hovered);
 });
 
-$('#win').addEventListener('click', () => { const d = DIGI[Math.max(0, digiI)]; if (d.os) return; openLb(`<div style="display:grid;gap:18px;max-height:88vh;overflow:auto;width:min(94vw,1300px)"><img src="${M}${d.m}.jpg" style="width:100%;height:auto;border-radius:10px"><img src="${M}${d.s}.jpg" style="width:100%;height:auto;border-radius:10px"></div>`, d.t); });
+$('#win').addEventListener('click', e => { const d = DIGI[Math.max(0, digiI)]; if (d.os || d.live) return; openLb(`<div style="display:grid;gap:16px;justify-items:center;width:min(94vw,1300px)"><video src="${M}${d.v}.mp4" autoplay muted loop playsinline controls style="width:100%;max-height:78vh;border-radius:10px;background:#000"></video><a href="${d.href}" target="_blank" rel="noopener" class="mono" style="color:#f1ece2;border:1px solid rgba(241,236,226,.4);border-radius:99px;padding:12px 20px;text-decoration:none">Abrir sitio real ↗</a></div>`, d.t + ' · recorrido real'); });
 /* ---------- cartas: libro ---------- */
 let bk = null;
 function openBook(id, start) {
@@ -592,10 +599,10 @@ function frame(now) {
       const p = prog('digital'), e = ease(clamp(p / .12)), i = Math.min(DIGI.length - 1, Math.floor(clamp((p - .06) / .92) * DIGI.length));
       win.style.transform = `translate3d(${mouse.sx * -8}px,${(1 - e) * 80 + mouse.sy * -6}px,0) scale(${.9 + .1 * e})`;
       win.style.opacity = e;
-      const so = DIGI[Math.max(0, digiI)]?.os ? 0 : e;
+      const so = DIGI[Math.max(0, digiI)]?.sv ? e : 0;
       side.style.transform = `translate3d(${mouse.sx * 14 + (1 - e) * 60}px,${(1 - e) * 140 + Math.sin(T * .9) * 6}px,0)`;
       side.style.opacity = so;
-      if (i !== digiI) { digiI = i; const d = DIGI[i]; digiSteps.forEach((s, j) => s.classList.toggle('on', j === i)); digiDots.forEach((s, j) => s.classList.toggle('on', j === i)); winViews.forEach((s, j) => s.classList.toggle('on', j === i)); $$('#sview img').forEach(im => im.classList.toggle('on', im.dataset.i == i)); $('#wurl').textContent = d.u; win.classList.toggle('os-on', !!d.os); }
+      if (i !== digiI) { digiI = i; const d = DIGI[i]; digiSteps.forEach((s, j) => s.classList.toggle('on', j === i)); digiDots.forEach((s, j) => s.classList.toggle('on', j === i)); winViews.forEach((s, j) => s.classList.toggle('on', j === i)); digiMedia(i); $('#wurl').textContent = d.u; win.classList.toggle('os-on', !!d.os); win.classList.toggle('live-on', !!d.live); }
     }
   }
   requestAnimationFrame(frame);

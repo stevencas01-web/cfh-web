@@ -275,11 +275,15 @@ body.in #rfab{opacity:1;pointer-events:auto}
 .win .view>*{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
 .win .view>.on{clip-path:inset(0 0 0 0)}
 .win .view img{object-fit:cover;object-position:top}
-.side{position:absolute;right:-3%;bottom:-6%;width:38%;border-radius:10px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px #333;background:#111;will-change:transform;pointer-events:none}
+.side{position:absolute;right:-2%;bottom:-8%;width:19%;border-radius:22px;border:5px solid #1b1b1b;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px #333;background:#111;will-change:transform;pointer-events:none}
 .side .bar{height:20px;background:#1d1d1d;display:flex;gap:5px;align-items:center;padding:0 9px}.side .bar i{width:6px;height:6px;border-radius:50%;background:#444}
-.side .sv{position:relative;aspect-ratio:1456/718}
-.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s}
-.side img.on{opacity:1}
+.side .sv{position:relative;aspect-ratio:390/760}
+.side .bar{display:none!important}
+.side video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s}
+.side video.on{opacity:1}
+.win .view video{object-fit:cover;object-position:top}
+.win .lvw{background:#fff}.win .lvw iframe{position:absolute;top:0;left:0;width:1280px;border:0;transform-origin:0 0;clip-path:none}
+.win.live-on{cursor:default}.win.live-on .zoomhint{display:none}
 .win.os-on .zoomhint{display:none}.win.os-on{cursor:default}
 .zoomhint{position:absolute;left:16px;bottom:14px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(10,10,10,.75);color:#f2ede4;padding:8px 10px;border-radius:99px;pointer-events:none}
 /* sistema de gestión (concepto) */
@@ -314,7 +318,7 @@ body.in #rfab{opacity:1;pointer-events:auto}
       <div class="dots" id="dots"></div>
     </div>
     <div class="stage">
-      <div class="win" id="win" data-cursor="Ver grande"><div class="bar"><i></i><i></i><i></i><div class="url mono" id="wurl"></div></div><div class="view" id="wview"></div><span class="zoomhint">Toca para ver grande</span></div>
+      <div class="win" id="win" data-cursor="Ver grande"><div class="bar"><i></i><i></i><i></i><div class="url mono" id="wurl"></div></div><div class="view" id="wview"></div><span class="zoomhint">Recorrido real · toca para ver grande</span></div>
       <div class="side" id="side"><div class="bar"><i></i><i></i><i></i></div><div class="sv" id="sview"></div></div>
     </div>
   </div>
@@ -535,6 +539,6 @@ body.in #rfab{opacity:1;pointer-events:auto}
 <div id="lb" aria-hidden="true" data-lenis-prevent><button class="x mono" id="lbx">Cerrar ✕</button><div class="in" id="lbin"></div><div class="c mono" id="lbc"></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="app.js?v=20261219d"></script>
+<script type="module" src="app.js?v=20261219e"></script>
 </body>
 </html>
