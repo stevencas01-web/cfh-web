@@ -259,7 +259,7 @@ k = open('/home/claude/cfhsite/repo/index.html').read()
 k = k.replace('src="img/', 'src="/img/').replace('content="img/', 'content="/img/').replace("url(img/", "url(/img/").replace('href="img/', 'href="/img/').replace('poster="img/', 'poster="/img/')
 if 'rel="canonical"' not in k: k = k.replace('</title>', '</title><link rel="canonical" href="https://creativesfullhouse.com/kit/">', 1)
 write('/kit/index.html', k)
-urls = ['/', '/web-en-7-dias/', '/kit/', '/steven/', '/kit-mesa-llena/', '/blog/', '/blog/branding-vs-logo/'] + [f'/servicios/{s["slug"]}' for s in SV]
+urls = ['/', '/web-en-7-dias/', '/kit/', '/steven/', '/kit-mesa-llena/', '/blog/', '/blog/branding-vs-logo/', '/agencia-de-branding-bogota/'] + [f'/servicios/{s["slug"]}' for s in SV]
 write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>{"1.0" if u == "/" else "0.8"}</priority></url>' for u in urls) + '</urlset>\n')
 write('/robots.txt', f'User-agent: *\nAllow: /\nDisallow: /_src/\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 llm = f'''# Creatives FULL House
