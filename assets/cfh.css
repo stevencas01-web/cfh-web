@@ -283,3 +283,13 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;margin-top:50px;
 .dcta .ghost{padding:13px 18px}
 @media(max-width:860px){.dg{grid-template-columns:1fr}.dgame{min-height:440px;padding:18px;border-radius:22px}.dprog i{width:10px}.dbars div{grid-template-columns:92px 1fr 32px}}
 @media(max-width:860px){footer .g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .g>:first-child{grid-column:1/-1}footer .g a{overflow-wrap:anywhere}}
+
+/* Estandar CFH 19 dic: fondo plano, sin resplandor ni particulas, acentos en Poppins */
+.nav .fm{display:none!important}
+.hero .glow,#pcv{display:none}
+.eyebrow i{box-shadow:none}
+.it{font-family:var(--sans);font-style:normal;font-weight:800;letter-spacing:inherit}
+.hero .meta{left:88px}
+.wa{width:48px;height:48px;left:16px;bottom:24px}
+.wa svg{width:24px;height:24px}
+@media(min-width:981px){.burger{display:none}}
