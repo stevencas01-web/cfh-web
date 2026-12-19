@@ -429,7 +429,7 @@ nav.top{top:40px}
 @media(max-width:600px){.kitbar{font-size:12.5px;gap:8px}.kitbar .lg{display:none}}
 </style>
 </head>
-<body>
+<body data-vc="kit_restaurantes">
 <style>
 #cfhIntro{position:fixed;inset:0;z-index:2147483000}
 #cfhIntro .h{position:absolute;left:0;right:0;height:50.5%;background:#0a0a0b;transition:transform 1s cubic-bezier(.77,0,.18,1)}
@@ -1065,5 +1065,6 @@ if(pres){const svg=pres.querySelector('svg');const cs=[...svg.querySelectorAll('
 if(!H){const io=new IntersectionObserver(en=>en.forEach(e=>e.target.classList.toggle('fx-lit',e.isIntersecting)),{rootMargin:'-40% 0px -40% 0px'});document.querySelectorAll('.pc,.case,.step').forEach(el=>io.observe(el))}
 })();
 </script>
+<script src="/assets/medicion.js?v=20261219d" defer></script>
 </body>
 </html>
