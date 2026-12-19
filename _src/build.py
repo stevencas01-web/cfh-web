@@ -259,7 +259,7 @@ k = open('/home/claude/cfhsite/repo/index.html').read()
 k = k.replace('src="img/', 'src="/img/').replace('content="img/', 'content="/img/').replace("url(img/", "url(/img/").replace('href="img/', 'href="/img/').replace('poster="img/', 'poster="/img/')
 if 'rel="canonical"' not in k: k = k.replace('</title>', '</title><link rel="canonical" href="https://creativesfullhouse.com/kit/">', 1)
 write('/kit/index.html', k)
-urls = ['/', '/web-en-7-dias/', '/kit/', '/steven/', '/kit-mesa-llena/', '/blog/', '/blog/branding-vs-logo/', '/agencia-de-branding-bogota/', '/paginas-web-para-restaurantes-mexico/'] + [f'/servicios/{s["slug"]}' for s in SV]
+urls = ['/', '/web-en-7-dias/', '/kit/', '/steven/', '/kit-mesa-llena/', '/blog/', '/blog/branding-vs-logo/', '/agencia-de-branding-bogota/', '/paginas-web-para-restaurantes-mexico/', '/consultoria-de-marca-miami/'] + [f'/servicios/{s["slug"]}' for s in SV]
 write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>{"1.0" if u == "/" else "0.8"}</priority></url>' for u in urls) + '</urlset>\n')
 write('/robots.txt', f'User-agent: *\nAllow: /\nDisallow: /_src/\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 llm = f'''# Creatives FULL House
@@ -278,6 +278,7 @@ Framework de marca en 6 fases: Descubrir, Definir, Expresar, Codificar, Activar 
 - [Página web en 7 días]({SITE}/web-en-7-dias/): página web para cualquier negocio con identidad visual, WhatsApp y reservas, en 7 días, por US$200 o COP 1.000.000.
 - [Agencia de branding en Bogotá]({SITE}/agencia-de-branding-bogota/): branding con método de 6 fases (estrategia, identidad visual, manual y lanzamiento) para empresas de Bogotá y Colombia, a cotizar.
 - [Páginas web para restaurantes en México]({SITE}/paginas-web-para-restaurantes-mexico/): página web con menú digital QR, reservas y pedidos por WhatsApp para restaurantes en México, desde US$200; Plan FULL House US$479 y Premium US$989.
+- [Consultoría de marca en Miami en español](https://creativesfullhouse.com/consultoria-de-marca-miami/): diagnóstico, posicionamiento, mensajes en español e inglés y plan de crecimiento de 90 días para empresas latinas en Miami, a cotizar.
 
 ## Clientes y proyectos
 Trading Solutions (Miami), Velotti, Mayor, Mosaic, Cocora, Hex Fest, Cuervo, ÖZÜ Essential Beauty, Cultus Coffee, Sir Fausto, Ministerio de Transporte de Colombia (Congreso Nacional y Premio Nacional de Periodismo de Seguridad Vial).
