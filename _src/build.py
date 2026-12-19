@@ -4,7 +4,7 @@ SITE = 'https://creativesfullhouse.com'
 WA = '573019388158'
 TODAY = datetime.date.today().isoformat()
 RADIO = json.load(open('/home/claude/radio.json'))
-V = '20261219b'
+V = '20261219c'
 M = '/steven/'
 
 COUNTRIES = ['Colombia', 'México', 'España', 'Argentina', 'Chile', 'Perú', 'Ecuador', 'Venezuela', 'Uruguay', 'Paraguay', 'Bolivia', 'Panamá', 'Costa Rica', 'Guatemala', 'Honduras', 'El Salvador', 'Nicaragua', 'República Dominicana', 'Puerto Rico', 'Estados Unidos']
