@@ -159,7 +159,6 @@ if (fm) {
   $('#fmn').addEventListener('click', () => yp && yp.nextVideo());
   $('#fmp').addEventListener('click', () => yp && yp.previousVideo());
 }
-$$('a[href^="https://wa.me"]').forEach(a => a.addEventListener('click', () => track('whatsapp_click')));
 })();
 
 /* diagnóstico de marca en 60 segundos */
