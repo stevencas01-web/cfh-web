@@ -135,7 +135,7 @@ body.in #rfab{opacity:1;pointer-events:auto}
   <nav><a href="#reels">Producción</a><a href="#work">Proyectos</a><a href="#digital">Digital</a><a href="#cartas">Cartas</a><a href="#espacios">Espacios</a><a href="#marcas">Marcas</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav>
   <div class="r"><button id="radio" class="mono" aria-label="Radio Steven" data-cursor="Radio"><i></i><i></i><i></i><i></i>Radio</button><span class="dot"></span>Disponible · BOG <span id="clock">00:00:00</span></div>
 </header>
-<div id="rpanel" aria-label="Radio"><div class="rh mono"><span><span class="rdot"></span>Steven Radio · Collective</span><button id="rclose" aria-label="Cerrar">×</button></div><div class="rvid"><div id="ytRadio"></div></div><div class="rnow"><b id="rtit">Toca play</b><span class="mono" id="rart">119 canciones · selección de Steven</span></div><div class="rctl"><button id="rprev" aria-label="Anterior">⏮</button><button id="rplay" aria-label="Play">▶</button><button id="rnext" aria-label="Siguiente">⏭</button><button id="rshuf" class="mono" aria-label="Aleatorio">Aleatorio</button></div></div>
+<div id="rpanel" aria-label="Radio"><div class="rh mono"><span><span class="rdot"></span>Steven Radio · Collective</span><button id="rclose" aria-label="Cerrar">×</button></div><div class="rvid"><div id="ytRadio"></div></div><div class="rnow"><b id="rtit">Toca play</b><span class="mono" id="rart">118 canciones · selección de Steven</span></div><div class="rctl"><button id="rprev" aria-label="Anterior">⏮</button><button id="rplay" aria-label="Play">▶</button><button id="rnext" aria-label="Siguiente">⏭</button><button id="rshuf" class="mono" aria-label="Aleatorio">Aleatorio</button></div></div>
 <button id="rfab" class="mono" aria-label="Escuchar la radio de Steven" data-cursor="Radio"><span class="eq"><i></i><i></i><i></i><i></i></span><span>Radio Steven<em id="rfabt">Toca para escuchar</em></span></button>
 
 <main>
@@ -245,7 +245,7 @@ body.in #rfab{opacity:1;pointer-events:auto}
     <div class="whead"><h2>Proyectos</h2><div class="tog mono"><button class="on" data-v="tower">Torre 3D</button><button data-v="list">Lista</button></div></div>
     <div id="xy" class="mono">X 000 · Y 000</div>
     <div id="hud"><div class="mono" id="hnum">01 / 22</div><div><div class="nm" id="hnm">Cocora</div><div class="meta mono" id="hmeta">Rebranding</div></div><button class="open mono" id="hopen" data-cursor="Abrir">Ver proyecto ↗</button></div>
-    <div id="wlist"></div>
+    <div id="wlist" data-lenis-prevent></div>
   </div>
 </section>
 <div id="peek"></div>
@@ -467,6 +467,19 @@ body.in #rfab{opacity:1;pointer-events:auto}
 @media(max-width:760px){#case .meta{grid-template-columns:1fr 1fr}.vg{grid-template-columns:1fr 1fr}.hg{grid-template-columns:1fr}}
 #lb{position:fixed;inset:0;z-index:75;background:rgba(5,5,5,.94);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 #lb.on{opacity:1;visibility:visible}
+#case .ba{position:relative;max-width:880px;margin-left:auto!important;margin-right:auto!important;border-radius:12px;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y;margin:0 0 18px;background:#1f1f1f}
+#case .ba img{display:block;width:100%;height:auto;pointer-events:none}
+#case .ba .bef{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+#case .ba .bef img{width:100%;height:100%;object-fit:cover}
+#case .ba .hdl{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--acc);transform:translateX(-1px)}
+#case .ba .hdl i{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--acc);color:#0a0a0a;display:grid;place-items:center;font-style:normal;font-size:20px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#case .ba .l,#case .ba .r{position:absolute;top:16px;padding:7px 11px;border-radius:99px;background:rgba(10,10,10,.75);color:#fff}
+#case .ba .l{left:16px}#case .ba .r{right:16px}
+#case .bagrid{max-width:880px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+#case .bagrid figure{margin:0;position:relative}
+#case .bagrid img{width:100%;border-radius:10px;display:block}
+#case .bagrid figcaption{position:absolute;left:12px;bottom:10px;background:rgba(10,10,10,.75);padding:5px 9px;border-radius:99px}
+@media(max-width:700px){#case .bagrid{grid-template-columns:1fr}}
 .book{width:min(92vw,1240px);height:min(86vh,960px);display:grid;grid-template-rows:auto 1fr auto;gap:14px;color:var(--ink)}
 .bhead{display:flex;justify-content:space-between;align-items:end;gap:20px}
 .bhead b{display:block;font:400 clamp(26px,3.4vw,46px)/.9 var(--disp);text-transform:uppercase;margin-top:6px}
@@ -491,13 +504,13 @@ body.in #rfab{opacity:1;pointer-events:auto}
 #lb .x{position:absolute;top:18px;right:22px;border:1px solid var(--ink);border-radius:99px;padding:10px 16px;min-height:40px}
 #lb .c{position:absolute;left:22px;bottom:20px}
 </style>
-<div id="case" aria-hidden="true">
+<div id="case" aria-hidden="true" data-lenis-prevent>
   <div class="bar mono"><span id="cnum">01 / 22</span><button id="cclose" class="mono">Cerrar ✕</button></div>
   <div class="w" id="cw"></div>
 </div>
-<div id="lb" aria-hidden="true"><button class="x mono" id="lbx">Cerrar ✕</button><div class="in" id="lbin"></div><div class="c mono" id="lbc"></div></div>
+<div id="lb" aria-hidden="true" data-lenis-prevent><button class="x mono" id="lbx">Cerrar ✕</button><div class="in" id="lbin"></div><div class="c mono" id="lbc"></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="app.js?v=20261219a"></script>
+<script type="module" src="app.js?v=20261219c"></script>
 </body>
 </html>
