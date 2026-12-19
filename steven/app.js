@@ -65,12 +65,13 @@ const BOOKS = {"marfil": {"n": "Marfil Steak House", "sub": "Carta de cocina", "
 const CARTAS = [['marfil', 0], ['kizc', 0], ['amac', 0], ['enzo', 0], ['enzo', 4], ['amab', 0], ['kizb', 0], ['amac', 7]];
 
 const BRANDS = [
-  { n: 'Marfil', s: 'Steak House', d: 'Rebranding total desde Colmillo: un steakhouse que no se anuncia, aparece.', bg: '#2b1f19', ink: '#efe3d3', im: ['lv_21', 'lv_23', 'lv_29'] },
-  { n: 'Amalín', s: 'Coffee Boutique', d: 'El café que la ciudad no sabía que necesitaba: brutalista y cálido al mismo tiempo.', bg: '#17553a', ink: '#f3efe6', im: ['lv_32', 'lv_37', 'web_amalin_carta'] },
-  { n: 'Enzo', s: 'Terraza', d: 'Una terraza siciliana en Barranquilla. Arquetipo, campañas y producciones.', bg: '#0e3a93', ink: '#ffffff', im: ['lv_40', 'lv_45', 'lv_46'] },
-  { n: 'Amalín', s: 'Arte & Cocina', d: 'El orgullo del Caribe convertido en experiencia gastronómica.', bg: '#2c5846', ink: '#f2ecdf', im: ['lv_50', 'lv_52', 'lv_55'] },
-  { n: 'Kizuna', s: 'Asian Nikkei', d: 'El árbol del cerezo, el sol rojo y la ola: cocina nikkei y coctelería de autor.', bg: '#a3191f', ink: '#fff4ec', im: ['lv_58', 'lv_60', 'web_kizuna_1'] },
-  { n: 'La Villa', s: 'Mall', d: 'La casa que lo contiene todo: señalética, portal web y marca paraguas.', bg: '#f2b705', ink: '#0a0a0a', im: ['lv_01', 'web_villa_1', 'lv_12'] }
+  { n: 'Dirección', s: 'creativa', d: 'Concepto, guion, arte y set. Del brief a la pieza final, con criterio de marca en cada plano.', bg: '#ff4a1c', ink: '#0a0a0a', im: ['fausto_1', 'revolver_2', 'cocora_2'] },
+  { n: 'Brand', s: 'management', d: 'Benchmark, posicionamiento, arquitectura de marca y portafolio, gestionado con KPIs y presupuesto.', bg: '#f2b705', ink: '#0a0a0a', im: ['lv_01', 'lv_21', 'lv_58'] },
+  { n: 'Estrategia', s: 'y framework', d: 'Propósito, arquetipo, propuesta de valor y tono: el sistema que ordena cada decisión de marca.', bg: '#e9e4d8', ink: '#0a0a0a', im: ['cultus_antes', 'cultus_despues', 'mosaic_despues'] },
+  { n: 'Producción', s: 'audiovisual', d: 'Campañas, reels, lanzamientos y contenido en serie. Años de set en Telefe, MTV y marcas de moda.', bg: '#141414', ink: '#f1ece2', im: ['revolver_1', 'velotti_1', 'youth_1'] },
+  { n: 'UX/UI', s: 'y ecosistemas', d: 'Webs, cartas digitales, reservas y paneles de operación diseñados como un solo sistema.', bg: '#1a2350', ink: '#ffffff', im: ['web_kizuna_1', 'web_amalin_1', 'web_villa_1'] },
+  { n: 'Growth', s: 'y automatización con IA', d: 'Pauta, CRM y flujos con IA que convierten. Proyectos desde $20M COP con ROAS 1.8.', bg: '#0e7a52', ink: '#f3efe6', im: ['trading_1', 'hex_1', 'ozu_1'] },
+  { n: 'Liderazgo', s: 'de 10 a 50+ personas', d: 'Equipos creativos y de producción en lanzamientos de hasta $4.000M COP, en Colombia, Argentina, Panamá, Costa Rica y Uruguay.', bg: '#a3191f', ink: '#fff4ec', im: ['congreso_1', 'premio_1', 'mayor_1'] }
 ];
 
 const TRAY = [
@@ -751,4 +752,69 @@ document.getElementById('rclose').addEventListener('click', () => rpanel.classLi
       requestAnimationFrame(loop);
     }
   }
+}
+
+/* ---------- juego: arma la marca ---------- */
+{
+  const AR = [
+    { k: 'Rebelde', d: 'Rompe reglas', tg: 'Hecha para incomodar', sh: 'M-70 -70 L70 -70 L20 0 L70 70 L-70 70 L-20 0 Z', w: 'irreverente' },
+    { k: 'Creador', d: 'Inventa mundos', tg: 'Ideas que se pueden tocar', sh: 'M-80 0 A80 80 0 1 1 80 0 A80 80 0 1 1 -80 0 M-45 -45 L45 -45 L45 45 L-45 45 Z', w: 'imaginativa' },
+    { k: 'Sabio', d: 'Sabe y enseña', tg: 'Claridad antes que ruido', sh: 'M0 -85 L74 -42 L74 42 L0 85 L-74 42 L-74 -42 Z', w: 'confiable' },
+    { k: 'Explorador', d: 'Va más lejos', tg: 'Siempre un paso más allá', sh: 'M-90 70 L-20 -60 L20 10 L45 -25 L90 70 Z M30 -70 A14 14 0 1 1 30.1 -70', w: 'aventurera' },
+    { k: 'Amante', d: 'Enamora', tg: 'Para quedarse un rato más', sh: 'M-30 0 A45 45 0 1 1 -29.9 0 M30 0 A45 45 0 1 1 30.1 0', w: 'magnética' },
+    { k: 'Bufón', d: 'Hace reír', tg: 'La vida es mejor con chiste', sh: 'M0 -90 L22 -28 L88 -28 L35 10 L55 75 L0 36 L-55 75 L-35 10 L-88 -28 L-22 -28 Z', w: 'divertida' }
+  ];
+  const PA = [
+    { k: 'Brasa', c: ['#ff4a1c', '#0a0a0a', '#f1ece2'] },
+    { k: 'Bosque', c: ['#f3efe6', '#17553a', '#d9b26f'] },
+    { k: 'Medianoche', c: ['#9fb0ff', '#1a2350', '#ffffff'] },
+    { k: 'Neón', c: ['#c6ff3d', '#111111', '#ff4fd8'] }
+  ];
+  const TY = [
+    { k: 'Condensada', d: 'Grita fuerte', f: 'Anton, Impact, sans-serif', tt: 'uppercase', ls: '0' },
+    { k: 'Serif itálica', d: 'Elegante', f: 'Serif, Georgia, serif', st: 'italic', tt: 'none', ls: '0' },
+    { k: 'Mono', d: 'Técnica', f: 'Mono, ui-monospace, monospace', tt: 'uppercase', ls: '.04em' },
+    { k: 'Grotesca', d: 'Moderna', f: '"Inter Tight", system-ui, sans-serif', tt: 'none', ls: '-.04em', fw: 700 }
+  ];
+  const ops = $('#jops'), title = $('#jtitle'), stage = $('#jstage'), logo = $('#jlogo'), bn = $('#jbn'), tg = $('#jtg'), res = $('#jres'), nm = $('#jname');
+  let st = 0, pick = {};
+  const name = () => (nm.value.trim() || 'Tu marca');
+  const paintName = () => { bn.textContent = name(); };
+  nm.addEventListener('input', () => { paintName(); if (pick.a != null) drawLogo(false); if (st === 3) finish(false); });
+  function drawLogo(anim = true) {
+    const a = AR[pick.a ?? 0], p = PA[pick.p ?? 0], t = TY[pick.t ?? 3];
+    const ink = pick.p != null ? p.c[0] : '#f1ece2', bg = pick.p != null ? p.c[1] : '#0a0a0a';
+    const L = name()[0].toUpperCase();
+    logo.innerHTML = `<path d="${a.sh}" fill="none" stroke="${ink}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" class="${anim ? 'draw' : ''}"/>${pick.t != null || pick.p != null ? `<text x="0" y="${t.f.startsWith('Anton') ? 26 : 20}" text-anchor="middle" font-size="${t.f.startsWith('Anton') ? 72 : 60}" fill="${ink}" style="font-family:${t.f};font-style:${t.st || 'normal'};font-weight:${t.fw || 400}">${L}</text>` : ''}`;
+    stage.style.background = bg; stage.style.color = pick.p != null ? p.c[2] : '#f1ece2';
+    bn.style.fontFamily = t.f; bn.style.fontStyle = t.st || 'normal'; bn.style.textTransform = t.tt; bn.style.letterSpacing = t.ls; bn.style.fontWeight = t.fw || 400;
+    tg.textContent = a.tg;
+  }
+  function burst() {
+    const c = PA[pick.p ?? 0].c, b = $('#jburst');
+    b.innerHTML = Array.from({ length: 26 }, (_, i) => { const an = i / 26 * Math.PI * 2, r = 120 + Math.random() * 140; return `<i style="background:${c[i % 3]};--x:${Math.cos(an) * r}px;--y:${Math.sin(an) * r}px;animation-delay:${Math.random() * .12}s"></i>`; }).join('');
+    stage.classList.remove('pop'); void stage.offsetWidth; stage.classList.add('pop');
+  }
+  function render() {
+    $('#jsn').textContent = st < 3 ? `${String(st + 1).padStart(2, '0')} / 03` : '¡Lista!';
+    $('#jsb').style.transform = `scaleX(${Math.min(1, st / 3)})`;
+    res.classList.toggle('on', st === 3); ops.style.display = st === 3 ? 'none' : ''; title.style.display = st === 3 ? 'none' : '';
+    if (st === 0) { title.textContent = '¿Qué personalidad tiene?'; ops.innerHTML = AR.map((a, i) => `<button data-i="${i}"><b>${a.k}</b><small>${a.d}</small></button>`).join(''); }
+    if (st === 1) { title.textContent = '¿Con qué colores se viste?'; ops.innerHTML = PA.map((p, i) => `<button data-i="${i}"><span class="sw">${p.c.map(c => `<i style="background:${c}"></i>`).join('')}</span><b>${p.k}</b></button>`).join(''); }
+    if (st === 2) { title.textContent = '¿Cómo habla?'; ops.innerHTML = TY.map((t, i) => `<button data-i="${i}"><span class="ty" style="font-family:${t.f};font-style:${t.st || 'normal'};font-weight:${t.fw || 400}">Aa</span><b>${t.k}</b><small>${t.d}</small></button>`).join(''); }
+    [...ops.children].forEach(b => {
+      b.addEventListener('click', () => { const i = +b.dataset.i; if (st === 0) pick.a = i; else if (st === 1) pick.p = i; else pick.t = i; st++; drawLogo(st === 1); if (st === 3) { burst(); finish(true); } render(); if (innerWidth < 861 && st < 3) stage.scrollIntoView({ block: 'nearest' }); });
+      b.addEventListener('mouseenter', () => { if (TOUCH) return; const i = +b.dataset.i, keep = { ...pick }; if (st === 0) pick.a = i; else if (st === 1) pick.p = i; else pick.t = i; drawLogo(false); pick = keep; });
+    });
+    ops.onmouseleave = () => { if (pick.a != null) drawLogo(false); };
+  }
+  function finish() {
+    const a = AR[pick.a], p = PA[pick.p], t = TY[pick.t];
+    $('#jsc').innerHTML = [a.k, p.k, t.k].map(x => `<span>${x}</span>`).join('');
+    $('#jtxt').textContent = `${name()} nació ${a.w}, con paleta ${p.k.toLowerCase()} y voz ${t.d.toLowerCase()}. Así arranca un primer taller de marca: ahora falta la estrategia que la haga vender.`;
+    const msg = `Hola Steven, jugué "Arma la marca" en tu portafolio. Mi marca: ${name()} (arquetipo ${a.k}, paleta ${p.k}, tipografía ${t.k}). Quiero hacerla real, ¿hablamos?`;
+    $('#jwa').href = 'https://wa.me/573019388158?text=' + encodeURIComponent(msg);
+  }
+  $('#jagain').addEventListener('click', () => { st = 0; pick = {}; stage.style.background = ''; stage.style.color = ''; logo.innerHTML = ''; tg.textContent = 'Elige un arquetipo para empezar'; bn.removeAttribute('style'); paintName(); render(); });
+  render();
 }

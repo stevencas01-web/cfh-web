@@ -132,7 +132,7 @@ body.in #rfab{opacity:1;pointer-events:auto}
 </style>
 <header id="top" class="mono">
   <a href="#hero" style="text-decoration:none">Steven Castro</a>
-  <nav><a href="#reels">Producción</a><a href="#work">Proyectos</a><a href="#digital">Digital</a><a href="#cartas">Cartas</a><a href="#espacios">Espacios</a><a href="#marcas">Marcas</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav>
+  <nav><a href="#reels">Producción</a><a href="#work">Proyectos</a><a href="#digital">Digital</a><a href="#cartas">Cartas</a><a href="#espacios">Espacios</a><a href="#marcas">Talentos</a><a href="#juego">Juego</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav>
   <div class="r"><button id="radio" class="mono" aria-label="Radio Steven" data-cursor="Radio"><i></i><i></i><i></i><i></i>Radio</button><span class="dot"></span>Disponible · BOG <span id="clock">00:00:00</span></div>
 </header>
 <div id="rpanel" aria-label="Radio"><div class="rh mono"><span><span class="rdot"></span>Steven Radio · Collective</span><button id="rclose" aria-label="Cerrar">×</button></div><div class="rvid"><div id="ytRadio"></div></div><div class="rnow"><b id="rtit">Toca play</b><span class="mono" id="rart">118 canciones · selección de Steven</span></div><div class="rctl"><button id="rprev" aria-label="Anterior">⏮</button><button id="rplay" aria-label="Play">▶</button><button id="rnext" aria-label="Siguiente">⏭</button><button id="rshuf" class="mono" aria-label="Aleatorio">Aleatorio</button></div></div>
@@ -418,10 +418,10 @@ body.in #rfab{opacity:1;pointer-events:auto}
 .brow p{margin:0;max-width:40ch;font-size:15px}
 #bpeek{position:fixed;left:0;top:0;width:min(34vw,420px);aspect-ratio:16/10;z-index:30;pointer-events:none;border-radius:8px;overflow:hidden;opacity:0;transition:opacity .3s;transform:translate(-50%,-50%) rotate(-4deg)}
 #bpeek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.brow{grid-template-columns:40px 1fr}.brow p{grid-column:2}}
+@media(max-width:760px){.brow{grid-template-columns:40px 1fr}.brow p{grid-column:2}#marcas .lab{flex-direction:column}#marcas .lab .mono{text-align:left!important}}
 </style>
 <section id="marcas">
-  <div class="lab"><h2>Una casa,<br>seis mundos</h2><div class="mono" style="max-width:34ch;text-align:right">Brand management de La Villa: arquitectura de marca, identidad y lanzamientos de un grupo gastronómico y su mall. Pasa el cursor por cada marca.</div></div>
+  <div class="lab"><h2>Lo que<br>sé hacer</h2><div class="mono" style="max-width:36ch;text-align:right">Más de diez años construyendo marcas en Colombia, Argentina, Panamá, Costa Rica y Uruguay. Siete capacidades, un mismo criterio. Pasa el cursor o toca cada una.</div></div>
   <div id="brows"></div>
 </section>
 <div id="bpeek"></div>
@@ -465,6 +465,68 @@ body.in #rfab{opacity:1;pointer-events:auto}
     <div class="chips mono" id="chips"></div>
   </div>
   <div class="marq"><div id="marq"></div></div>
+</section>
+
+<style>
+#juego{position:relative;z-index:2;padding:16vh 22px;background:#f1ece2;color:#0a0a0a;overflow:hidden}
+#juego .jh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+#juego h2{margin:0;font:400 clamp(54px,9vw,150px)/.82 var(--disp);text-transform:uppercase}
+#juego .jh p{margin:0;max-width:38ch;color:#4a463f}
+.jg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.jq{display:flex;flex-direction:column;gap:16px;min-height:430px}
+.jstep{font:11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;display:flex;gap:8px;align-items:center}
+.jstep i{flex:1;height:2px;background:#d9d2c4;position:relative;overflow:hidden}
+.jstep i b{position:absolute;inset:0;background:#0a0a0a;transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.jq h3{margin:0;font:400 clamp(30px,3.6vw,54px)/.95 var(--disp);text-transform:uppercase}
+.jops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jops button{all:unset;cursor:pointer;border:1.5px solid #0a0a0a;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;transition:background .25s,color .25s,transform .25s;min-height:44px}
+.jops button:hover{transform:translateY(-3px)}
+.jops button:active{transform:scale(.97)}
+.jops button b{font:600 17px/1.1 "Inter Tight",sans-serif}
+.jops button small{font-size:12.5px;opacity:.7}
+.jops .sw{display:flex;gap:4px;margin-bottom:4px}.jops .sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.jops .ty{font-size:30px;line-height:1}
+.jname{display:flex;gap:10px;align-items:center;border-bottom:1.5px solid #0a0a0a;padding:6px 0}
+.jname input{all:unset;flex:1;font:600 22px/1.2 "Inter Tight",sans-serif;min-width:0}
+.jname span{font:11px var(--mono);text-transform:uppercase;opacity:.6}
+.jstage{position:relative;border-radius:22px;background:#0a0a0a;color:#f1ece2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:34px 24px;min-height:430px;overflow:hidden;transition:background .6s,color .6s}
+.jstage svg{width:min(62%,260px);height:auto;overflow:visible}
+.jstage .bn{font-size:clamp(34px,4.6vw,64px);line-height:.95;text-align:center;transition:opacity .4s,transform .6s cubic-bezier(.2,.7,.2,1);word-break:break-word}
+.jstage .tg{font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;opacity:.75;text-align:center;max-width:34ch}
+.jstage .hint{position:absolute;top:16px;left:18px;font:11px var(--mono);text-transform:uppercase;opacity:.55}
+.jstage .burst{position:absolute;inset:0;pointer-events:none}
+.jstage .burst i{position:absolute;left:50%;top:45%;width:10px;height:10px;border-radius:50%;opacity:0}
+.jstage.pop .burst i{animation:jb 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes jb{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.4)}}
+.jstage .draw{stroke-dasharray:900;stroke-dashoffset:900;animation:jd 1.4s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes jd{to{stroke-dashoffset:0}}
+.jres{display:none;flex-direction:column;gap:14px}
+.jres.on{display:flex}
+.jres .sc{display:flex;gap:10px;flex-wrap:wrap}
+.jres .sc span{font:11px var(--mono);text-transform:uppercase;border:1px solid #0a0a0a;border-radius:99px;padding:7px 11px}
+.jres p{margin:0;font-size:17px;max-width:44ch}
+.jcta{display:flex;gap:10px;flex-wrap:wrap}
+.jcta a,.jcta button{all:unset;cursor:pointer;font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:14px 18px;border-radius:99px;border:1.5px solid #0a0a0a;min-height:16px}
+.jcta a{background:#0a0a0a;color:#f1ece2}
+.jcta a:hover{background:var(--acc);border-color:var(--acc);color:#0a0a0a}
+@media(max-width:860px){.jg{grid-template-columns:1fr}.jstage{order:-1;min-height:250px;position:sticky;top:88px;z-index:3;padding:22px}.jstage svg{width:120px}.jq{min-height:0}}
+</style>
+<section id="juego">
+  <div class="jh"><h2>Arma<br>la marca</h2><p class="mono">Un juego de 30 segundos. Elige arquetipo, paleta y tipografía y mira nacer tu marca, como en un primer taller conmigo.</p></div>
+  <div class="jg">
+    <div class="jq">
+      <div class="jstep"><span id="jsn">01 / 03</span><i><b id="jsb"></b></i></div>
+      <div class="jname"><span>Nombre</span><input id="jname" maxlength="18" placeholder="Tu marca" aria-label="Nombre de tu marca"></div>
+      <h3 id="jtitle">¿Qué personalidad tiene?</h3>
+      <div class="jops" id="jops"></div>
+      <div class="jres" id="jres">
+        <div class="sc" id="jsc"></div>
+        <p id="jtxt"></p>
+        <div class="jcta"><a id="jwa" href="#" target="_blank" rel="noopener" data-cursor="WhatsApp">Hagámosla real ↗</a><button id="jagain">Jugar otra vez</button></div>
+      </div>
+    </div>
+    <div class="jstage" id="jstage"><span class="hint">Tu marca en vivo</span><div class="burst" id="jburst"></div><svg id="jlogo" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div class="bn" id="jbn">Tu marca</div><div class="tg" id="jtg">Elige un arquetipo para empezar</div></div>
+  </div>
 </section>
 
 <style>
@@ -553,6 +615,6 @@ body.in #rfab{opacity:1;pointer-events:auto}
 <div id="lb" aria-hidden="true" data-lenis-prevent><button class="x mono" id="lbx">Cerrar ✕</button><div class="in" id="lbin"></div><div class="c mono" id="lbc"></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="app.js?v=20261219f"></script>
+<script type="module" src="app.js?v=20261219h"></script>
 </body>
 </html>
