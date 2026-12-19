@@ -4,7 +4,7 @@ SITE = 'https://creativesfullhouse.com'
 WA = '573019388158'
 TODAY = datetime.date.today().isoformat()
 RADIO = json.load(open('/home/claude/radio.json'))
-V = '20261219d'
+V = '20261219e'
 M = '/steven/'
 
 COUNTRIES = ['Colombia', 'México', 'España', 'Argentina', 'Chile', 'Perú', 'Ecuador', 'Venezuela', 'Uruguay', 'Paraguay', 'Bolivia', 'Panamá', 'Costa Rica', 'Guatemala', 'Honduras', 'El Salvador', 'Nicaragua', 'República Dominicana', 'Puerto Rico', 'Estados Unidos']
@@ -106,7 +106,7 @@ def head(title, desc, path, ld, extra_kw=''):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.ico?v=2"><link rel="alternate" hreflang="es" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/cfh.css?v={V}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>'''
@@ -183,8 +183,7 @@ def home():
     mq = ''.join(f'<span>{w}</span><span><b>✦</b></span>' for w in ['Branding', 'Consultoría', 'Páginas web', 'UX/UI', 'Automatizaciones', 'Ecosistemas digitales', 'Producción audiovisual', 'Pauta digital', 'Growth'] * 2)
     body = f'''{nav()}
 <main>
-<section class="hero"><canvas id="pcv" data-words="FULL HOUSE|BRANDING|WEB + UX|AUTOMATIZA|CONTENIDO|GROWTH"></canvas><div class="glow"></div>
-<div class="copy"><span class="eyebrow"><i></i>Agencia creativa · Bogotá · LATAM · USA</span>
+<section class="hero"><div class="copy"><span class="eyebrow"><i></i>Bogotá · LATAM · USA</span>
 <h1 style="margin-top:22px">Construimos marcas<br>que <span class="it acc">venden.</span></h1>
 <p class="lead">Consultoría, branding, páginas web, automatizaciones, ecosistemas digitales, producción audiovisual y pauta. Todo bajo una misma casa, con una sola obsesión: que tu marca crezca.</p>
 <div class="ctas"><a class="btn" href="#cotizar" data-quote="">Cotiza tu proyecto {ICON_AR}</a><a class="btn ghost" href="#servicios">Ver servicios</a></div></div>
