@@ -165,7 +165,7 @@ if (fm) {
 (() => {
   const g = document.getElementById('dgame'); if (!g) return;
   const track = (n, p) => { try { window.dataLayer && dataLayer.push({ event: n, ...p }); } catch (e) { } };
-  const PIL = { e: ['Estrategia', 'consultoria-de-marca', 'Consultoría de marca y negocio'], i: ['Identidad', 'branding', 'Branding y framework de marca'], w: ['Web', 'paginas-web', 'Páginas web y UX/UI'], a: ['Automatización', 'automatizaciones', 'Automatizaciones e IA aplicada'], c: ['Contenido', 'produccion-audiovisual', 'Producción audiovisual'], g: ['Growth', 'growth-y-pauta', 'Growth, pauta y redes'] };
+  const PIL = { e: ['Estrategia', 'consultoria-de-marca', 'Consultoría de marca y negocio'], i: ['Identidad', 'branding', 'Branding y framework de marca'], w: ['Web', 'paginas-web', 'Páginas web y UX/UI'], a: ['Automatización', 'automatizaciones', 'Respuesta y seguimiento por WhatsApp'], c: ['Contenido', 'produccion-audiovisual', 'Producción audiovisual'], g: ['Growth', 'growth-y-pauta', 'Growth, pauta y redes'] };
   const Q = [
     ['e', '¿Puedes explicar en una frase por qué te eligen a ti y no a la competencia?'],
     ['i', '¿Tu logo, colores y tipografías se ven iguales en todos lados?'],
