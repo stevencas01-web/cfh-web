@@ -293,3 +293,27 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;margin-top:50px;
 .wa{width:48px;height:48px;left:16px;bottom:24px}
 .wa svg{width:24px;height:24px}
 @media(min-width:981px){.burger{display:none}}
+
+/* Revisión del director 19 dic 7:05 p. m.: WhatsApp a la derecha, método en una columna y scroll nativo en celular, cinta y tarjetas legibles */
+.wa{left:auto;right:16px;bottom:16px}
+.hero .meta{left:24px;right:80px}
+.hero p,.hero p.lead{text-wrap:pretty}
+@media(max-width:760px){
+  .method{height:auto}
+  .method .stk{position:static;height:auto;overflow:visible;display:block;padding:96px 0 40px}
+  .method .head{flex-direction:column;align-items:flex-start;gap:16px}
+  .method .head>*{width:100%}
+  .method .head p{max-width:none!important;width:100%}
+  .method .rail{flex-direction:column;gap:14px;padding:0 24px;transform:none!important;will-change:auto}
+  .phase{flex:none;width:100%;height:auto;min-height:0;gap:22px;padding:24px}
+  .phase .num{font-size:72px}
+  .phase h3{font-size:32px}
+  .method .prog{display:none}
+  .case .cap{position:static;background:#0a0a0a;padding:14px 16px 16px}
+  .case img,.case video{filter:none}
+}
+@media(max-width:600px){
+  .hero .meta{justify-content:flex-start;right:80px}
+  .hero .meta span+span{display:none}
+  .hero .meta span{white-space:nowrap}
+}

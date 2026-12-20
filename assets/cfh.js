@@ -83,7 +83,7 @@ if (sp) {
 
 /* method horizontal scroll */
 const m = $('.method');
-if (m) {
+if (m && !matchMedia('(max-width:760px)').matches) {
   const rail = $('.rail', m), bar = $('.prog i', m);
   const upd = () => { const r = m.getBoundingClientRect(), tot = m.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / tot)), max = rail.scrollWidth - innerWidth + 48; rail.style.transform = `translate3d(${-p * max}px,0,0)`; bar.style.width = p * 100 + '%'; };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
