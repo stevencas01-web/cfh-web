@@ -175,6 +175,15 @@ HOME_FAQ = [
 
 def faq_html(items):
     return '<div class="faq">' + ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in items) + '</div>'
+def wh(f):
+    """width y height reales de una imagen de /steven/ (evita saltos de scroll)."""
+    try:
+        from PIL import Image
+        with Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'steven', f)) as im:
+            return f' width="{im.size[0]}" height="{im.size[1]}"'
+    except Exception:
+        return ''
+
 def faq_ld(items):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
 
@@ -242,7 +251,7 @@ def service(s):
     st = ''.join(f'<div class="rv"><h3>{a}</h3><p>{b}</p></div>' for a, b in s["steps"])
     rel = ''.join(f'<a href="/servicios/{o["slug"]}"><b>{o["name"]}</b><span>{o["tags"][0]} · {o["tags"][1]} · {o["tags"][2]}</span></a>' for o in [x for x in SV if x is not s][:3])
     gal_imgs = {'consultoria-de-marca': ['mayor_1.jpg', 'congreso_1.jpg', 'trading_1.jpg'], 'branding': ['velotti_1.jpg', 'ozu_1.jpg', 'cuervo_1.jpg'], 'paginas-web': ['web_amalin_1.jpg', 'web_kizuna_1.jpg', 'web_villa_1.jpg'], 'automatizaciones': ['web_kizuna_2.jpg', 'web_amalin_carta.jpg', 'web_villa_2.jpg'], 'ecosistemas-digitales': ['web_villa_1.jpg', 'web_kizuna_1.jpg', 'web_amalin_carta.jpg'], 'produccion-audiovisual': ['fausto_3.jpg', 'cocora_3.jpg', 'hex_1.jpg'], 'growth-y-pauta': ['trading_1.jpg', 'cultus_1.jpg', 'velotti_3.jpg']}[s["slug"]]
-    gal = ''.join(f'<img src="{M}{g}" alt="{esc(s["name"])} · Creatives FULL House" loading="lazy">' for g in gal_imgs)
+    gal = ''.join(f'<img src="{M}{g}"{wh(g)} alt="{esc(s["name"])} · Creatives FULL House" loading="lazy">' for g in gal_imgs)
     extra = '<p style="margin-top:18px"><a class="btn ghost" href="/kit/">Ver planes para restaurantes →</a></p>' if s["slug"] == 'ecosistemas-digitales' else ''
     body = f'''{nav()}
 <main><section class="sp-hero"><div class="orb"></div><div class="wrap"><div class="bc"><a href="/">Inicio</a> / <a href="/#servicios">Servicios</a> / {s["name"]}</div>
