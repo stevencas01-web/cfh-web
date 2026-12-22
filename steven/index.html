@@ -12,7 +12,7 @@
 @font-face{font-family:Serif;src:url(fonts/serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 :root{color-scheme:dark;--bg:#0a0a0a;--ink:#f1ece2;--mute:#8e887e;--acc:#ff4a1c;--line:rgba(241,236,226,.16);--disp:Anton,Impact,"Arial Narrow",sans-serif;--mono:Mono,ui-monospace,Menlo,monospace;--serif:Serif,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
+html{background:var(--bg);overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 img,video{display:block;max-width:100%}
@@ -87,7 +87,7 @@ body.locked{overflow:hidden}
 #top .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:6px;animation:bl 1.6s infinite}
 @keyframes bl{50%{opacity:.25}}
 @media(max-width:860px){#top{grid-template-columns:1fr 1fr}#top nav{display:none}}
-#cfhhome{position:fixed;left:14px;bottom:14px;z-index:60;background:#0a0a0a;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:9px 14px;font:600 12px/1 Poppins,system-ui,sans-serif;text-decoration:none}@media(min-width:861px){#cfhhome{display:none}}
+#cfhhome{position:fixed;right:12px;bottom:12px;transition:opacity .4s;z-index:60;background:#0a0a0a;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:9px 14px;font:600 12px/1 Poppins,system-ui,sans-serif;text-decoration:none}@media(min-width:861px){#cfhhome{display:none}}body:not(.in) #cfhhome{opacity:0;pointer-events:none}
 #radio{all:unset;cursor:pointer;display:inline-flex;align-items:flex-end;gap:2px;margin-right:16px;padding:5px 11px 5px 9px;border:1px solid currentColor;border-radius:99px;font:inherit;line-height:1;vertical-align:middle;transition:background .3s,color .3s}
 #radio i{display:block;width:2px;height:4px;background:currentColor;border-radius:1px;transform-origin:bottom}
 #radio i:nth-of-type(4){margin-right:7px}
@@ -131,7 +131,7 @@ body.in #rfab{opacity:1;pointer-events:auto}
 @media(max-width:860px){#radio{margin-right:8px;padding:5px 9px}#rpanel{top:52px;right:12px}}
 
 </style>
-<a id="cfhhome" href="/">← Creatives FULL House</a>
+<a id="cfhhome" href="/" aria-label="Volver a Creatives FULL House">← Inicio CFH</a>
 <header id="top" class="mono">
   <a href="#hero" style="text-decoration:none">Steven Castro</a>
   <nav><a href="/">← Creatives FULL House</a><a href="/servicios/ecosistemas-digitales">Ecosistemas digitales</a><a href="#reels">Producción</a><a href="#work">Proyectos</a><a href="#digital">Digital</a><a href="#cartas">Cartas</a><a href="#espacios">Espacios</a><a href="#marcas">Talentos</a><a href="#juego">Juego</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav>
@@ -420,7 +420,7 @@ body.in #rfab{opacity:1;pointer-events:auto}
 .brow p{margin:0;max-width:40ch;font-size:15px}
 #bpeek{position:fixed;left:0;top:0;width:min(34vw,420px);aspect-ratio:16/10;z-index:30;pointer-events:none;border-radius:8px;overflow:hidden;opacity:0;transition:opacity .3s;transform:translate(-50%,-50%) rotate(-4deg)}
 #bpeek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.brow{grid-template-columns:40px 1fr}.brow p{grid-column:2}#marcas .lab{flex-direction:column}#marcas .lab .mono{text-align:left!important}}
+@media(max-width:760px){.brow{grid-template-columns:40px minmax(0,1fr)}.brow b{white-space:normal;font-size:clamp(34px,10.5vw,52px);overflow-wrap:anywhere}.brow b .it{display:block;margin-top:6px}body #contact .mail{font-size:clamp(18px,5.6vw,26px);overflow-wrap:anywhere}body #contact .big{font-size:clamp(56px,19vw,120px)}.brow p{grid-column:2}#marcas .lab{flex-direction:column}#marcas .lab .mono{text-align:left!important}}
 </style>
 <section id="marcas">
   <div class="lab"><h2>Lo que<br>sé hacer</h2><div class="mono" style="max-width:36ch;text-align:right">Más de diez años construyendo marcas en Colombia, Argentina, Panamá, Costa Rica y Uruguay. Siete capacidades, un mismo criterio. Pasa el cursor o toca cada una.</div></div>
