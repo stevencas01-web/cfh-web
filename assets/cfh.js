@@ -1,7 +1,7 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const WA = '573019388158', MAIL = 'agency@creativesfullhouse.com';
+const WA = '573046140934', MAIL = 'agency@creativesfullhouse.com';
 const track = (n, p) => { try { window.dataLayer && dataLayer.push({ event: n, ...p }); } catch (e) {} };
 
 /* nav */
@@ -205,7 +205,7 @@ if (fm) {
     const first = PIL[weak[0] || 'g'];
     body.innerHTML = `<div class="dres"><span class="k" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)">${timeout ? 'Se acabó el tiempo · ' : ''}Salud de tu marca</span><div class="sc"><b>${score}</b><span>/ 100 · ${pts} puntos</span></div><h3>${lvl[0]}</h3><p>${lvl[1]}</p><div class="dbars">${rows.slice().sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><span>${PIL[k][0]}</span><i><em style="--v:${v / 100}"></em></i><span>${v}%</span></div>`).join('')}</div>${weak.length ? `<div class="drec">${weak.map(k => `<a href="/servicios/${PIL[k][1]}">Mejorar ${PIL[k][0].toLowerCase()} →</a>`).join('')}</div>` : ''}<div class="dcta"><a class="btn" href="#cotizar" id="dq">Cotizar con mi diagnóstico</a><button class="btn ghost" id="dagain">Jugar otra vez</button></div></div>`;
     requestAnimationFrame(() => setTimeout(() => body.querySelectorAll('.dbars em').forEach(e => e.style.transform = `scaleX(${e.style.getPropertyValue('--v')})`), 60));
-    document.getElementById('dq').addEventListener('click', e => { e.preventDefault(); track('diag_quote', { score }); if (window.openQuote) { openQuote(first[2]); const ta = document.querySelector('#q textarea[name=msg]'); if (ta && !ta.value) ta.value = `Hice el diagnóstico de marca: ${score}/100 (${lvl[0]}). Lo más débil: ${weak.map(k => PIL[k][0].toLowerCase()).join(' y ') || 'nada, quiero escalar'}.`; } else location.href = `https://wa.me/573019388158?text=${encodeURIComponent('Hola Creatives FULL House, hice el diagnóstico de marca: ' + score + '/100. Quiero ayuda con ' + first[2] + '.')}`; });
+    document.getElementById('dq').addEventListener('click', e => { e.preventDefault(); track('diag_quote', { score }); if (window.openQuote) { openQuote(first[2]); const ta = document.querySelector('#q textarea[name=msg]'); if (ta && !ta.value) ta.value = `Hice el diagnóstico de marca: ${score}/100 (${lvl[0]}). Lo más débil: ${weak.map(k => PIL[k][0].toLowerCase()).join(' y ') || 'nada, quiero escalar'}.`; } else location.href = `https://wa.me/573046140934?text=${encodeURIComponent('Hola Creatives FULL House, hice el diagnóstico de marca: ' + score + '/100. Quiero ayuda con ' + first[2] + '.')}`; });
     document.getElementById('dagain').addEventListener('click', start);
     track('diag_end', { score, timeout });
   }
