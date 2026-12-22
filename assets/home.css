@@ -30,3 +30,16 @@
 .band .t+.t{margin-top:10px}
 @media(max-width:760px){.hx .wall{grid-template-columns:repeat(3,1fr);inset:-6% -30%;opacity:.5}.hx .col:nth-child(4){display:none}.hx h1 .o{-webkit-text-stroke:1.2px #f3efe6}.hx .stats{gap:18px}}
 @media(prefers-reduced-motion:reduce){.hx .col,.hx .rot span{animation:none}}
+/* 22 dic tarde: devueltas del Director de Arte y secciones al nivel del hero */
+.hx .kick{white-space:nowrap;max-width:100%}
+@media(max-width:760px){.hx:after{background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.5) 30%,rgba(10,10,10,.94) 70%,#0a0a0a 100%)}.hx .wall{opacity:.42}.hx h1 .o{color:#f3efe6;-webkit-text-stroke:0}}
+@media(max-width:400px){.hx .kick{font-size:9.5px;letter-spacing:.08em;padding:8px 12px;gap:8px}}
+.cl{overflow:hidden;padding:34px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);margin:10px 0 70px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.clt{display:flex;width:max-content;align-items:center;gap:34px;padding-right:34px;animation:clx 48s linear infinite}
+.cl:hover .clt{animation-play-state:paused}
+.clt span{font:700 clamp(26px,3.4vw,52px)/1 Poppins,sans-serif;letter-spacing:-.04em;color:#f3efe6;white-space:nowrap;transition:color .3s}
+.clt span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.2px rgba(243,239,230,.6)}
+.clt span:hover{color:#ff6100;-webkit-text-stroke:0}
+.clt i{font-style:normal;color:#ff6100;font-size:18px}
+@keyframes clx{to{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){.clt{animation:none}}
