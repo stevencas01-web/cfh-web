@@ -1,7 +1,7 @@
 import json, os, shutil, html, datetime
 OUT = '/home/claude/cfhsite/out'
 SITE = 'https://creativesfullhouse.com'
-WA = '573019388158'
+WA = '573046140934'
 TODAY = datetime.date.today().isoformat()
 RADIO = json.load(open('/home/claude/radio.json'))
 V = '20261219e'
@@ -123,7 +123,7 @@ def head(title, desc, path, ld, extra_kw=''):
 def nav(prefix=''):
     return f'''<div id="cur"></div>
 <header class="nav"><a class="logo" href="/" aria-label="Creatives FULL House, inicio"><img src="/img/logo.png" alt="Creatives FULL House" width="110" height="22"></a>
-<nav class="links" aria-label="Principal"><a href="/#servicios">Servicios</a><a href="/#trabajos">Trabajos</a><a href="/diagnostico-de-marca/">Diagnóstico</a><a href="#contacto">Contacto</a></nav>
+<nav class="links" aria-label="Principal"><a href="/">Inicio</a><a href="/#servicios">Servicios</a><a href="/servicios/ecosistemas-digitales">Ecosistemas digitales</a><a href="/steven/">Director creativo</a><a href="/#trabajos">Trabajos</a><a href="/diagnostico-de-marca/">Diagnóstico</a></nav>
 <button class="fm" aria-label="Escuchar FULL House FM"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="t">FULL House FM</span></button>
 <a class="btn" href="#cotizar" data-quote="">Cotizar</a><button class="burger" aria-label="Menú">☰</button></header>'''
 
@@ -146,7 +146,7 @@ def footer():
     sl = ''.join(f'<a href="/servicios/{s["slug"]}">{s["name"]}</a>' for s in SV)
     return f'''<footer id="contacto"><div class="wrap"><div class="g"><div><img src="/img/logo.png" alt="Creatives FULL House" width="150" height="30" style="height:30px;width:auto;margin-bottom:18px"><p>Agencia y estudio creativo de branding, growth y producción audiovisual. Bogotá, con proyectos en Colombia, México, Panamá, Argentina, Ecuador, Costa Rica y Miami.</p></div>
 <div><h4>Servicios</h4>{sl}</div><div><h4>Casa</h4><a href="/">Inicio</a><a href="/diagnostico-de-marca/">Diagnóstico de marca</a><a href="/#trabajos">Trabajos</a><a href="/blog/">Blog</a><a href="/steven/">Steven Castro · director creativo</a><a href="/kit/">Kit digital para restaurantes</a><a href="/kit-mesa-llena/">Kit Mesa Llena</a></div>
-<div><h4>Contacto</h4><a href="mailto:agency@creativesfullhouse.com">agency@creativesfullhouse.com</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp +57 301 938 8158</a><a href="https://www.linkedin.com/company/creatives-full-house/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/creativesfullhouse/" target="_blank" rel="noopener">Instagram</a></div></div>
+<div><h4>Contacto</h4><a href="mailto:agency@creativesfullhouse.com">agency@creativesfullhouse.com</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp +57 304 614 0934</a><a href="https://www.linkedin.com/company/creatives-full-house/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/creativesfullhouse/" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="bot"><span>© {datetime.date.today().year} Creatives FULL House · Donde las grandes ideas habitan.</span><span>Bogotá, Colombia</span></div></div></footer>'''
 
 def scripts():
@@ -156,7 +156,7 @@ def scripts():
 </body></html>'''
 
 ORG = {"@type": ["Organization", "ProfessionalService"], "@id": SITE + "/#org", "name": "Creatives FULL House", "alternateName": ["CFH", "Creatives Full House agencia"], "url": SITE + "/", "logo": SITE + "/img/logo.png", "image": SITE + "/img/og-cfh.jpg",
-       "description": "Agencia y estudio creativo de branding, consultoría de marca, páginas web, automatizaciones, ecosistemas digitales, producción audiovisual y pauta digital.", "email": "agency@creativesfullhouse.com", "telephone": "+57 301 938 8158", "foundingDate": "2022",
+       "description": "Agencia y estudio creativo de branding, consultoría de marca, páginas web, automatizaciones, ecosistemas digitales, producción audiovisual y pauta digital.", "email": "agency@creativesfullhouse.com", "telephone": "+57 304 614 0934", "foundingDate": "2022",
        "address": {"@type": "PostalAddress", "streetAddress": "Calle 81 #11", "addressLocality": "Bogotá", "addressRegion": "Distrito Capital", "addressCountry": "CO"},
        "areaServed": [{"@type": "Country", "name": c} for c in COUNTRIES], "knowsLanguage": ["es", "en"],
        "founder": {"@type": "Person", "name": "Steven Castro", "jobTitle": "CEO & Creative Director", "url": SITE + "/steven/"},
@@ -305,7 +305,7 @@ Trading Solutions (Miami), Velotti, Mayor, Mosaic, Cocora, Hex Fest, Cuervo, ÖZ
 
 ## Contacto
 - Cotizador: {SITE}/#cotizar
-- WhatsApp: +57 301 938 8158
+- WhatsApp: +57 304 614 0934
 - Correo: agency@creativesfullhouse.com
 - LinkedIn: https://www.linkedin.com/company/creatives-full-house/
 
