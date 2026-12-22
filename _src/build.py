@@ -262,7 +262,8 @@ def write(p, c):
 
 shutil.rmtree(OUT, ignore_errors=True)
 write('/index.html', home())
-for s in SV: write(f'/servicios/{s["slug"]}.html', service(s))
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from eco_hero import eco_patch
+for s in SV: write(f'/servicios/{s["slug"]}.html', eco_patch(service(s)) if s['slug'] == 'ecosistemas-digitales' else service(s))
 shutil.copytree('/home/claude/cfhsite/assets', OUT + '/assets')
 # kit: old root moved
 k = open('/home/claude/cfhsite/repo/index.html').read()
