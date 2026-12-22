@@ -212,3 +212,15 @@ if (fm) {
   document.getElementById('dgo').addEventListener('click', start);
   addEventListener('keydown', e => { if (done || !tm || lock || !body.querySelector('.dans')) return; const r = g.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const m = { '1': 2, '2': 1, '3': 0 }[e.key]; if (m != null) pick(m, body.querySelector(`.dans button[data-v="${m}"]`)); });
 })();
+
+/* Botón flotante de WhatsApp: en celular se oculta mientras hay otro botón de WhatsApp o cotizador a la vista */
+(function () {
+  var wa = document.querySelector('a.wa'); if (!wa || !('IntersectionObserver' in window)) return;
+  var mq = matchMedia('(max-width:760px)'), seen = new Set();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+    wa.classList.toggle('off', mq.matches && seen.size > 0);
+  }, { rootMargin: '0px 0px -10px 0px' });
+  document.querySelectorAll('a[href*="wa.me"]:not(.wa), [data-quote]').forEach(function (el) { if (!el.closest('#q, nav, header, .nav, .menu, .mnav, footer')) io.observe(el); });
+  mq.addEventListener && mq.addEventListener('change', function () { wa.classList.toggle('off', mq.matches && seen.size > 0); });
+})();

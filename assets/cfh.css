@@ -320,3 +320,8 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;margin-top:50px;
 
 /* nav-cfh-2212 */
 @media(min-width:981px) and (max-width:1320px){.nav .fm{display:none!important}.nav .links a{padding:9px 10px}}
+
+/* Director de Arte 20 y 22 dic: el botón flotante de WhatsApp no tapa botones ni el pie */
+footer .bot{padding-right:76px}
+.wa{transition:transform .3s,opacity .3s}
+.wa.off{opacity:0;transform:scale(.6);pointer-events:none}
