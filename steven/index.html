@@ -87,6 +87,7 @@ body.locked{overflow:hidden}
 #top .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:6px;animation:bl 1.6s infinite}
 @keyframes bl{50%{opacity:.25}}
 @media(max-width:860px){#top{grid-template-columns:1fr 1fr}#top nav{display:none}}
+#cfhhome{position:fixed;left:14px;bottom:14px;z-index:60;background:#0a0a0a;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:9px 14px;font:600 12px/1 Poppins,system-ui,sans-serif;text-decoration:none}@media(min-width:861px){#cfhhome{display:none}}
 #radio{all:unset;cursor:pointer;display:inline-flex;align-items:flex-end;gap:2px;margin-right:16px;padding:5px 11px 5px 9px;border:1px solid currentColor;border-radius:99px;font:inherit;line-height:1;vertical-align:middle;transition:background .3s,color .3s}
 #radio i{display:block;width:2px;height:4px;background:currentColor;border-radius:1px;transform-origin:bottom}
 #radio i:nth-of-type(4){margin-right:7px}
@@ -130,9 +131,10 @@ body.in #rfab{opacity:1;pointer-events:auto}
 @media(max-width:860px){#radio{margin-right:8px;padding:5px 9px}#rpanel{top:52px;right:12px}}
 
 </style>
+<a id="cfhhome" href="/">← Creatives FULL House</a>
 <header id="top" class="mono">
   <a href="#hero" style="text-decoration:none">Steven Castro</a>
-  <nav><a href="#reels">Producción</a><a href="#work">Proyectos</a><a href="#digital">Digital</a><a href="#cartas">Cartas</a><a href="#espacios">Espacios</a><a href="#marcas">Talentos</a><a href="#juego">Juego</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav>
+  <nav><a href="/">← Creatives FULL House</a><a href="/servicios/ecosistemas-digitales">Ecosistemas digitales</a><a href="#reels">Producción</a><a href="#work">Proyectos</a><a href="#digital">Digital</a><a href="#cartas">Cartas</a><a href="#espacios">Espacios</a><a href="#marcas">Talentos</a><a href="#juego">Juego</a><a href="#about">Perfil</a><a href="#contact">Contacto</a></nav>
   <div class="r"><button id="radio" class="mono" aria-label="Radio Steven" data-cursor="Radio"><i></i><i></i><i></i><i></i>Radio</button><span class="dot"></span>Disponible · BOG <span id="clock">00:00:00</span></div>
 </header>
 <div id="rpanel" aria-label="Radio"><div class="rh mono"><span><span class="rdot"></span>Steven Radio · Collective</span><button id="rclose" aria-label="Cerrar">×</button></div><div class="rvid"><div id="ytRadio"></div></div><div class="rnow"><b id="rtit">Toca play</b><span class="mono" id="rart">118 canciones · selección de Steven</span></div><div class="rctl"><button id="rprev" aria-label="Anterior">⏮</button><button id="rplay" aria-label="Play">▶</button><button id="rnext" aria-label="Siguiente">⏭</button><button id="rshuf" class="mono" aria-label="Aleatorio">Aleatorio</button></div></div>
