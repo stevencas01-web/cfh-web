@@ -14,9 +14,9 @@ const pad = n => String(n).padStart(2, '0');
 /* ---------- content ---------- */
 // v: [file, 'v' vertical | 'h' horizontal, full version], i: images, cov: cover image
 const P = [
-  { n: 'Cocora', c: 'Cocora', r: 'Rebranding · Lanzamiento', p: 'Barranquilla', y: '2025', b: 'Rebranding integral y campaña de lanzamiento de la nueva línea corporal: posicionamiento, concepto, dirección de arte y dirección audiovisual de principio a fin.', v: [['cocora_a', 'v'], ['cocora_b', 'h']], i: ['cocora_3', 'cocora_1', 'cocora_2'], cov: 'cocora_3' },
-  { n: 'Hex Fest', c: 'Hex Fest', r: 'Lanzamiento · Campaña', p: 'Barranquilla', y: '2025', b: 'Concepto y campaña de lanzamiento del festival: narrativa, dirección de arte y piezas audiovisuales para redes y pauta.', v: [['hex_a', 'v'], ['hex_b', 'v']], i: ['hex_1'], cov: 'hex_1' },
-  { n: 'Trading Solutions', c: 'Trading Solutions', r: 'Rebranding · Comunicación', p: 'Miami', y: '2024', b: 'Rebranding y lanzamiento del nuevo dominio: concepto narrativo, nueva identidad visual y gestión de la comunicación interna y externa de la marca.', v: [['trading', 'v']], i: ['trading_1'], cov: 'trading_1' },
+  { n: 'Cocora', c: 'Cocora', r: 'Rebranding · Lanzamiento', p: 'Barranquilla', y: '2025', b: 'Rebranding integral y campaña de lanzamiento de la nueva línea corporal: posicionamiento, concepto, dirección de arte y dirección audiovisual de principio a fin.', v: [['cocora_a', 'v', 'cocora_a_full'], ['cocora_b', 'h', 'cocora_b_full']], i: ['cocora_3', 'cocora_1', 'cocora_2'], cov: 'cocora_3' },
+  { n: 'Hex Fest', c: 'Hex Fest', r: 'Lanzamiento · Campaña', p: 'Barranquilla', y: '2025', b: 'Concepto y campaña de lanzamiento del festival: narrativa, dirección de arte y piezas audiovisuales para redes y pauta.', v: [['hex_a', 'v', 'hex_full']], i: ['hex_1'], cov: 'hex_1' },
+  { n: 'Trading Solutions', c: 'Trading Solutions', r: 'Rebranding · Comunicación', p: 'Miami', y: '2024', b: 'Rebranding y lanzamiento del nuevo dominio: concepto narrativo, nueva identidad visual y gestión de la comunicación interna y externa de la marca.', v: [['trading', 'v', 'trading_full']], i: ['trading_1'], cov: 'trading_1' },
   { n: 'Escenario', c: 'Proyecto universitario', r: 'Concepto · Diseño de estudio', p: 'Bogotá', y: '2026', b: 'Concepto y diseño de un estudio de radio y streaming universitario: set al aire, laboratorio de clases, recorrido 3D, rider técnico, propuesta académica y dirección del proyecto.', v: [], i: ['esc_prod', 'esc_mesa', 'esc_set', 'esc_ext'], cov: 'esc_prod' },
   { n: 'Velotti', c: 'Velotti', r: 'Creación de marca · Identidad', p: '', y: '', b: 'Creación de marca: posicionamiento, identidad visual y sistema de aplicaciones digitales y físicas.', v: [], i: ['velotti_1', 'velotti_2', 'velotti_3'], cov: 'velotti_1' },
   { n: 'Mayor', c: 'Mayor', r: 'Creación de marca · Identidad', p: '', y: '', b: 'Creación de marca: concepto, identidad visual y sistema de papelería y aplicaciones.', v: [], i: ['mayor_1'], cov: 'mayor_1' },
@@ -44,10 +44,10 @@ const REELS = [
   ['enzo_mundial', 'Enzo Terraza', 'El Mundial en la Terraza', 'enzo_mundial_full'],
   ['enzo_italiana', 'Enzo Terraza', 'La Italiana · Burger Master', 'enzo_italiana_full'],
   ['yt:50mdejTssxs', 'Sir Fausto', 'Campaña audiovisual', 'yt:50mdejTssxs'],
-  ['cocora_a', 'Cocora', 'Lanzamiento línea corporal', 'cocora_a'],
-  ['hex_a', 'Hex Fest', 'Campaña de lanzamiento', 'hex_a'],
-  ['hex_b', 'Hex Fest', 'Pieza para redes', 'hex_b'],
-  ['trading', 'Trading Solutions', 'Rebranding', 'trading']
+  ['cocora_a', 'Cocora', 'Lanzamiento línea corporal', 'cocora_a_full'],
+  ['cocora_b', 'Cocora', 'Campaña de lanzamiento', 'cocora_b_full'],
+  ['hex_a', 'Hex Fest', 'Campaña de lanzamiento', 'hex_full'],
+  ['trading', 'Trading Solutions', 'Rebranding', 'trading_full']
 ];
 
 const DIGI = [
