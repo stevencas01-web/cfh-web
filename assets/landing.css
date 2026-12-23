@@ -37,3 +37,14 @@
 .bigcta .btn:hover{box-shadow:0 14px 40px rgba(0,0,0,.3)}
 @media(max-width:900px){.lx-cases{grid-template-columns:1fr 1fr}.lx-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.lx-cases,.lx-steps{grid-template-columns:1fr}.lx-case .tx b{font-size:21px}.lx-step .num{font-size:44px}.bigcta h2 .acc{-webkit-text-stroke:1.5px #0a0a0a}.lx-head h2 span{-webkit-text-stroke:1.1px #f3efe6}.lx-cream .lx-head h2 span{-webkit-text-stroke:1.1px #0a0a0a}}
+/* Hero con trabajo real (22 dic, pedido del Director de Arte) */
+.lx-hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,72px);align-items:center}
+.lx-hgrid h1{font-size:clamp(44px,6vw,92px);max-width:none}
+.lx-hfig{display:block;position:relative;border-radius:22px;overflow:hidden;background:#151515;border:1px solid rgba(255,255,255,.08);text-decoration:none;color:inherit;transform:rotate(1.5deg);transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.lx-hfig:hover{transform:rotate(0) translateY(-4px);border-color:#ff6100}
+.lx-hfig img{display:block;width:100%;height:auto}
+.lx-hfig .cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:14px 18px 16px;background:#151515;border-top:1px solid rgba(255,255,255,.06)}
+.lx-hfig .cap i{font:600 10px/1 Poppins,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#ff6100;width:100%}
+.lx-hfig .cap b{font:700 18px/1.1 Poppins,sans-serif;letter-spacing:-.02em;color:#f3efe6}
+.lx-hfig .cap em{font-style:normal;font-size:13px;color:#bdb7ad}
+@media (max-width:860px){.lx-hgrid{grid-template-columns:1fr}.lx-hfig{max-width:420px;transform:none}}
