@@ -52,3 +52,5 @@
 .lx-steps.lx-steps6{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.lx-steps.lx-steps6{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.lx-steps.lx-steps6{grid-template-columns:1fr}}
+/* Casos en vertical para piezas de evento (BTL Panamá, 22 dic) */
+.lx-cases.lx-tall .im{aspect-ratio:4/5}
