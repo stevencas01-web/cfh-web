@@ -221,7 +221,7 @@ def home():
 <div class="work">{cases}</div></div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="nums">
-<div><b data-to="10" data-pre="+">0</b><span>años construyendo marcas</span></div><div><b data-to="50" data-pre="+">0</b><span>personas en los equipos que hemos liderado</span></div><div><b data-to="4000" data-pre="$" data-suf="M">0</b><span>COP en el lanzamiento de marca más grande que dirigimos</span></div><div><b data-to="1.8" data-dec="1">0</b><span>de ROAS en campañas de pauta que dirigimos</span></div></div></div></section>
+<div><b data-to="10" data-pre="+">0</b><span>años construyendo marcas</span></div><div><b data-to="50" data-pre="+">0</b><span>personas en los equipos que hemos liderado</span></div><div><b data-to="4" data-pre="$" data-suf=".000M">0</b><span>COP en el lanzamiento de marca más grande que dirigimos</span></div><div><b data-to="1.8" data-dec="1">0</b><span>de ROAS en campañas de pauta que dirigimos</span></div></div></div></section>
 
 <section class="sec diag" id="diagnostico"><div class="wrap dg"><div class="dl"><span class="eyebrow"><i></i>Juego · 60 segundos</span><h2 class="split" style="margin-top:18px">Tu marca,<br><span class="it acc">¿qué tan fuerte?</span></h2><p class="rv">Ocho preguntas, sesenta segundos. Responde rápido y sin pensarlo mucho: al final te decimos dónde está fuerte tu marca, dónde se está escapando la plata y qué haríamos primero.</p></div>
 <div class="dgame" id="dgame" aria-live="polite"><div class="dtop"><div class="dtime"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="dring" cx="22" cy="22" r="19"/></svg><b id="dsec">60</b></div><div class="dpts"><span>Puntos</span><b id="dpts">0</b></div><div class="dprog" id="dprog"></div></div>
