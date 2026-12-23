@@ -48,3 +48,7 @@
 .lx-hfig .cap b{font:700 18px/1.1 Poppins,sans-serif;letter-spacing:-.02em;color:#f3efe6}
 .lx-hfig .cap em{font-style:normal;font-size:13px;color:#bdb7ad}
 @media (max-width:860px){.lx-hgrid{grid-template-columns:1fr}.lx-hfig{max-width:420px;transform:none}}
+/* Método de 6 fases (Bogotá, 22 dic) */
+.lx-steps.lx-steps6{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.lx-steps.lx-steps6{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.lx-steps.lx-steps6{grid-template-columns:1fr}}
